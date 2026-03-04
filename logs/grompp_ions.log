@@ -1,0 +1,85 @@
+                      :-) GROMACS - gmx grompp, 2023.2 (-:
+
+Executable:   /usr/local/gromacs/bin/gmx
+Data prefix:  /usr/local/gromacs
+Working dir:  /root/PDIA6_MD/outputs/pose1/test
+Command line:
+  gmx grompp -f ions.mdp -c solv.gro -p topol.top -o ions.tpr -maxwarn 10
+
+Ignoring obsolete mdp entry 'ns_type'
+
+NOTE 1 [file ions.mdp]:
+  With Verlet lists the optimal nstlist is >= 10, with GPUs >= 20. Note
+  that with the Verlet scheme, nstlist has no effect on the accuracy of
+  your simulation.
+
+
+WARNING 1 [file gaff_bonded.itp, line 35]:
+  Bondtype Angle was defined previously (e.g. in the forcefield files), and
+  has now been defined again. This could happen e.g. if you would use a
+  self-contained molecule .itp file that duplicates or replaces the
+  contents of the standard force-field files. You should check the contents
+  of your files and remove such repetition. If you know you should override
+  the previous definition, then you could choose to suppress this warning
+  with -maxwarn.
+
+  old:                                          120.4 669.44 120.4 669.44 
+  new: c3   c    o     1   123.10   669.44
+
+
+WARNING 2 [file gaff_bonded.itp, line 41]:
+  Bondtype Angle was defined previously (e.g. in the forcefield files), and
+  has now been defined again. This could happen e.g. if you would use a
+  self-contained molecule .itp file that duplicates or replaces the
+  contents of the standard force-field files. You should check the contents
+  of your files and remove such repetition. If you know you should override
+  the previous definition, then you could choose to suppress this warning
+  with -maxwarn.
+
+  old:                                          109.5 418.4 109.5 418.4 
+  new: n    c3   c3    1   111.10   527.18
+
+Generating 1-4 interactions: fudge = 0.5
+
+NOTE 2 [file topol.top, line 127]:
+  System has non-zero total charge: 0.999500
+  Total charge should normally be an integer. See
+  http://www.gromacs.org/Documentation/Floating_Point_Arithmetic
+  for discussion on how close it should be to an integer.
+
+
+
+Number of degrees of freedom in T-Coupling group rest is 61035.00
+The integrator does not provide a ensemble temperature, there is no system ensemble temperature
+
+NOTE 3 [file ions.mdp]:
+  You are using a plain Coulomb cut-off, which might produce artifacts.
+  You might want to consider using PME electrostatics.
+
+
+
+There were 3 NOTEs
+
+There were 2 WARNINGs
+
+GROMACS reminds you: "Clickety Clickety Click" (System Manager From Hell)
+
+Setting the LD random seed to 2039203327
+
+Generated 378 of the 378 non-bonded parameter combinations
+
+Generated 378 of the 378 1-4 parameter combinations
+
+Excluding 3 bonded neighbours molecule type 'system1'
+
+Excluding 3 bonded neighbours molecule type 'PIL'
+
+Excluding 2 bonded neighbours molecule type 'SOL'
+Analysing residue names:
+There are:   115    Protein residues
+There are:     1      Other residues
+There are:  9261      Water residues
+Analysing Protein...
+Analysing residues not classified as Protein/DNA/RNA/Water and splitting into groups...
+
+This run will generate roughly 2 Mb of data

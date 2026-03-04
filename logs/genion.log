@@ -1,0 +1,42 @@
+                      :-) GROMACS - gmx genion, 2023.2 (-:
+
+Executable:   /usr/local/gromacs/bin/gmx
+Data prefix:  /usr/local/gromacs
+Working dir:  /root/PDIA6_MD/outputs/pose1/test
+Command line:
+  gmx genion -s ions.tpr -o ions.gro -p topol.top -pname NA -nname CL -neutral
+
+Reading file ions.tpr, VERSION 2023.2 (single precision)
+Reading file ions.tpr, VERSION 2023.2 (single precision)
+Group     0 (         System) has 29607 elements
+Group     1 (        Protein) has  1788 elements
+Group     2 (      Protein-H) has   897 elements
+Group     3 (        C-alpha) has   115 elements
+Group     4 (       Backbone) has   345 elements
+Group     5 (      MainChain) has   461 elements
+Group     6 (   MainChain+Cb) has   565 elements
+Group     7 (    MainChain+H) has   573 elements
+Group     8 (      SideChain) has  1215 elements
+Group     9 (    SideChain-H) has   436 elements
+Group    10 (    Prot-Masses) has  1788 elements
+Group    11 (    non-Protein) has 27819 elements
+Group    12 (          Other) has    36 elements
+Group    13 (            PIL) has    36 elements
+Group    14 (          Water) has 27783 elements
+Group    15 (            SOL) has 27783 elements
+Group    16 (      non-Water) has  1824 elements
+Select a group: Number of (3-atomic) solvent molecules: 9261
+
+Back Off! I just backed up topol.top to ./#topol.top.2#
+Using random seed -75497473.
+Replacing solvent molecule 692 (atom 3900) with CL
+
+
+GROMACS reminds you: "Clickety Clickety Click" (System Manager From Hell)
+
+Will try to add 0 NA ions and 1 CL ions.
+Select a continuous group of solvent molecules
+Selected 15: 'SOL'
+
+Processing topology
+Replacing 1 solute molecules in topology file (topol.top)  by 0 NA and 1 CL ions.

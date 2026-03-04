@@ -1,0 +1,32 @@
+# This file was created Wed Mar  4 00:05:59 2026
+# Created by:
+#                      :-) GROMACS - gmx energy, 2023.2 (-:
+# 
+# Executable:   /usr/local/gromacs/bin/gmx
+# Data prefix:  /usr/local/gromacs
+# Working dir:  /root/PDIA6_MD/outputs/pose1/test
+# Command line:
+#   gmx energy -f nvt_short.edr -o nvt_short_energy_basic.xvg
+# gmx energy is part of G R O M A C S:
+#
+# Grunge ROck MAChoS
+#
+@    title "GROMACS Energies"
+@    xaxis  label "Time (ps)"
+@    yaxis  label "(kJ/mol), (K)"
+@TYPE xy
+@ view 0.15, 0.15, 0.75, 0.85
+@ legend on
+@ legend box on
+@ legend loctype view
+@ legend 0.78, 0.8
+@ legend length 2
+@ s0 legend "Potential"
+@ s1 legend "Total Energy"
+@ s2 legend "Temperature"
+    0.000000  -451861.968750  -376606.750000  301.096832
+    0.200000  -400726.031250  -338693.843750  248.191437
+    0.400000  -390455.218750  -321340.812500  276.527344
+    0.600000  -385270.250000  -312832.437500  289.824402
+    0.800000  -382234.906250  -308994.937500  293.033813
+    1.000000  -380618.000000  -306773.531250  295.452423

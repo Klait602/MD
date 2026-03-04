@@ -1,0 +1,104 @@
+                      :-) GROMACS - gmx grompp, 2023.2 (-:
+
+Executable:   /usr/local/gromacs/bin/gmx
+Data prefix:  /usr/local/gromacs
+Working dir:  /root/PDIA6_MD/outputs/pose1/test
+Command line:
+  gmx grompp -f em.mdp -c ions.gro -p topol.top -o em.tpr -maxwarn 10
+
+Ignoring obsolete mdp entry 'ns_type'
+
+NOTE 1 [file em.mdp]:
+  With Verlet lists the optimal nstlist is >= 10, with GPUs >= 20. Note
+  that with the Verlet scheme, nstlist has no effect on the accuracy of
+  your simulation.
+
+
+WARNING 1 [file gaff_bonded.itp, line 35]:
+  Bondtype Angle was defined previously (e.g. in the forcefield files), and
+  has now been defined again. This could happen e.g. if you would use a
+  self-contained molecule .itp file that duplicates or replaces the
+  contents of the standard force-field files. You should check the contents
+  of your files and remove such repetition. If you know you should override
+  the previous definition, then you could choose to suppress this warning
+  with -maxwarn.
+
+  old:                                          120.4 669.44 120.4 669.44 
+  new: c3   c    o     1   123.10   669.44
+
+
+WARNING 2 [file gaff_bonded.itp, line 41]:
+  Bondtype Angle was defined previously (e.g. in the forcefield files), and
+  has now been defined again. This could happen e.g. if you would use a
+  self-contained molecule .itp file that duplicates or replaces the
+  contents of the standard force-field files. You should check the contents
+  of your files and remove such repetition. If you know you should override
+  the previous definition, then you could choose to suppress this warning
+  with -maxwarn.
+
+  old:                                          109.5 418.4 109.5 418.4 
+  new: n    c3   c3    1   111.10   527.18
+
+Generating 1-4 interactions: fudge = 0.5
+
+NOTE 2 [file topol.top, line 128]:
+  System has non-zero total charge: -0.000500
+  Total charge should normally be an integer. See
+  http://www.gromacs.org/Documentation/Floating_Point_Arithmetic
+  for discussion on how close it should be to an integer.
+
+
+
+
+WARNING 3 [file topol.top, line 128]:
+  You are using Ewald electrostatics in a system with net charge. This can
+  lead to severe artifacts, such as ions moving into regions with low
+  dielectric, due to the uniform background charge. We suggest to
+  neutralize your system with counter ions, possibly in combination with a
+  physiological salt concentration.
+
+Setting the LD random seed to 2147143501
+
+Generated 378 of the 378 non-bonded parameter combinations
+
+Generated 378 of the 378 1-4 parameter combinations
+
+Excluding 3 bonded neighbours molecule type 'system1'
+
+Excluding 3 bonded neighbours molecule type 'PIL'
+
+Excluding 2 bonded neighbours molecule type 'SOL'
+
+Excluding 1 bonded neighbours molecule type 'CL'
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+J. S. Hub, B. L. de Groot, H. Grubmueller, G. Groenhof
+Quantifying Artifacts in Ewald Simulations of Inhomogeneous Systems with a Net
+Charge
+J. Chem. Theory Comput. 10 (2014) pp. 381-393
+-------- -------- --- Thank You --- -------- --------
+
+Number of degrees of freedom in T-Coupling group rest is 61032.00
+The integrator does not provide a ensemble temperature, there is no system ensemble temperature
+
+There were 2 NOTEs
+
+There were 3 WARNINGs
+
+GROMACS reminds you: "I have no responsibility to live up to what others expect of me. That's their mistake, not my failing." (Richard Feynman)
+
+Analysing residue names:
+There are:   115    Protein residues
+There are:     1      Other residues
+There are:  9260      Water residues
+There are:     1        Ion residues
+Analysing Protein...
+Analysing residues not classified as Protein/DNA/RNA/Water and splitting into groups...
+
+The largest distance between excluded atoms is 0.412 nm between atom 522 and 527
+Calculating fourier grid dimensions for X Y Z
+Using a fourier grid of 56x56x56, spacing 0.119 0.119 0.119
+
+Estimate for the relative computational load of the PME mesh part: 0.21
+
+This run will generate roughly 2 Mb of data

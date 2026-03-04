@@ -1,0 +1,33 @@
+# This file was created Wed Mar  4 00:09:18 2026
+# Created by:
+#                      :-) GROMACS - gmx gyrate, 2023.2 (-:
+# 
+# Executable:   /usr/local/gromacs/bin/gmx
+# Data prefix:  /usr/local/gromacs
+# Working dir:  /root/PDIA6_MD/outputs/pose1/test
+# Command line:
+#   gmx gyrate -s nvt_short.tpr -f nvt_short.trr -o nvt_short_rg_protein.xvg
+# gmx gyrate is part of G R O M A C S:
+#
+# Good ROcking Metal Altar for Chronical Sinners
+#
+@    title "Radius of gyration (total and around axes)"
+@    xaxis  label "Time (ps)"
+@    yaxis  label "Rg (nm)"
+@TYPE xy
+@ view 0.15, 0.15, 0.75, 0.85
+@ legend on
+@ legend box on
+@ legend loctype view
+@ legend 0.78, 0.8
+@ legend length 2
+@ s0 legend "Rg"
+@ s1 legend "Rg\sX\N"
+@ s2 legend "Rg\sY\N"
+@ s3 legend "Rg\sZ\N"
+         0     1.36291     1.12425     1.14571     1.06697
+       0.2     1.36989     1.12915     1.15447     1.07023
+       0.4      1.3842     1.13943     1.16983     1.07945
+       0.6     1.39483     1.15045     1.17926     1.08486
+       0.8     1.39845     1.15573     1.18168     1.08592
+         1     1.39586     1.15363     1.18047     1.08281

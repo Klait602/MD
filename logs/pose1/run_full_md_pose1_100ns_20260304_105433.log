@@ -1,0 +1,1225 @@
+nohup: ignoring input
+==========================================
+开始完整MD: pose1
+模拟时长: 100 ns (50000000 steps)
+时间: Wed Mar  4 10:54:33 CST 2026
+==========================================
+[Step 1/7] 设置盒子...
+                     :-) GROMACS - gmx editconf, 2023.2 (-:
+
+Executable:   /usr/local/gromacs/bin/gmx
+Data prefix:  /usr/local/gromacs
+Working dir:  /root/PDIA6_MD/outputs/pose1/production
+Command line:
+  gmx editconf -f system.gro -o box.gro -c -d 1.2 -bt dodecahedron
+
+
+GROMACS reminds you: "It is unfortunate that the authors did not make better use of all the electric power energy that went into these massive computations." (An anonymous referee)
+
+Note that major changes are planned in future for editconf, to improve usability and utility.
+Read 1824 atoms
+Volume: 193.258 nm^3, corresponds to roughly 86900 electrons
+No velocities found
+    system size :  3.604  3.424  4.358 (nm)
+    diameter    :  4.685               (nm)
+    center      :  2.870  2.772  2.887 (nm)
+    box vectors :  5.604  5.424  6.358 (nm)
+    box angles  :  90.00  90.00  90.00 (degrees)
+    box volume  : 193.26               (nm^3)
+    shift       :  2.444  2.542 -0.382 (nm)
+new center      :  5.314  5.314  2.505 (nm)
+new box vectors :  7.085  7.085  7.085 (nm)
+new box angles  :  60.00  60.00  90.00 (degrees)
+new box volume  : 251.45               (nm^3)
+[Step 2/7] 溶剂化...
+                     :-) GROMACS - gmx solvate, 2023.2 (-:
+
+Executable:   /usr/local/gromacs/bin/gmx
+Data prefix:  /usr/local/gromacs
+Working dir:  /root/PDIA6_MD/outputs/pose1/production
+Command line:
+  gmx solvate -cp box.gro -cs spc216.gro -o solv.gro -p topol.top
+
+Reading solute configuration
+Reading solvent configuration
+
+Initialising inter-atomic distances...
+
+WARNING: Masses and atomic (Van der Waals) radii will be guessed
+         based on residue and atom names, since they could not be
+         definitively assigned from the information in your input
+         files. These guessed numbers might deviate from the mass
+         and radius of the atom type. Please check the output
+         files if necessary. Note, that this functionality may
+         be removed in a future GROMACS version. Please, consider
+         using another file format for your input.
+
+NOTE: From version 5.0 gmx solvate uses the Van der Waals radii
+from the source below. This means the results may be different
+compared to previous GROMACS versions.
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+A. Bondi
+van der Waals Volumes and Radii
+J. Phys. Chem. 68 (1964) pp. 441-451
+-------- -------- --- Thank You --- -------- --------
+
+Generating solvent configuration
+Will generate new solvent configuration of 4x4x3 boxes
+Solvent box contains 29076 atoms in 9692 residues
+Removed 4488 solvent atoms due to solvent-solvent overlap
+Removed 1803 solvent atoms due to solute-solvent overlap
+Sorting configuration
+Found 1 molecule type:
+    SOL (   3 atoms):  7595 residues
+Generated solvent containing 22785 atoms in 7595 residues
+Writing generated configuration to solv.gro
+
+Output configuration contains 24609 atoms in 7711 residues
+Volume                 :     251.453 (nm^3)
+Density                :     994.863 (g/l)
+Number of solvent molecules:   7595   
+
+Processing topology
+
+Back Off! I just backed up topol.top to ./#topol.top.1#
+
+GROMACS reminds you: "This simulation is not as the former." (Malvolio, Act II, scene V of Shaphespeare's Twelfth Night)
+
+Adding line for 7595 solvent molecules with resname (SOL) to topology file (topol.top)
+[Step 3/7] 添加离子...
+                      :-) GROMACS - gmx grompp, 2023.2 (-:
+
+Executable:   /usr/local/gromacs/bin/gmx
+Data prefix:  /usr/local/gromacs
+Working dir:  /root/PDIA6_MD/outputs/pose1/production
+Command line:
+  gmx grompp -f ions.mdp -c solv.gro -p topol.top -o ions.tpr -maxwarn 10
+
+Ignoring obsolete mdp entry 'ns_type'
+
+NOTE 1 [file ions.mdp]:
+  With Verlet lists the optimal nstlist is >= 10, with GPUs >= 20. Note
+  that with the Verlet scheme, nstlist has no effect on the accuracy of
+  your simulation.
+
+
+WARNING 1 [file gaff_bonded.itp, line 35]:
+  Bondtype Angle was defined previously (e.g. in the forcefield files), and
+  has now been defined again. This could happen e.g. if you would use a
+  self-contained molecule .itp file that duplicates or replaces the
+  contents of the standard force-field files. You should check the contents
+  of your files and remove such repetition. If you know you should override
+  the previous definition, then you could choose to suppress this warning
+  with -maxwarn.
+
+  old:                                          120.4 669.44 120.4 669.44 
+  new: c3   c    o     1   123.10   669.44
+
+
+WARNING 2 [file gaff_bonded.itp, line 41]:
+  Bondtype Angle was defined previously (e.g. in the forcefield files), and
+  has now been defined again. This could happen e.g. if you would use a
+  self-contained molecule .itp file that duplicates or replaces the
+  contents of the standard force-field files. You should check the contents
+  of your files and remove such repetition. If you know you should override
+  the previous definition, then you could choose to suppress this warning
+  with -maxwarn.
+
+  old:                                          109.5 418.4 109.5 418.4 
+  new: n    c3   c3    1   111.10   527.18
+
+Generating 1-4 interactions: fudge = 0.5
+
+NOTE 2 [file topol.top, line 127]:
+  System has non-zero total charge: 0.999500
+  Total charge should normally be an integer. See
+  http://www.gromacs.org/Documentation/Floating_Point_Arithmetic
+  for discussion on how close it should be to an integer.
+
+
+
+Number of degrees of freedom in T-Coupling group rest is 51039.00
+The integrator does not provide a ensemble temperature, there is no system ensemble temperature
+
+NOTE 3 [file ions.mdp]:
+  You are using a plain Coulomb cut-off, which might produce artifacts.
+  You might want to consider using PME electrostatics.
+
+
+
+There were 3 NOTEs
+
+There were 2 WARNINGs
+
+GROMACS reminds you: "This simulation is not as the former." (Malvolio, Act II, scene V of Shaphespeare's Twelfth Night)
+
+Setting the LD random seed to 1207943151
+
+Generated 378 of the 378 non-bonded parameter combinations
+
+Generated 378 of the 378 1-4 parameter combinations
+
+Excluding 3 bonded neighbours molecule type 'system1'
+
+Excluding 3 bonded neighbours molecule type 'PIL'
+
+Excluding 2 bonded neighbours molecule type 'SOL'
+Analysing residue names:
+There are:   115    Protein residues
+There are:     1      Other residues
+There are:  7595      Water residues
+Analysing Protein...
+Analysing residues not classified as Protein/DNA/RNA/Water and splitting into groups...
+
+This run will generate roughly 2 Mb of data
+                      :-) GROMACS - gmx genion, 2023.2 (-:
+
+Executable:   /usr/local/gromacs/bin/gmx
+Data prefix:  /usr/local/gromacs
+Working dir:  /root/PDIA6_MD/outputs/pose1/production
+Command line:
+  gmx genion -s ions.tpr -o ions.gro -p topol.top -pname NA -nname CL -neutral -conc 0.15
+
+Reading file ions.tpr, VERSION 2023.2 (single precision)
+Reading file ions.tpr, VERSION 2023.2 (single precision)
+Group     0 (         System) has 24609 elements
+Group     1 (        Protein) has  1788 elements
+Group     2 (      Protein-H) has   897 elements
+Group     3 (        C-alpha) has   115 elements
+Group     4 (       Backbone) has   345 elements
+Group     5 (      MainChain) has   461 elements
+Group     6 (   MainChain+Cb) has   565 elements
+Group     7 (    MainChain+H) has   573 elements
+Group     8 (      SideChain) has  1215 elements
+Group     9 (    SideChain-H) has   436 elements
+Group    10 (    Prot-Masses) has  1788 elements
+Group    11 (    non-Protein) has 22821 elements
+Group    12 (          Other) has    36 elements
+Group    13 (            PIL) has    36 elements
+Group    14 (          Water) has 22785 elements
+Group    15 (            SOL) has 22785 elements
+Group    16 (      non-Water) has  1824 elements
+Select a group: Number of (3-atomic) solvent molecules: 7595
+
+Back Off! I just backed up topol.top to ./#topol.top.2#
+Using random seed -1158423562.
+Replacing solvent molecule 4755 (atom 16089) with NA
+Replacing solvent molecule 2435 (atom 9129) with NA
+Replacing solvent molecule 107 (atom 2145) with NA
+Replacing solvent molecule 5866 (atom 19422) with NA
+Replacing solvent molecule 2909 (atom 10551) with NA
+Replacing solvent molecule 6289 (atom 20691) with NA
+Replacing solvent molecule 4630 (atom 15714) with NA
+Replacing solvent molecule 4369 (atom 14931) with NA
+Replacing solvent molecule 4647 (atom 15765) with NA
+Replacing solvent molecule 1813 (atom 7263) with NA
+Replacing solvent molecule 6789 (atom 22191) with NA
+Replacing solvent molecule 4473 (atom 15243) with NA
+Replacing solvent molecule 340 (atom 2844) with NA
+Replacing solvent molecule 7411 (atom 24057) with NA
+Replacing solvent molecule 5737 (atom 19035) with NA
+Replacing solvent molecule 2864 (atom 10416) with NA
+Replacing solvent molecule 2930 (atom 10614) with NA
+Replacing solvent molecule 1185 (atom 5379) with NA
+Replacing solvent molecule 4364 (atom 14916) with NA
+Replacing solvent molecule 4887 (atom 16485) with NA
+Replacing solvent molecule 3029 (atom 10911) with NA
+Replacing solvent molecule 6842 (atom 22350) with NA
+Replacing solvent molecule 1953 (atom 7683) with NA
+Replacing solvent molecule 3446 (atom 12162) with CL
+Replacing solvent molecule 4492 (atom 15300) with CL
+Replacing solvent molecule 3427 (atom 12105) with CL
+Replacing solvent molecule 1572 (atom 6540) with CL
+Replacing solvent molecule 3891 (atom 13497) with CL
+Replacing solvent molecule 7026 (atom 22902) with CL
+Replacing solvent molecule 3341 (atom 11847) with CL
+Replacing solvent molecule 3004 (atom 10836) with CL
+Replacing solvent molecule 555 (atom 3489) with CL
+Replacing solvent molecule 2661 (atom 9807) with CL
+Replacing solvent molecule 3163 (atom 11313) with CL
+Replacing solvent molecule 7368 (atom 23928) with CL
+Replacing solvent molecule 5024 (atom 16896) with CL
+Replacing solvent molecule 1946 (atom 7662) with CL
+Replacing solvent molecule 3745 (atom 13059) with CL
+Replacing solvent molecule 412 (atom 3060) with CL
+Replacing solvent molecule 4911 (atom 16557) with CL
+Replacing solvent molecule 6593 (atom 21603) with CL
+Replacing solvent molecule 2740 (atom 10044) with CL
+Replacing solvent molecule 4810 (atom 16254) with CL
+Replacing solvent molecule 3480 (atom 12264) with CL
+Replacing solvent molecule 446 (atom 3162) with CL
+Replacing solvent molecule 4244 (atom 14556) with CL
+Replacing solvent molecule 1941 (atom 7647) with CL
+
+
+GROMACS reminds you: "This simulation is not as the former." (Malvolio, Act II, scene V of Shaphespeare's Twelfth Night)
+
+Will try to add 23 NA ions and 24 CL ions.
+Select a continuous group of solvent molecules
+Selected 15: 'SOL'
+
+Processing topology
+Replacing 47 solute molecules in topology file (topol.top)  by 23 NA and 24 CL ions.
+[Step 4/7] 能量最小化...
+                      :-) GROMACS - gmx grompp, 2023.2 (-:
+
+Executable:   /usr/local/gromacs/bin/gmx
+Data prefix:  /usr/local/gromacs
+Working dir:  /root/PDIA6_MD/outputs/pose1/production
+Command line:
+  gmx grompp -f em.mdp -c ions.gro -p topol.top -o em.tpr -maxwarn 10
+
+Ignoring obsolete mdp entry 'ns_type'
+
+NOTE 1 [file em.mdp]:
+  With Verlet lists the optimal nstlist is >= 10, with GPUs >= 20. Note
+  that with the Verlet scheme, nstlist has no effect on the accuracy of
+  your simulation.
+
+
+WARNING 1 [file gaff_bonded.itp, line 35]:
+  Bondtype Angle was defined previously (e.g. in the forcefield files), and
+  has now been defined again. This could happen e.g. if you would use a
+  self-contained molecule .itp file that duplicates or replaces the
+  contents of the standard force-field files. You should check the contents
+  of your files and remove such repetition. If you know you should override
+  the previous definition, then you could choose to suppress this warning
+  with -maxwarn.
+
+  old:                                          120.4 669.44 120.4 669.44 
+  new: c3   c    o     1   123.10   669.44
+
+
+WARNING 2 [file gaff_bonded.itp, line 41]:
+  Bondtype Angle was defined previously (e.g. in the forcefield files), and
+  has now been defined again. This could happen e.g. if you would use a
+  self-contained molecule .itp file that duplicates or replaces the
+  contents of the standard force-field files. You should check the contents
+  of your files and remove such repetition. If you know you should override
+  the previous definition, then you could choose to suppress this warning
+  with -maxwarn.
+
+  old:                                          109.5 418.4 109.5 418.4 
+  new: n    c3   c3    1   111.10   527.18
+
+Generating 1-4 interactions: fudge = 0.5
+
+NOTE 2 [file topol.top, line 129]:
+  System has non-zero total charge: -0.000500
+  Total charge should normally be an integer. See
+  http://www.gromacs.org/Documentation/Floating_Point_Arithmetic
+  for discussion on how close it should be to an integer.
+
+
+
+
+WARNING 3 [file topol.top, line 129]:
+  You are using Ewald electrostatics in a system with net charge. This can
+  lead to severe artifacts, such as ions moving into regions with low
+  dielectric, due to the uniform background charge. We suggest to
+  neutralize your system with counter ions, possibly in combination with a
+  physiological salt concentration.
+
+Setting the LD random seed to -492611
+
+Generated 378 of the 378 non-bonded parameter combinations
+
+Generated 378 of the 378 1-4 parameter combinations
+
+Excluding 3 bonded neighbours molecule type 'system1'
+
+Excluding 3 bonded neighbours molecule type 'PIL'
+
+Excluding 2 bonded neighbours molecule type 'SOL'
+
+Excluding 1 bonded neighbours molecule type 'NA'
+
+Excluding 1 bonded neighbours molecule type 'CL'
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+J. S. Hub, B. L. de Groot, H. Grubmueller, G. Groenhof
+Quantifying Artifacts in Ewald Simulations of Inhomogeneous Systems with a Net
+Charge
+J. Chem. Theory Comput. 10 (2014) pp. 381-393
+-------- -------- --- Thank You --- -------- --------
+
+Number of degrees of freedom in T-Coupling group rest is 50898.00
+The integrator does not provide a ensemble temperature, there is no system ensemble temperature
+
+There were 2 NOTEs
+
+There were 3 WARNINGs
+
+GROMACS reminds you: "This simulation is not as the former." (Malvolio, Act II, scene V of Shaphespeare's Twelfth Night)
+
+Analysing residue names:
+There are:   115    Protein residues
+There are:     1      Other residues
+There are:  7548      Water residues
+There are:    47        Ion residues
+Analysing Protein...
+Analysing residues not classified as Protein/DNA/RNA/Water and splitting into groups...
+
+The largest distance between excluded atoms is 0.412 nm between atom 522 and 527
+Calculating fourier grid dimensions for X Y Z
+Using a fourier grid of 60x60x60, spacing 0.118 0.118 0.118
+
+Estimate for the relative computational load of the PME mesh part: 0.24
+
+This run will generate roughly 2 Mb of data
+                      :-) GROMACS - gmx mdrun, 2023.2 (-:
+
+Executable:   /usr/local/gromacs/bin/gmx
+Data prefix:  /usr/local/gromacs
+Working dir:  /root/PDIA6_MD/outputs/pose1/production
+Command line:
+  gmx mdrun -v -deffnm em -ntmpi 1 -ntomp 16
+
+Compiled SIMD is AVX_256, but AVX_512 might be faster (see log).
+Reading file em.tpr, VERSION 2023.2 (single precision)
+1 GPU selected for this run.
+Mapping of GPU IDs to the 1 GPU task in the 1 rank on this node:
+  PP:0
+PP tasks will do (non-perturbed) short-ranged interactions on the GPU
+PP task will update and constrain coordinates on the CPU
+Using 1 MPI thread
+Using 16 OpenMP threads 
+
+
+NOTE: OS CPU limit is lower than logical cpu count, thread pinning disabled.
+
+Steepest Descents:
+   Tolerance (Fmax)   =  1.00000e+03
+   Number of steps    =        50000
+Step=    0, Dmax= 1.0e-02 nm, Epot= -1.57906e+05 Fmax= 3.45000e+05, atom= 15
+Step=    1, Dmax= 1.0e-02 nm, Epot= -1.70479e+05 Fmax= 9.73385e+04, atom= 15
+Step=    2, Dmax= 1.2e-02 nm, Epot= -1.93309e+05 Fmax= 3.15416e+04, atom= 1015
+Step=    3, Dmax= 1.4e-02 nm, Epot= -2.27563e+05 Fmax= 1.30142e+04, atom= 1788
+Step=    4, Dmax= 1.7e-02 nm, Epot= -2.57413e+05 Fmax= 6.45216e+03, atom= 1788
+Step=    5, Dmax= 2.1e-02 nm, Epot= -2.77436e+05 Fmax= 1.04250e+04, atom= 1449
+Step=    6, Dmax= 2.5e-02 nm, Epot= -2.81048e+05 Fmax= 2.65114e+04, atom= 1786
+Step=    7, Dmax= 3.0e-02 nm, Epot= -2.88098e+05 Fmax= 1.75501e+04, atom= 1786
+Step=    8, Dmax= 3.6e-02 nm, Epot= -2.89987e+05 Fmax= 3.67683e+04, atom= 1786
+Step=    9, Dmax= 4.3e-02 nm, Epot= -2.94408e+05 Fmax= 2.77986e+04, atom= 1786
+Step=   10, Dmax= 5.2e-02 nm, Epot= -2.95286e+05 Fmax= 4.94604e+04, atom= 1786
+Step=   11, Dmax= 6.2e-02 nm, Epot= -2.98664e+05 Fmax= 4.19381e+04, atom= 1786
+Step=   12, Dmax= 7.4e-02 nm, Epot= -2.98200e+05 Fmax= 6.69189e+04, atom= 1786Step=   13, Dmax= 3.7e-02 nm, Epot= -3.02017e+05 Fmax= 1.28097e+04, atom= 1786
+Step=   14, Dmax= 4.5e-02 nm, Epot= -3.04037e+05 Fmax= 5.36169e+04, atom= 1786
+Step=   15, Dmax= 5.3e-02 nm, Epot= -3.07270e+05 Fmax= 2.60845e+04, atom= 1786
+Step=   16, Dmax= 6.4e-02 nm, Epot= -3.06191e+05 Fmax= 6.86754e+04, atom= 1786Step=   17, Dmax= 3.2e-02 nm, Epot= -3.08800e+05 Fmax= 2.15789e+04, atom= 1786
+Step=   18, Dmax= 3.9e-02 nm, Epot= -3.09863e+05 Fmax= 3.56869e+04, atom= 1786
+Step=   19, Dmax= 4.6e-02 nm, Epot= -3.11229e+05 Fmax= 3.29592e+04, atom= 1786
+Step=   20, Dmax= 5.5e-02 nm, Epot= -3.11402e+05 Fmax= 4.87216e+04, atom= 1786
+Step=   21, Dmax= 6.7e-02 nm, Epot= -3.12366e+05 Fmax= 4.80525e+04, atom= 1786
+Step=   22, Dmax= 8.0e-02 nm, Epot= -3.10827e+05 Fmax= 6.70201e+04, atom= 1786Step=   23, Dmax= 4.0e-02 nm, Epot= -3.15442e+05 Fmax= 1.01295e+04, atom= 1786
+Step=   24, Dmax= 4.8e-02 nm, Epot= -3.13837e+05 Fmax= 6.17059e+04, atom= 1786Step=   25, Dmax= 2.4e-02 nm, Epot= -3.16501e+05 Fmax= 2.48677e+04, atom= 1786
+Step=   26, Dmax= 2.9e-02 nm, Epot= -3.17737e+05 Fmax= 1.79631e+04, atom= 1786
+Step=   27, Dmax= 3.5e-02 nm, Epot= -3.17670e+05 Fmax= 3.36139e+04, atom= 1786Step=   28, Dmax= 1.7e-02 nm, Epot= -3.18827e+05 Fmax= 7.81576e+03, atom= 1786
+Step=   29, Dmax= 2.1e-02 nm, Epot= -3.19702e+05 Fmax= 2.31149e+04, atom= 1786
+Step=   30, Dmax= 2.5e-02 nm, Epot= -3.20975e+05 Fmax= 1.43303e+04, atom= 1786
+Step=   31, Dmax= 3.0e-02 nm, Epot= -3.20710e+05 Fmax= 3.03628e+04, atom= 1786Step=   32, Dmax= 1.5e-02 nm, Epot= -3.21879e+05 Fmax= 8.02241e+03, atom= 1786
+Step=   33, Dmax= 1.8e-02 nm, Epot= -3.22517e+05 Fmax= 1.90581e+04, atom= 1786
+Step=   34, Dmax= 2.1e-02 nm, Epot= -3.23535e+05 Fmax= 1.32395e+04, atom= 1546
+Step=   35, Dmax= 2.6e-02 nm, Epot= -3.23382e+05 Fmax= 2.61974e+04, atom= 1546Step=   36, Dmax= 1.3e-02 nm, Epot= -3.24384e+05 Fmax= 6.50648e+03, atom= 1546
+Step=   37, Dmax= 1.5e-02 nm, Epot= -3.25051e+05 Fmax= 1.71118e+04, atom= 1546
+Step=   38, Dmax= 1.9e-02 nm, Epot= -3.25976e+05 Fmax= 1.13345e+04, atom= 1546
+Step=   39, Dmax= 2.2e-02 nm, Epot= -3.26053e+05 Fmax= 2.26804e+04, atom= 1546
+Step=   40, Dmax= 2.7e-02 nm, Epot= -3.27025e+05 Fmax= 1.81721e+04, atom= 1546
+Step=   41, Dmax= 3.2e-02 nm, Epot= -3.26454e+05 Fmax= 3.06559e+04, atom= 1546Step=   42, Dmax= 1.6e-02 nm, Epot= -3.28079e+05 Fmax= 6.31554e+03, atom= 1546
+Step=   43, Dmax= 1.9e-02 nm, Epot= -3.28337e+05 Fmax= 2.32245e+04, atom= 1546
+Step=   44, Dmax= 2.3e-02 nm, Epot= -3.29609e+05 Fmax= 1.21098e+04, atom= 1546
+Step=   45, Dmax= 2.8e-02 nm, Epot= -3.28893e+05 Fmax= 3.03154e+04, atom= 1546Step=   46, Dmax= 1.4e-02 nm, Epot= -3.30217e+05 Fmax= 9.11767e+03, atom= 1546
+Step=   47, Dmax= 1.7e-02 nm, Epot= -3.30560e+05 Fmax= 1.62815e+04, atom= 1546
+Step=   48, Dmax= 2.0e-02 nm, Epot= -3.31168e+05 Fmax= 1.42852e+04, atom= 1546
+Step=   49, Dmax= 2.4e-02 nm, Epot= -3.31189e+05 Fmax= 2.22675e+04, atom= 1546
+Step=   50, Dmax= 2.9e-02 nm, Epot= -3.31725e+05 Fmax= 2.16095e+04, atom= 1546
+Step=   51, Dmax= 3.4e-02 nm, Epot= -3.31280e+05 Fmax= 3.08202e+04, atom= 1546Step=   52, Dmax= 1.7e-02 nm, Epot= -3.32936e+05 Fmax= 4.71053e+03, atom= 1546
+Step=   53, Dmax= 2.1e-02 nm, Epot= -3.33033e+05 Fmax= 2.71039e+04, atom= 1546
+Step=   54, Dmax= 2.5e-02 nm, Epot= -3.34570e+05 Fmax= 1.09588e+04, atom= 1546
+Step=   55, Dmax= 3.0e-02 nm, Epot= -3.33304e+05 Fmax= 3.46798e+04, atom= 1546Step=   56, Dmax= 1.5e-02 nm, Epot= -3.34970e+05 Fmax= 1.18806e+04, atom= 1546
+Step=   57, Dmax= 1.8e-02 nm, Epot= -3.35252e+05 Fmax= 1.54493e+04, atom= 1546
+Step=   58, Dmax= 2.1e-02 nm, Epot= -3.35560e+05 Fmax= 1.74050e+04, atom= 1546
+Step=   59, Dmax= 2.6e-02 nm, Epot= -3.35660e+05 Fmax= 2.18888e+04, atom= 1546
+Step=   60, Dmax= 3.1e-02 nm, Epot= -3.35771e+05 Fmax= 2.52364e+04, atom= 1546
+Step=   61, Dmax= 3.7e-02 nm, Epot= -3.35540e+05 Fmax= 3.10654e+04, atom= 1546Step=   62, Dmax= 1.9e-02 nm, Epot= -3.37201e+05 Fmax= 3.08019e+03, atom= 1546
+Step=   63, Dmax= 2.2e-02 nm, Epot= -3.37443e+05 Fmax= 3.11060e+04, atom= 1546
+Step=   64, Dmax= 2.7e-02 nm, Epot= -3.39269e+05 Fmax= 1.00328e+04, atom= 1546
+Step=   65, Dmax= 3.2e-02 nm, Epot= -3.37505e+05 Fmax= 3.89989e+04, atom= 1546Step=   66, Dmax= 1.6e-02 nm, Epot= -3.39476e+05 Fmax= 1.45721e+04, atom= 1546
+Step=   67, Dmax= 1.9e-02 nm, Epot= -3.39788e+05 Fmax= 1.48669e+04, atom= 1546
+Step=   68, Dmax= 2.3e-02 nm, Epot= -3.39819e+05 Fmax= 2.04594e+04, atom= 1546
+Step=   69, Dmax= 2.8e-02 nm, Epot= -3.40041e+05 Fmax= 2.18021e+04, atom= 1546
+Step=   70, Dmax= 3.3e-02 nm, Epot= -3.39766e+05 Fmax= 2.88171e+04, atom= 1546Step=   71, Dmax= 1.7e-02 nm, Epot= -3.41040e+05 Fmax= 3.59564e+03, atom= 1546
+Step=   72, Dmax= 2.0e-02 nm, Epot= -3.41095e+05 Fmax= 2.68479e+04, atom= 1546
+Step=   73, Dmax= 2.4e-02 nm, Epot= -3.42362e+05 Fmax= 9.89064e+03, atom= 1546
+Step=   74, Dmax= 2.9e-02 nm, Epot= -3.41190e+05 Fmax= 3.39432e+04, atom= 1546Step=   75, Dmax= 1.4e-02 nm, Epot= -3.42594e+05 Fmax= 1.20601e+04, atom= 1546
+Step=   76, Dmax= 1.7e-02 nm, Epot= -3.42795e+05 Fmax= 1.43562e+04, atom= 1546
+Step=   77, Dmax= 2.1e-02 nm, Epot= -3.42941e+05 Fmax= 1.72395e+04, atom= 1546
+Step=   78, Dmax= 2.5e-02 nm, Epot= -3.43019e+05 Fmax= 2.06975e+04, atom= 1546
+Step=   79, Dmax= 3.0e-02 nm, Epot= -3.43004e+05 Fmax= 2.46690e+04, atom= 1546Step=   80, Dmax= 1.5e-02 nm, Epot= -3.43870e+05 Fmax= 2.07581e+03, atom= 1546
+Step=   81, Dmax= 1.8e-02 nm, Epot= -3.44536e+05 Fmax= 2.54395e+04, atom= 1546
+Step=   82, Dmax= 2.1e-02 nm, Epot= -3.45620e+05 Fmax= 7.59455e+03, atom= 1546
+Step=   83, Dmax= 2.6e-02 nm, Epot= -3.44754e+05 Fmax= 3.18089e+04, atom= 1546Step=   84, Dmax= 1.3e-02 nm, Epot= -3.45789e+05 Fmax= 1.21746e+04, atom= 1546
+Step=   85, Dmax= 1.5e-02 nm, Epot= -3.46036e+05 Fmax= 1.14853e+04, atom= 1546
+Step=   86, Dmax= 1.8e-02 nm, Epot= -3.46086e+05 Fmax= 1.69139e+04, atom= 1546
+Step=   87, Dmax= 2.2e-02 nm, Epot= -3.46303e+05 Fmax= 1.70833e+04, atom= 1546
+Step=   88, Dmax= 2.7e-02 nm, Epot= -3.46164e+05 Fmax= 2.36740e+04, atom= 1546Step=   89, Dmax= 1.3e-02 nm, Epot= -3.46861e+05 Fmax= 3.33680e+03, atom= 1546
+Step=   90, Dmax= 1.6e-02 nm, Epot= -3.47017e+05 Fmax= 2.11338e+04, atom= 1546
+Step=   91, Dmax= 1.9e-02 nm, Epot= -3.47718e+05 Fmax= 8.33349e+03, atom= 1546
+Step=   92, Dmax= 2.3e-02 nm, Epot= -3.47206e+05 Fmax= 2.69071e+04, atom= 1546Step=   93, Dmax= 1.1e-02 nm, Epot= -3.47916e+05 Fmax= 9.30002e+03, atom= 1546
+Step=   94, Dmax= 1.4e-02 nm, Epot= -3.48069e+05 Fmax= 1.19134e+04, atom= 1546
+Step=   95, Dmax= 1.7e-02 nm, Epot= -3.48229e+05 Fmax= 1.34801e+04, atom= 1546
+Step=   96, Dmax= 2.0e-02 nm, Epot= -3.48302e+05 Fmax= 1.70148e+04, atom= 1546
+Step=   97, Dmax= 2.4e-02 nm, Epot= -3.48385e+05 Fmax= 1.94888e+04, atom= 1546
+Step=   98, Dmax= 2.9e-02 nm, Epot= -3.48304e+05 Fmax= 2.42671e+04, atom= 1546Step=   99, Dmax= 1.4e-02 nm, Epot= -3.49029e+05 Fmax= 2.45570e+03, atom= 1546
+Step=  100, Dmax= 1.7e-02 nm, Epot= -3.49283e+05 Fmax= 2.37818e+04, atom= 1546
+Step=  101, Dmax= 2.1e-02 nm, Epot= -3.50099e+05 Fmax= 7.95886e+03, atom= 1546
+Step=  102, Dmax= 2.5e-02 nm, Epot= -3.49393e+05 Fmax= 2.99058e+04, atom= 1546Step=  103, Dmax= 1.2e-02 nm, Epot= -3.50238e+05 Fmax= 1.10086e+04, atom= 1546
+Step=  104, Dmax= 1.5e-02 nm, Epot= -3.50401e+05 Fmax= 1.18002e+04, atom= 1546
+Step=  105, Dmax= 1.8e-02 nm, Epot= -3.50470e+05 Fmax= 1.54927e+04, atom= 1546
+Step=  106, Dmax= 2.1e-02 nm, Epot= -3.50579e+05 Fmax= 1.72739e+04, atom= 1546
+Step=  107, Dmax= 2.6e-02 nm, Epot= -3.50530e+05 Fmax= 2.19411e+04, atom= 1546Step=  108, Dmax= 1.3e-02 nm, Epot= -3.51074e+05 Fmax= 2.37988e+03, atom= 1546
+Step=  109, Dmax= 1.5e-02 nm, Epot= -3.51341e+05 Fmax= 2.13857e+04, atom= 1546
+Step=  110, Dmax= 1.8e-02 nm, Epot= -3.51986e+05 Fmax= 7.02340e+03, atom= 1546
+Step=  111, Dmax= 2.2e-02 nm, Epot= -3.51511e+05 Fmax= 2.70100e+04, atom= 1546Step=  112, Dmax= 1.1e-02 nm, Epot= -3.52124e+05 Fmax= 1.00142e+04, atom= 1546
+Step=  113, Dmax= 1.3e-02 nm, Epot= -3.52282e+05 Fmax= 1.03830e+04, atom= 1546
+Step=  114, Dmax= 1.6e-02 nm, Epot= -3.52359e+05 Fmax= 1.41153e+04, atom= 1546
+Step=  115, Dmax= 1.9e-02 nm, Epot= -3.52487e+05 Fmax= 1.52227e+04, atom= 1546
+Step=  116, Dmax= 2.3e-02 nm, Epot= -3.52461e+05 Fmax= 1.99678e+04, atom= 1546Step=  117, Dmax= 1.1e-02 nm, Epot= -3.52870e+05 Fmax= 2.40096e+03, atom= 1546
+Step=  118, Dmax= 1.4e-02 nm, Epot= -3.53132e+05 Fmax= 1.86923e+04, atom= 1546
+Step=  119, Dmax= 1.7e-02 nm, Epot= -3.53617e+05 Fmax= 6.74158e+03, atom= 1546
+Step=  120, Dmax= 2.0e-02 nm, Epot= -3.53311e+05 Fmax= 2.36686e+04, atom= 1546Step=  121, Dmax= 9.9e-03 nm, Epot= -3.53752e+05 Fmax= 8.47571e+03, atom= 1546
+Step=  122, Dmax= 1.2e-02 nm, Epot= -3.53880e+05 Fmax= 9.82979e+03, atom= 1546
+Step=  123, Dmax= 1.4e-02 nm, Epot= -3.53979e+05 Fmax= 1.20815e+04, atom= 1546
+Step=  124, Dmax= 1.7e-02 nm, Epot= -3.54065e+05 Fmax= 1.42385e+04, atom= 1546
+Step=  125, Dmax= 2.1e-02 nm, Epot= -3.54100e+05 Fmax= 1.72749e+04, atom= 1546
+Step=  126, Dmax= 2.5e-02 nm, Epot= -3.54100e+05 Fmax= 2.05200e+04, atom= 1546
+Step=  127, Dmax= 3.0e-02 nm, Epot= -3.54011e+05 Fmax= 2.47134e+04, atom= 1546Step=  128, Dmax= 1.5e-02 nm, Epot= -3.54688e+05 Fmax= 2.18010e+03, atom= 1546
+Step=  129, Dmax= 1.8e-02 nm, Epot= -3.54761e+05 Fmax= 2.52193e+04, atom= 1546
+Step=  130, Dmax= 2.1e-02 nm, Epot= -3.55536e+05 Fmax= 7.67462e+03, atom= 1546
+Step=  131, Dmax= 2.6e-02 nm, Epot= -3.54735e+05 Fmax= 3.15757e+04, atom= 1546Step=  132, Dmax= 1.3e-02 nm, Epot= -3.55596e+05 Fmax= 1.20080e+04, atom= 1546
+Step=  133, Dmax= 1.5e-02 nm, Epot= -3.55730e+05 Fmax= 1.15637e+04, atom= 1546
+Step=  134, Dmax= 1.8e-02 nm, Epot= -3.55707e+05 Fmax= 1.67177e+04, atom= 1546Step=  135, Dmax= 9.2e-03 nm, Epot= -3.55957e+05 Fmax= 2.58816e+03, atom= 1546
+Step=  136, Dmax= 1.1e-02 nm, Epot= -3.56118e+05 Fmax= 1.43548e+04, atom= 1546
+Step=  137, Dmax= 1.3e-02 nm, Epot= -3.56404e+05 Fmax= 6.03731e+03, atom= 1546
+Step=  138, Dmax= 1.6e-02 nm, Epot= -3.56289e+05 Fmax= 1.83658e+04, atom= 1546Step=  139, Dmax= 8.0e-03 nm, Epot= -3.56519e+05 Fmax= 6.16800e+03, atom= 1546
+Step=  140, Dmax= 9.6e-03 nm, Epot= -3.56621e+05 Fmax= 8.52617e+03, atom= 1546
+Step=  141, Dmax= 1.1e-02 nm, Epot= -3.56727e+05 Fmax= 9.05523e+03, atom= 1546
+Step=  142, Dmax= 1.4e-02 nm, Epot= -3.56787e+05 Fmax= 1.20805e+04, atom= 1546
+Step=  143, Dmax= 1.7e-02 nm, Epot= -3.56872e+05 Fmax= 1.32218e+04, atom= 1546
+Step=  144, Dmax= 2.0e-02 nm, Epot= -3.56861e+05 Fmax= 1.71550e+04, atom= 1546Step=  145, Dmax= 9.9e-03 nm, Epot= -3.57134e+05 Fmax= 1.98607e+03, atom= 1546
+Step=  146, Dmax= 1.2e-02 nm, Epot= -3.57350e+05 Fmax= 1.61638e+04, atom= 1546
+Step=  147, Dmax= 1.4e-02 nm, Epot= -3.57684e+05 Fmax= 5.77061e+03, atom= 1546
+Step=  148, Dmax= 1.7e-02 nm, Epot= -3.57486e+05 Fmax= 2.04425e+04, atom= 1546Step=  149, Dmax= 8.6e-03 nm, Epot= -3.57783e+05 Fmax= 7.34459e+03, atom= 1546
+Step=  150, Dmax= 1.0e-02 nm, Epot= -3.57878e+05 Fmax= 8.44998e+03, atom= 1546
+Step=  151, Dmax= 1.2e-02 nm, Epot= -3.57953e+05 Fmax= 1.04396e+04, atom= 1546
+Step=  152, Dmax= 1.5e-02 nm, Epot= -3.58020e+05 Fmax= 1.22727e+04, atom= 1546
+Step=  153, Dmax= 1.8e-02 nm, Epot= -3.58052e+05 Fmax= 1.49086e+04, atom= 1546
+Step=  154, Dmax= 2.1e-02 nm, Epot= -3.58061e+05 Fmax= 1.77227e+04, atom= 1546
+Step=  155, Dmax= 2.6e-02 nm, Epot= -3.58007e+05 Fmax= 2.13308e+04, atom= 1546Step=  156, Dmax= 1.3e-02 nm, Epot= -3.58472e+05 Fmax= 1.85888e+03, atom= 1546
+Step=  157, Dmax= 1.5e-02 nm, Epot= -3.58578e+05 Fmax= 2.18243e+04, atom= 1546
+Step=  158, Dmax= 1.8e-02 nm, Epot= -3.59130e+05 Fmax= 6.50605e+03, atom= 1546
+Step=  159, Dmax= 2.2e-02 nm, Epot= -3.58584e+05 Fmax= 2.73875e+04, atom= 1546Step=  160, Dmax= 1.1e-02 nm, Epot= -3.59180e+05 Fmax= 1.04769e+04, atom= 1546
+Step=  161, Dmax= 1.3e-02 nm, Epot= -3.59289e+05 Fmax= 9.83969e+03, atom= 1546
+Step=  162, Dmax= 1.6e-02 nm, Epot= -3.59276e+05 Fmax= 1.45681e+04, atom= 1546Step=  163, Dmax= 7.9e-03 nm, Epot= -3.59449e+05 Fmax= 2.37064e+03, atom= 1546
+Step=  164, Dmax= 9.5e-03 nm, Epot= -3.59578e+05 Fmax= 1.22070e+04, atom= 1546
+Step=  165, Dmax= 1.1e-02 nm, Epot= -3.59782e+05 Fmax= 5.38095e+03, atom= 1546
+Step=  166, Dmax= 1.4e-02 nm, Epot= -3.59720e+05 Fmax= 1.56458e+04, atom= 1546Step=  167, Dmax= 6.9e-03 nm, Epot= -3.59874e+05 Fmax= 5.13551e+03, atom= 1546
+Step=  168, Dmax= 8.2e-03 nm, Epot= -3.59954e+05 Fmax= 7.54720e+03, atom= 1546
+Step=  169, Dmax= 9.9e-03 nm, Epot= -3.60043e+05 Fmax= 7.60546e+03, atom= 1546
+Step=  170, Dmax= 1.2e-02 nm, Epot= -3.60090e+05 Fmax= 1.06339e+04, atom= 1546
+Step=  171, Dmax= 1.4e-02 nm, Epot= -3.60169e+05 Fmax= 1.11816e+04, atom= 1546
+Step=  172, Dmax= 1.7e-02 nm, Epot= -3.60160e+05 Fmax= 1.50373e+04, atom= 1546Step=  173, Dmax= 8.5e-03 nm, Epot= -3.60356e+05 Fmax= 1.93951e+03, atom= 1546
+Step=  174, Dmax= 1.0e-02 nm, Epot= -3.60508e+05 Fmax= 1.36849e+04, atom= 1546
+Step=  175, Dmax= 1.2e-02 nm, Epot= -3.60747e+05 Fmax= 5.22509e+03, atom= 1546
+Step=  176, Dmax= 1.5e-02 nm, Epot= -3.60625e+05 Fmax= 1.73645e+04, atom= 1546Step=  177, Dmax= 7.4e-03 nm, Epot= -3.60829e+05 Fmax= 6.07410e+03, atom= 1546
+Step=  178, Dmax= 8.9e-03 nm, Epot= -3.60901e+05 Fmax= 7.55461e+03, atom= 1546
+Step=  179, Dmax= 1.1e-02 nm, Epot= -3.60971e+05 Fmax= 8.72615e+03, atom= 1546
+Step=  180, Dmax= 1.3e-02 nm, Epot= -3.61021e+05 Fmax= 1.08722e+04, atom= 1546
+Step=  181, Dmax= 1.5e-02 nm, Epot= -3.61064e+05 Fmax= 1.25664e+04, atom= 1546
+Step=  182, Dmax= 1.8e-02 nm, Epot= -3.61062e+05 Fmax= 1.56004e+04, atom= 1546Step=  183, Dmax= 9.2e-03 nm, Epot= -3.61286e+05 Fmax= 1.53417e+03, atom= 1546
+Step=  184, Dmax= 1.1e-02 nm, Epot= -3.61482e+05 Fmax= 1.52062e+04, atom= 1546
+Step=  185, Dmax= 1.3e-02 nm, Epot= -3.61764e+05 Fmax= 5.13112e+03, atom= 1546
+Step=  186, Dmax= 1.6e-02 nm, Epot= -3.61570e+05 Fmax= 1.91378e+04, atom= 1546Step=  187, Dmax= 7.9e-03 nm, Epot= -3.61834e+05 Fmax= 7.01290e+03, atom= 1546
+Step=  188, Dmax= 9.5e-03 nm, Epot= -3.61904e+05 Fmax= 7.63303e+03, atom= 1546
+Step=  189, Dmax= 1.1e-02 nm, Epot= -3.61951e+05 Fmax= 9.86236e+03, atom= 1546
+Step=  190, Dmax= 1.4e-02 nm, Epot= -3.62002e+05 Fmax= 1.11957e+04, atom= 1546
+Step=  191, Dmax= 1.6e-02 nm, Epot= -3.62011e+05 Fmax= 1.39878e+04, atom= 1546
+Step=  192, Dmax= 2.0e-02 nm, Epot= -3.62015e+05 Fmax= 1.62700e+04, atom= 1546
+Step=  193, Dmax= 2.4e-02 nm, Epot= -3.61949e+05 Fmax= 1.99303e+04, atom= 1546Step=  194, Dmax= 1.2e-02 nm, Epot= -3.62354e+05 Fmax= 1.87233e+03, atom= 1546
+Step=  195, Dmax= 1.4e-02 nm, Epot= -3.62345e+05 Fmax= 2.01220e+04, atom= 1546Step=  196, Dmax= 7.1e-03 nm, Epot= -3.62486e+05 Fmax= 9.07950e+03, atom= 1546
+Step=  197, Dmax= 8.5e-03 nm, Epot= -3.62615e+05 Fmax= 3.99187e+03, atom= 1546
+Step=  198, Dmax= 1.0e-02 nm, Epot= -3.62623e+05 Fmax= 1.17765e+04, atom= 1546
+Step=  199, Dmax= 1.2e-02 nm, Epot= -3.62782e+05 Fmax= 7.04274e+03, atom= 1546
+Step=  200, Dmax= 1.5e-02 nm, Epot= -3.62680e+05 Fmax= 1.56048e+04, atom= 1546Step=  201, Dmax= 7.4e-03 nm, Epot= -3.62876e+05 Fmax= 4.28388e+03, atom= 1546
+Step=  202, Dmax= 8.8e-03 nm, Epot= -3.62916e+05 Fmax= 9.23228e+03, atom= 1546
+Step=  203, Dmax= 1.1e-02 nm, Epot= -3.63020e+05 Fmax= 7.07022e+03, atom= 1546
+Step=  204, Dmax= 1.3e-02 nm, Epot= -3.63001e+05 Fmax= 1.24138e+04, atom= 1546Step=  205, Dmax= 6.4e-03 nm, Epot= -3.63119e+05 Fmax= 2.67548e+03, atom= 1546
+Step=  206, Dmax= 7.6e-03 nm, Epot= -3.63190e+05 Fmax= 9.11991e+03, atom= 1546
+Step=  207, Dmax= 9.2e-03 nm, Epot= -3.63311e+05 Fmax= 4.92606e+03, atom= 1546
+Step=  208, Dmax= 1.1e-02 nm, Epot= -3.63297e+05 Fmax= 1.20071e+04, atom= 1546Step=  209, Dmax= 5.5e-03 nm, Epot= -3.63386e+05 Fmax= 3.54123e+03, atom= 1546
+Step=  210, Dmax= 6.6e-03 nm, Epot= -3.63451e+05 Fmax= 6.54252e+03, atom= 1546
+Step=  211, Dmax= 7.9e-03 nm, Epot= -3.63528e+05 Fmax= 5.64118e+03, atom= 1546
+Step=  212, Dmax= 9.5e-03 nm, Epot= -3.63564e+05 Fmax= 8.90100e+03, atom= 1546
+Step=  213, Dmax= 1.1e-02 nm, Epot= -3.63639e+05 Fmax= 8.62287e+03, atom= 1546
+Step=  214, Dmax= 1.4e-02 nm, Epot= -3.63632e+05 Fmax= 1.23247e+04, atom= 1546Step=  215, Dmax= 6.8e-03 nm, Epot= -3.63761e+05 Fmax= 1.85737e+03, atom= 1546
+Step=  216, Dmax= 8.2e-03 nm, Epot= -3.63862e+05 Fmax= 1.08587e+04, atom= 1546
+Step=  217, Dmax= 9.9e-03 nm, Epot= -3.64021e+05 Fmax= 4.24863e+03, atom= 1546
+Step=  218, Dmax= 1.2e-02 nm, Epot= -3.63964e+05 Fmax= 1.39641e+04, atom= 1546Step=  219, Dmax= 5.9e-03 nm, Epot= -3.64089e+05 Fmax= 4.85848e+03, atom= 1546
+Step=  220, Dmax= 7.1e-03 nm, Epot= -3.64148e+05 Fmax= 5.99336e+03, atom= 1546
+Step=  221, Dmax= 8.5e-03 nm, Epot= -3.64204e+05 Fmax= 7.10500e+03, atom= 1546
+Step=  222, Dmax= 1.0e-02 nm, Epot= -3.64250e+05 Fmax= 8.53337e+03, atom= 1546
+Step=  223, Dmax= 1.2e-02 nm, Epot= -3.64286e+05 Fmax= 1.03012e+04, atom= 1546
+Step=  224, Dmax= 1.5e-02 nm, Epot= -3.64306e+05 Fmax= 1.22160e+04, atom= 1546
+Step=  225, Dmax= 1.8e-02 nm, Epot= -3.64297e+05 Fmax= 1.48547e+04, atom= 1546Step=  226, Dmax= 8.8e-03 nm, Epot= -3.64512e+05 Fmax= 1.33525e+03, atom= 1546
+Step=  227, Dmax= 1.1e-02 nm, Epot= -3.64656e+05 Fmax= 1.47061e+04, atom= 1546
+Step=  228, Dmax= 1.3e-02 nm, Epot= -3.64919e+05 Fmax= 4.84018e+03, atom= 1546
+Step=  229, Dmax= 1.5e-02 nm, Epot= -3.64703e+05 Fmax= 1.84673e+04, atom= 1546Step=  230, Dmax= 7.6e-03 nm, Epot= -3.64970e+05 Fmax= 6.82406e+03, atom= 1546
+Step=  231, Dmax= 9.2e-03 nm, Epot= -3.65027e+05 Fmax= 7.25299e+03, atom= 1546
+Step=  232, Dmax= 1.1e-02 nm, Epot= -3.65053e+05 Fmax= 9.55358e+03, atom= 1546
+Step=  233, Dmax= 1.3e-02 nm, Epot= -3.65092e+05 Fmax= 1.06854e+04, atom= 1546
+Step=  234, Dmax= 1.6e-02 nm, Epot= -3.65080e+05 Fmax= 1.35107e+04, atom= 1546Step=  235, Dmax= 7.9e-03 nm, Epot= -3.65255e+05 Fmax= 1.42474e+03, atom= 1546
+Step=  236, Dmax= 9.5e-03 nm, Epot= -3.65365e+05 Fmax= 1.33138e+04, atom= 1546
+Step=  237, Dmax= 1.1e-02 nm, Epot= -3.65589e+05 Fmax= 4.15350e+03, atom= 1546
+Step=  238, Dmax= 1.4e-02 nm, Epot= -3.65428e+05 Fmax= 1.68861e+04, atom= 1546Step=  239, Dmax= 6.8e-03 nm, Epot= -3.65636e+05 Fmax= 6.37051e+03, atom= 1546
+Step=  240, Dmax= 8.2e-03 nm, Epot= -3.65697e+05 Fmax= 6.17644e+03, atom= 1546
+Step=  241, Dmax= 9.8e-03 nm, Epot= -3.65722e+05 Fmax= 8.95208e+03, atom= 1546
+Step=  242, Dmax= 1.2e-02 nm, Epot= -3.65775e+05 Fmax= 9.11885e+03, atom= 1546
+Step=  243, Dmax= 1.4e-02 nm, Epot= -3.65757e+05 Fmax= 1.26291e+04, atom= 1546Step=  244, Dmax= 7.1e-03 nm, Epot= -3.65905e+05 Fmax= 1.76080e+03, atom= 1546
+Step=  245, Dmax= 8.5e-03 nm, Epot= -3.65976e+05 Fmax= 1.11577e+04, atom= 1546
+Step=  246, Dmax= 1.0e-02 nm, Epot= -3.66140e+05 Fmax= 4.51382e+03, atom= 1546
+Step=  247, Dmax= 1.2e-02 nm, Epot= -3.66046e+05 Fmax= 1.41877e+04, atom= 1546Step=  248, Dmax= 6.1e-03 nm, Epot= -3.66196e+05 Fmax= 4.83981e+03, atom= 1546
+Step=  249, Dmax= 7.3e-03 nm, Epot= -3.66240e+05 Fmax= 6.46426e+03, atom= 1546
+Step=  250, Dmax= 8.8e-03 nm, Epot= -3.66289e+05 Fmax= 7.01844e+03, atom= 1546
+Step=  251, Dmax= 1.1e-02 nm, Epot= -3.66315e+05 Fmax= 9.23510e+03, atom= 1546
+Step=  252, Dmax= 1.3e-02 nm, Epot= -3.66351e+05 Fmax= 1.01841e+04, atom= 1546
+Step=  253, Dmax= 1.5e-02 nm, Epot= -3.66330e+05 Fmax= 1.31809e+04, atom= 1546Step=  254, Dmax= 7.6e-03 nm, Epot= -3.66503e+05 Fmax= 1.50685e+03, atom= 1546
+Step=  255, Dmax= 9.1e-03 nm, Epot= -3.66582e+05 Fmax= 1.23506e+04, atom= 1546
+Step=  256, Dmax= 1.1e-02 nm, Epot= -3.66777e+05 Fmax= 4.49583e+03, atom= 1546
+Step=  257, Dmax= 1.3e-02 nm, Epot= -3.66631e+05 Fmax= 1.56031e+04, atom= 1546Step=  258, Dmax= 6.6e-03 nm, Epot= -3.66826e+05 Fmax= 5.55793e+03, atom= 1546
+Step=  259, Dmax= 7.9e-03 nm, Epot= -3.66870e+05 Fmax= 6.58702e+03, atom= 1546
+Step=  260, Dmax= 9.5e-03 nm, Epot= -3.66907e+05 Fmax= 7.90431e+03, atom= 1546
+Step=  261, Dmax= 1.1e-02 nm, Epot= -3.66929e+05 Fmax= 9.55916e+03, atom= 1546
+Step=  262, Dmax= 1.4e-02 nm, Epot= -3.66944e+05 Fmax= 1.13108e+04, atom= 1546
+Step=  263, Dmax= 1.6e-02 nm, Epot= -3.66929e+05 Fmax= 1.37913e+04, atom= 1546Step=  264, Dmax= 8.2e-03 nm, Epot= -3.67127e+05 Fmax= 1.25253e+03, atom= 1546
+Step=  265, Dmax= 9.8e-03 nm, Epot= -3.67222e+05 Fmax= 1.35991e+04, atom= 1546
+Step=  266, Dmax= 1.2e-02 nm, Epot= -3.67459e+05 Fmax= 4.51554e+03, atom= 1546
+Step=  267, Dmax= 1.4e-02 nm, Epot= -3.67249e+05 Fmax= 1.70842e+04, atom= 1546Step=  268, Dmax= 7.1e-03 nm, Epot= -3.67496e+05 Fmax= 6.29266e+03, atom= 1546
+Step=  269, Dmax= 8.5e-03 nm, Epot= -3.67543e+05 Fmax= 6.75764e+03, atom= 1546
+Step=  270, Dmax= 1.0e-02 nm, Epot= -3.67562e+05 Fmax= 8.81843e+03, atom= 1546
+Step=  271, Dmax= 1.2e-02 nm, Epot= -3.67592e+05 Fmax= 9.94555e+03, atom= 1546
+Step=  272, Dmax= 1.5e-02 nm, Epot= -3.67577e+05 Fmax= 1.24827e+04, atom= 1546Step=  273, Dmax= 7.3e-03 nm, Epot= -3.67740e+05 Fmax= 1.27896e+03, atom= 1546
+Step=  274, Dmax= 8.8e-03 nm, Epot= -3.67821e+05 Fmax= 1.23980e+04, atom= 1546
+Step=  275, Dmax= 1.1e-02 nm, Epot= -3.68026e+05 Fmax= 3.79053e+03, atom= 1546
+Step=  276, Dmax= 1.3e-02 nm, Epot= -3.67864e+05 Fmax= 1.57191e+04, atom= 1546Step=  277, Dmax= 6.3e-03 nm, Epot= -3.68061e+05 Fmax= 5.96748e+03, atom= 1546
+Step=  278, Dmax= 7.6e-03 nm, Epot= -3.68115e+05 Fmax= 5.66066e+03, atom= 1546
+Step=  279, Dmax= 9.1e-03 nm, Epot= -3.68129e+05 Fmax= 8.36619e+03, atom= 1546
+Step=  280, Dmax= 1.1e-02 nm, Epot= -3.68178e+05 Fmax= 8.38340e+03, atom= 1546
+Step=  281, Dmax= 1.3e-02 nm, Epot= -3.68150e+05 Fmax= 1.17811e+04, atom= 1546Step=  282, Dmax= 6.6e-03 nm, Epot= -3.68291e+05 Fmax= 1.70300e+03, atom= 1546
+Step=  283, Dmax= 7.9e-03 nm, Epot= -3.68336e+05 Fmax= 1.02689e+04, atom= 1546
+Step=  284, Dmax= 9.5e-03 nm, Epot= -3.68480e+05 Fmax= 4.25778e+03, atom= 1546
+Step=  285, Dmax= 1.1e-02 nm, Epot= -3.68384e+05 Fmax= 1.30755e+04, atom= 1546Step=  286, Dmax= 5.7e-03 nm, Epot= -3.68528e+05 Fmax= 4.41073e+03, atom= 1546
+Step=  287, Dmax= 6.8e-03 nm, Epot= -3.68563e+05 Fmax= 6.06969e+03, atom= 1546
+Step=  288, Dmax= 8.2e-03 nm, Epot= -3.68606e+05 Fmax= 6.42685e+03, atom= 1546
+Step=  289, Dmax= 9.8e-03 nm, Epot= -3.68620e+05 Fmax= 8.64215e+03, atom= 1546
+Step=  290, Dmax= 1.2e-02 nm, Epot= -3.68653e+05 Fmax= 9.35842e+03, atom= 1546
+Step=  291, Dmax= 1.4e-02 nm, Epot= -3.68626e+05 Fmax= 1.23056e+04, atom= 1546Step=  292, Dmax= 7.1e-03 nm, Epot= -3.68789e+05 Fmax= 1.48020e+03, atom= 1546
+Step=  293, Dmax= 8.5e-03 nm, Epot= -3.68832e+05 Fmax= 1.13791e+04, atom= 287
+Step=  294, Dmax= 1.0e-02 nm, Epot= -3.69008e+05 Fmax= 4.23119e+03, atom= 1546
+Step=  295, Dmax= 1.2e-02 nm, Epot= -3.68864e+05 Fmax= 1.44865e+04, atom= 287Step=  296, Dmax= 6.1e-03 nm, Epot= -3.69049e+05 Fmax= 5.14599e+03, atom= 287
+Step=  297, Dmax= 7.3e-03 nm, Epot= -3.69087e+05 Fmax= 6.04243e+03, atom= 1546
+Step=  298, Dmax= 8.8e-03 nm, Epot= -3.69112e+05 Fmax= 7.48176e+03, atom= 287
+Step=  299, Dmax= 1.1e-02 nm, Epot= -3.69137e+05 Fmax= 8.63374e+03, atom= 287
+Step=  300, Dmax= 1.3e-02 nm, Epot= -3.69136e+05 Fmax= 1.08203e+04, atom= 287Step=  301, Dmax= 6.3e-03 nm, Epot= -3.69258e+05 Fmax= 1.09776e+03, atom= 287
+Step=  302, Dmax= 7.6e-03 nm, Epot= -3.69367e+05 Fmax= 1.02995e+04, atom= 287
+Step=  303, Dmax= 9.1e-03 nm, Epot= -3.69515e+05 Fmax= 3.72048e+03, atom= 287
+Step=  304, Dmax= 1.1e-02 nm, Epot= -3.69421e+05 Fmax= 1.29368e+04, atom= 287Step=  305, Dmax= 5.5e-03 nm, Epot= -3.69556e+05 Fmax= 4.61135e+03, atom= 287
+Step=  306, Dmax= 6.6e-03 nm, Epot= -3.69594e+05 Fmax= 5.50800e+03, atom= 287
+Step=  307, Dmax= 7.9e-03 nm, Epot= -3.69627e+05 Fmax= 6.51321e+03, atom= 287
+Step=  308, Dmax= 9.4e-03 nm, Epot= -3.69651e+05 Fmax= 8.03039e+03, atom= 287
+Step=  309, Dmax= 1.1e-02 nm, Epot= -3.69669e+05 Fmax= 9.29483e+03, atom= 287
+Step=  310, Dmax= 1.4e-02 nm, Epot= -3.69659e+05 Fmax= 1.16083e+04, atom= 287Step=  311, Dmax= 6.8e-03 nm, Epot= -3.69802e+05 Fmax= 1.16287e+03, atom= 287
+Step=  312, Dmax= 8.2e-03 nm, Epot= -3.69884e+05 Fmax= 1.11059e+04, atom= 287
+Step=  313, Dmax= 9.8e-03 nm, Epot= -3.70050e+05 Fmax= 3.96215e+03, atom= 287
+Step=  314, Dmax= 1.2e-02 nm, Epot= -3.69922e+05 Fmax= 1.39504e+04, atom= 287Step=  315, Dmax= 5.9e-03 nm, Epot= -3.70086e+05 Fmax= 4.99805e+03, atom= 287
+Step=  316, Dmax= 7.0e-03 nm, Epot= -3.70121e+05 Fmax= 5.87390e+03, atom= 287
+Step=  317, Dmax= 8.5e-03 nm, Epot= -3.70151e+05 Fmax= 7.05088e+03, atom= 287
+Step=  318, Dmax= 1.0e-02 nm, Epot= -3.70168e+05 Fmax= 8.57506e+03, atom= 287
+Step=  319, Dmax= 1.2e-02 nm, Epot= -3.70178e+05 Fmax= 1.00492e+04, atom= 287
+Step=  320, Dmax= 1.5e-02 nm, Epot= -3.70163e+05 Fmax= 1.24096e+04, atom= 287Step=  321, Dmax= 7.3e-03 nm, Epot= -3.70328e+05 Fmax= 1.18781e+03, atom= 287
+Step=  322, Dmax= 8.8e-03 nm, Epot= -3.70390e+05 Fmax= 1.20102e+04, atom= 287
+Step=  323, Dmax= 1.1e-02 nm, Epot= -3.70576e+05 Fmax= 4.18550e+03, atom= 287
+Step=  324, Dmax= 1.3e-02 nm, Epot= -3.70414e+05 Fmax= 1.50743e+04, atom= 287Step=  325, Dmax= 6.3e-03 nm, Epot= -3.70609e+05 Fmax= 5.44956e+03, atom= 287
+Step=  326, Dmax= 7.6e-03 nm, Epot= -3.70643e+05 Fmax= 6.23090e+03, atom= 287
+Step=  327, Dmax= 9.1e-03 nm, Epot= -3.70665e+05 Fmax= 7.66503e+03, atom= 287
+Step=  328, Dmax= 1.1e-02 nm, Epot= -3.70679e+05 Fmax= 9.12385e+03, atom= 287
+Step=  329, Dmax= 1.3e-02 nm, Epot= -3.70681e+05 Fmax= 1.08966e+04, atom= 287
+Step=  330, Dmax= 1.6e-02 nm, Epot= -3.70659e+05 Fmax= 1.32324e+04, atom= 287Step=  331, Dmax= 7.9e-03 nm, Epot= -3.70848e+05 Fmax= 1.17822e+03, atom= 287
+Step=  332, Dmax= 9.4e-03 nm, Epot= -3.70894e+05 Fmax= 1.30110e+04, atom= 287
+Step=  333, Dmax= 1.1e-02 nm, Epot= -3.71103e+05 Fmax= 4.39880e+03, atom= 287
+Step=  334, Dmax= 1.4e-02 nm, Epot= -3.70898e+05 Fmax= 1.63078e+04, atom= 287Step=  335, Dmax= 6.8e-03 nm, Epot= -3.71131e+05 Fmax= 5.96209e+03, atom= 287
+Step=  336, Dmax= 8.1e-03 nm, Epot= -3.71164e+05 Fmax= 6.58767e+03, atom= 287
+Step=  337, Dmax= 9.8e-03 nm, Epot= -3.71178e+05 Fmax= 8.35186e+03, atom= 287
+Step=  338, Dmax= 1.2e-02 nm, Epot= -3.71192e+05 Fmax= 9.68678e+03, atom= 287
+Step=  339, Dmax= 1.4e-02 nm, Epot= -3.71178e+05 Fmax= 1.18325e+04, atom= 287Step=  340, Dmax= 7.0e-03 nm, Epot= -3.71325e+05 Fmax= 1.08176e+03, atom= 287
+Step=  341, Dmax= 8.4e-03 nm, Epot= -3.71387e+05 Fmax= 1.21576e+04, atom= 287
+Step=  342, Dmax= 1.0e-02 nm, Epot= -3.71573e+05 Fmax= 3.38008e+03, atom= 287
+Step=  343, Dmax= 1.2e-02 nm, Epot= -3.71413e+05 Fmax= 1.54008e+04, atom= 287Step=  344, Dmax= 6.1e-03 nm, Epot= -3.71599e+05 Fmax= 6.01521e+03, atom= 287
+Step=  345, Dmax= 7.3e-03 nm, Epot= -3.71646e+05 Fmax= 5.13917e+03, atom= 287
+Step=  346, Dmax= 8.8e-03 nm, Epot= -3.71645e+05 Fmax= 8.35325e+03, atom= 287Step=  347, Dmax= 4.4e-03 nm, Epot= -3.71700e+05 Fmax= 1.60763e+03, atom= 287
+Step=  348, Dmax= 5.3e-03 nm, Epot= -3.71752e+05 Fmax= 6.34530e+03, atom= 287
+Step=  349, Dmax= 6.3e-03 nm, Epot= -3.71815e+05 Fmax= 3.36273e+03, atom= 287
+Step=  350, Dmax= 7.6e-03 nm, Epot= -3.71814e+05 Fmax= 8.16861e+03, atom= 287Step=  351, Dmax= 3.8e-03 nm, Epot= -3.71853e+05 Fmax= 2.40363e+03, atom= 287
+Step=  352, Dmax= 4.5e-03 nm, Epot= -3.71891e+05 Fmax= 4.62568e+03, atom= 287
+Step=  353, Dmax= 5.4e-03 nm, Epot= -3.71934e+05 Fmax= 3.69282e+03, atom= 287
+Step=  354, Dmax= 6.5e-03 nm, Epot= -3.71954e+05 Fmax= 6.39676e+03, atom= 287
+Step=  355, Dmax= 7.8e-03 nm, Epot= -3.72001e+05 Fmax= 5.59500e+03, atom= 287
+Step=  356, Dmax= 9.4e-03 nm, Epot= -3.71994e+05 Fmax= 8.90019e+03, atom= 287Step=  357, Dmax= 4.7e-03 nm, Epot= -3.72059e+05 Fmax= 1.65338e+03, atom= 287
+Step=  358, Dmax= 5.6e-03 nm, Epot= -3.72105e+05 Fmax= 6.89954e+03, atom= 287
+Step=  359, Dmax= 6.8e-03 nm, Epot= -3.72174e+05 Fmax= 3.53233e+03, atom= 287
+Step=  360, Dmax= 8.1e-03 nm, Epot= -3.72163e+05 Fmax= 8.86712e+03, atom= 287Step=  361, Dmax= 4.1e-03 nm, Epot= -3.72213e+05 Fmax= 2.66789e+03, atom= 287
+Step=  362, Dmax= 4.9e-03 nm, Epot= -3.72245e+05 Fmax= 4.87992e+03, atom= 287
+Step=  363, Dmax= 5.9e-03 nm, Epot= -3.72288e+05 Fmax= 4.06400e+03, atom= 287
+Step=  364, Dmax= 7.0e-03 nm, Epot= -3.72304e+05 Fmax= 6.77425e+03, atom= 287
+Step=  365, Dmax= 8.4e-03 nm, Epot= -3.72347e+05 Fmax= 6.11774e+03, atom= 287
+Step=  366, Dmax= 1.0e-02 nm, Epot= -3.72333e+05 Fmax= 9.45571e+03, atom= 287Step=  367, Dmax= 5.1e-03 nm, Epot= -3.72410e+05 Fmax= 1.67042e+03, atom= 287
+Step=  368, Dmax= 6.1e-03 nm, Epot= -3.72450e+05 Fmax= 7.52656e+03, atom= 287
+Step=  369, Dmax= 7.3e-03 nm, Epot= -3.72526e+05 Fmax= 3.68333e+03, atom= 287
+Step=  370, Dmax= 8.7e-03 nm, Epot= -3.72501e+05 Fmax= 9.64882e+03, atom= 287Step=  371, Dmax= 4.4e-03 nm, Epot= -3.72565e+05 Fmax= 2.98362e+03, atom= 287
+Step=  372, Dmax= 5.2e-03 nm, Epot= -3.72595e+05 Fmax= 5.12191e+03, atom= 287
+Step=  373, Dmax= 6.3e-03 nm, Epot= -3.72635e+05 Fmax= 4.49446e+03, atom= 287
+Step=  374, Dmax= 7.6e-03 nm, Epot= -3.72647e+05 Fmax= 7.14780e+03, atom= 287
+Step=  375, Dmax= 9.1e-03 nm, Epot= -3.72687e+05 Fmax= 6.71164e+03, atom= 287
+Step=  376, Dmax= 1.1e-02 nm, Epot= -3.72670e+05 Fmax= 1.00199e+04, atom= 287Step=  377, Dmax= 5.4e-03 nm, Epot= -3.72759e+05 Fmax= 1.65612e+03, atom= 287
+Step=  378, Dmax= 6.5e-03 nm, Epot= -3.72792e+05 Fmax= 8.23131e+03, atom= 287
+Step=  379, Dmax= 7.8e-03 nm, Epot= -3.72880e+05 Fmax= 3.81496e+03, atom= 287
+Step=  380, Dmax= 9.4e-03 nm, Epot= -3.72836e+05 Fmax= 1.05192e+04, atom= 287Step=  381, Dmax= 4.7e-03 nm, Epot= -3.72917e+05 Fmax= 3.35328e+03, atom= 287
+Step=  382, Dmax= 5.6e-03 nm, Epot= -3.72942e+05 Fmax= 5.35112e+03, atom= 287
+Step=  383, Dmax= 6.8e-03 nm, Epot= -3.72981e+05 Fmax= 4.98738e+03, atom= 287
+Step=  384, Dmax= 8.1e-03 nm, Epot= -3.72988e+05 Fmax= 7.51932e+03, atom= 287
+Step=  385, Dmax= 9.7e-03 nm, Epot= -3.73025e+05 Fmax= 7.37977e+03, atom= 287
+Step=  386, Dmax= 1.2e-02 nm, Epot= -3.73002e+05 Fmax= 1.05960e+04, atom= 287Step=  387, Dmax= 5.8e-03 nm, Epot= -3.73107e+05 Fmax= 1.61065e+03, atom= 287
+Step=  388, Dmax= 7.0e-03 nm, Epot= -3.73133e+05 Fmax= 9.01684e+03, atom= 287
+Step=  389, Dmax= 8.4e-03 nm, Epot= -3.73232e+05 Fmax= 3.92870e+03, atom= 287
+Step=  390, Dmax= 1.0e-02 nm, Epot= -3.73167e+05 Fmax= 1.14823e+04, atom= 287Step=  391, Dmax= 5.1e-03 nm, Epot= -3.73267e+05 Fmax= 3.77811e+03, atom= 287
+Step=  392, Dmax= 6.1e-03 nm, Epot= -3.73291e+05 Fmax= 5.57033e+03, atom= 287
+Step=  393, Dmax= 7.3e-03 nm, Epot= -3.73324e+05 Fmax= 5.54432e+03, atom= 287
+Step=  394, Dmax= 8.7e-03 nm, Epot= -3.73330e+05 Fmax= 7.89128e+03, atom= 287
+Step=  395, Dmax= 1.0e-02 nm, Epot= -3.73360e+05 Fmax= 8.12427e+03, atom= 287
+Step=  396, Dmax= 1.3e-02 nm, Epot= -3.73335e+05 Fmax= 1.11889e+04, atom= 287Step=  397, Dmax= 6.3e-03 nm, Epot= -3.73453e+05 Fmax= 1.53565e+03, atom= 287
+Step=  398, Dmax= 7.5e-03 nm, Epot= -3.73472e+05 Fmax= 9.88368e+03, atom= 287
+Step=  399, Dmax= 9.0e-03 nm, Epot= -3.73588e+05 Fmax= 4.02893e+03, atom= 287
+Step=  400, Dmax= 1.1e-02 nm, Epot= -3.73498e+05 Fmax= 1.25392e+04, atom= 287Step=  401, Dmax= 5.4e-03 nm, Epot= -3.73619e+05 Fmax= 4.25703e+03, atom= 287
+Step=  402, Dmax= 6.5e-03 nm, Epot= -3.73644e+05 Fmax= 5.78429e+03, atom= 287
+Step=  403, Dmax= 7.8e-03 nm, Epot= -3.73673e+05 Fmax= 6.16421e+03, atom= 287
+Step=  404, Dmax= 9.4e-03 nm, Epot= -3.73677e+05 Fmax= 8.27008e+03, atom= 287
+Step=  405, Dmax= 1.1e-02 nm, Epot= -3.73698e+05 Fmax= 8.94524e+03, atom= 287
+Step=  406, Dmax= 1.4e-02 nm, Epot= -3.73671e+05 Fmax= 1.18044e+04, atom= 287Step=  407, Dmax= 6.8e-03 nm, Epot= -3.73804e+05 Fmax= 1.43436e+03, atom= 287
+Step=  408, Dmax= 8.1e-03 nm, Epot= -3.73818e+05 Fmax= 1.08338e+04, atom= 287
+Step=  409, Dmax= 9.7e-03 nm, Epot= -3.73955e+05 Fmax= 4.11963e+03, atom= 287
+Step=  410, Dmax= 1.2e-02 nm, Epot= -3.73832e+05 Fmax= 1.36916e+04, atom= 287Step=  411, Dmax= 5.8e-03 nm, Epot= -3.73983e+05 Fmax= 4.78850e+03, atom= 287
+Step=  412, Dmax= 7.0e-03 nm, Epot= -3.74004e+05 Fmax= 5.99823e+03, atom= 287
+Step=  413, Dmax= 8.4e-03 nm, Epot= -3.74026e+05 Fmax= 6.84665e+03, atom= 287
+Step=  414, Dmax= 1.0e-02 nm, Epot= -3.74032e+05 Fmax= 8.66090e+03, atom= 287
+Step=  415, Dmax= 1.2e-02 nm, Epot= -3.74041e+05 Fmax= 9.84361e+03, atom= 287
+Step=  416, Dmax= 1.5e-02 nm, Epot= -3.74013e+05 Fmax= 1.24494e+04, atom= 287Step=  417, Dmax= 7.3e-03 nm, Epot= -3.74167e+05 Fmax= 1.30999e+03, atom= 287
+Step=  418, Dmax= 8.7e-03 nm, Epot= -3.74174e+05 Fmax= 1.18643e+04, atom= 287
+Step=  419, Dmax= 1.0e-02 nm, Epot= -3.74335e+05 Fmax= 4.21021e+03, atom= 287
+Step=  420, Dmax= 1.3e-02 nm, Epot= -3.74176e+05 Fmax= 1.49363e+04, atom= 287Step=  421, Dmax= 6.3e-03 nm, Epot= -3.74358e+05 Fmax= 5.36712e+03, atom= 287
+Step=  422, Dmax= 7.5e-03 nm, Epot= -3.74381e+05 Fmax= 6.22171e+03, atom= 287
+Step=  423, Dmax= 9.0e-03 nm, Epot= -3.74394e+05 Fmax= 7.58665e+03, atom= 287
+Step=  424, Dmax= 1.1e-02 nm, Epot= -3.74402e+05 Fmax= 9.07550e+03, atom= 287
+Step=  425, Dmax= 1.3e-02 nm, Epot= -3.74397e+05 Fmax= 1.08141e+04, atom= 287Step=  426, Dmax= 6.5e-03 nm, Epot= -3.74510e+05 Fmax= 8.77496e+02, atom= 287
+
+writing lowest energy coordinates.
+
+Steepest Descents converged to Fmax < 1000 in 427 steps
+Potential Energy  = -3.7451022e+05
+Maximum force     =  8.7749603e+02 on atom 287
+Norm of force     =  3.3055719e+01
+
+GROMACS reminds you: "Mendeleev's first attempt, the perfluoric table, was a total disaster, and his subsequent attempts, the perchloric and perbromic tables, were not favorably received. Only his fourth attempt, the periodic table, gained general acceptance." (Anonymous)
+
+[Step 5/7] NVT平衡 (100ps)...
+                      :-) GROMACS - gmx grompp, 2023.2 (-:
+
+Executable:   /usr/local/gromacs/bin/gmx
+Data prefix:  /usr/local/gromacs
+Working dir:  /root/PDIA6_MD/outputs/pose1/production
+Command line:
+  gmx grompp -f nvt.mdp -c em.gro -r em.gro -p topol.top -o nvt.tpr -maxwarn 10
+
+Ignoring obsolete mdp entry 'ns_type'
+
+WARNING 1 [file gaff_bonded.itp, line 35]:
+  Bondtype Angle was defined previously (e.g. in the forcefield files), and
+  has now been defined again. This could happen e.g. if you would use a
+  self-contained molecule .itp file that duplicates or replaces the
+  contents of the standard force-field files. You should check the contents
+  of your files and remove such repetition. If you know you should override
+  the previous definition, then you could choose to suppress this warning
+  with -maxwarn.
+
+  old:                                          120.4 669.44 120.4 669.44 
+  new: c3   c    o     1   123.10   669.44
+
+
+WARNING 2 [file gaff_bonded.itp, line 41]:
+  Bondtype Angle was defined previously (e.g. in the forcefield files), and
+  has now been defined again. This could happen e.g. if you would use a
+  self-contained molecule .itp file that duplicates or replaces the
+  contents of the standard force-field files. You should check the contents
+  of your files and remove such repetition. If you know you should override
+  the previous definition, then you could choose to suppress this warning
+  with -maxwarn.
+
+  old:                                          109.5 418.4 109.5 418.4 
+  new: n    c3   c3    1   111.10   527.18
+
+Generating 1-4 interactions: fudge = 0.5
+
+NOTE 1 [file topol.top, line 129]:
+  System has non-zero total charge: -0.000500
+  Total charge should normally be an integer. See
+  http://www.gromacs.org/Documentation/Floating_Point_Arithmetic
+  for discussion on how close it should be to an integer.
+
+
+
+
+WARNING 3 [file topol.top, line 129]:
+  You are using Ewald electrostatics in a system with net charge. This can
+  lead to severe artifacts, such as ions moving into regions with low
+  dielectric, due to the uniform background charge. We suggest to
+  neutralize your system with counter ions, possibly in combination with a
+  physiological salt concentration.
+
+Setting the LD random seed to -436781121
+
+Generated 378 of the 378 non-bonded parameter combinations
+
+Generated 378 of the 378 1-4 parameter combinations
+
+Excluding 3 bonded neighbours molecule type 'system1'
+
+turning H bonds into constraints...
+
+Excluding 3 bonded neighbours molecule type 'PIL'
+
+turning H bonds into constraints...
+
+Excluding 2 bonded neighbours molecule type 'SOL'
+
+turning H bonds into constraints...
+
+Excluding 1 bonded neighbours molecule type 'NA'
+
+turning H bonds into constraints...
+
+Excluding 1 bonded neighbours molecule type 'CL'
+
+turning H bonds into constraints...
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+J. S. Hub, B. L. de Groot, H. Grubmueller, G. Groenhof
+Quantifying Artifacts in Ewald Simulations of Inhomogeneous Systems with a Net
+Charge
+J. Chem. Theory Comput. 10 (2014) pp. 381-393
+-------- -------- --- Thank You --- -------- --------
+
+Number of degrees of freedom in T-Coupling group Protein is 4472.73
+Number of degrees of freedom in T-Coupling group non-Protein is 45514.27
+
+There was 1 NOTE
+
+There were 3 WARNINGs
+
+GROMACS reminds you: "Martin [Karplus] had a green laser, Arieh [Warshel] had a red laser, I have a *blue* laser" (Michael Levitt, Nobel lecture 2013)
+
+
+Setting gen_seed to -76030217
+
+Velocities were taken from a Maxwell distribution at 300 K
+Analysing residue names:
+There are:   115    Protein residues
+There are:     1      Other residues
+There are:  7548      Water residues
+There are:    47        Ion residues
+Analysing Protein...
+Analysing residues not classified as Protein/DNA/RNA/Water and splitting into groups...
+
+The largest distance between excluded atoms is 0.412 nm between atom 522 and 527
+
+Determining Verlet buffer for a tolerance of 0.005 kJ/mol/ps at 300 K
+
+Calculated rlist for 1x1 atom pair-list as 1.034 nm, buffer size 0.034 nm
+
+Set rlist, assuming 4x4 atom pair-list, to 1.000 nm, buffer size 0.000 nm
+
+Note that mdrun will redetermine rlist based on the actual pair-list setup
+Calculating fourier grid dimensions for X Y Z
+Using a fourier grid of 48x48x48, spacing 0.148 0.148 0.148
+
+Estimate for the relative computational load of the PME mesh part: 0.20
+
+This run will generate roughly 8 Mb of data
+                      :-) GROMACS - gmx mdrun, 2023.2 (-:
+
+Executable:   /usr/local/gromacs/bin/gmx
+Data prefix:  /usr/local/gromacs
+Working dir:  /root/PDIA6_MD/outputs/pose1/production
+Command line:
+  gmx mdrun -deffnm nvt -nb gpu -ntmpi 1 -ntomp 16
+
+Compiled SIMD is AVX_256, but AVX_512 might be faster (see log).
+Reading file nvt.tpr, VERSION 2023.2 (single precision)
+Changing nstlist from 10 to 100, rlist from 1 to 1.154
+
+Update groups can not be used for this system because atoms that are (in)directly constrained together are interdispersed with other atoms
+
+1 GPU selected for this run.
+Mapping of GPU IDs to the 2 GPU tasks in the 1 rank on this node:
+  PP:0,PME:0
+PP tasks will do (non-perturbed) short-ranged interactions on the GPU
+PP task will update and constrain coordinates on the GPU
+PME tasks will do all aspects on the GPU
+Using 1 MPI thread
+Using 16 OpenMP threads 
+
+
+NOTE: OS CPU limit is lower than logical cpu count, thread pinning disabled.
+starting mdrun 'PDIA6-ProIle complex pose1 in water'
+50000 steps,    100.0 ps.
+
+Writing final coordinates.
+
+               Core t (s)   Wall t (s)        (%)
+       Time:      190.518       11.915     1599.0
+                 (ns/day)    (hour/ns)
+Performance:      725.168        0.033
+
+GROMACS reminds you: "There is no place like ~" (Anonymous)
+
+[Step 6/7] NPT平衡 (100ps)...
+                      :-) GROMACS - gmx grompp, 2023.2 (-:
+
+Executable:   /usr/local/gromacs/bin/gmx
+Data prefix:  /usr/local/gromacs
+Working dir:  /root/PDIA6_MD/outputs/pose1/production
+Command line:
+  gmx grompp -f npt.mdp -c nvt.gro -r nvt.gro -t nvt.cpt -p topol.top -o npt.tpr -maxwarn 10
+
+Ignoring obsolete mdp entry 'ns_type'
+
+WARNING 1 [file gaff_bonded.itp, line 35]:
+  Bondtype Angle was defined previously (e.g. in the forcefield files), and
+  has now been defined again. This could happen e.g. if you would use a
+  self-contained molecule .itp file that duplicates or replaces the
+  contents of the standard force-field files. You should check the contents
+  of your files and remove such repetition. If you know you should override
+  the previous definition, then you could choose to suppress this warning
+  with -maxwarn.
+
+  old:                                          120.4 669.44 120.4 669.44 
+  new: c3   c    o     1   123.10   669.44
+
+
+WARNING 2 [file gaff_bonded.itp, line 41]:
+  Bondtype Angle was defined previously (e.g. in the forcefield files), and
+  has now been defined again. This could happen e.g. if you would use a
+  self-contained molecule .itp file that duplicates or replaces the
+  contents of the standard force-field files. You should check the contents
+  of your files and remove such repetition. If you know you should override
+  the previous definition, then you could choose to suppress this warning
+  with -maxwarn.
+
+  old:                                          109.5 418.4 109.5 418.4 
+  new: n    c3   c3    1   111.10   527.18
+
+Generating 1-4 interactions: fudge = 0.5
+
+NOTE 1 [file topol.top, line 129]:
+  System has non-zero total charge: -0.000500
+  Total charge should normally be an integer. See
+  http://www.gromacs.org/Documentation/Floating_Point_Arithmetic
+  for discussion on how close it should be to an integer.
+
+
+
+
+WARNING 3 [file topol.top, line 129]:
+  You are using Ewald electrostatics in a system with net charge. This can
+  lead to severe artifacts, such as ions moving into regions with low
+  dielectric, due to the uniform background charge. We suggest to
+  neutralize your system with counter ions, possibly in combination with a
+  physiological salt concentration.
+
+Setting the LD random seed to -11026458
+
+Generated 378 of the 378 non-bonded parameter combinations
+
+Generated 378 of the 378 1-4 parameter combinations
+
+Excluding 3 bonded neighbours molecule type 'system1'
+
+turning H bonds into constraints...
+
+Excluding 3 bonded neighbours molecule type 'PIL'
+
+turning H bonds into constraints...
+
+Excluding 2 bonded neighbours molecule type 'SOL'
+
+turning H bonds into constraints...
+
+Excluding 1 bonded neighbours molecule type 'NA'
+
+turning H bonds into constraints...
+
+Excluding 1 bonded neighbours molecule type 'CL'
+
+turning H bonds into constraints...
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+J. S. Hub, B. L. de Groot, H. Grubmueller, G. Groenhof
+Quantifying Artifacts in Ewald Simulations of Inhomogeneous Systems with a Net
+Charge
+J. Chem. Theory Comput. 10 (2014) pp. 381-393
+-------- -------- --- Thank You --- -------- --------
+
+Number of degrees of freedom in T-Coupling group Protein is 4472.73
+Number of degrees of freedom in T-Coupling group non-Protein is 45514.27
+Last frame         -1 time  100.000   
+
+There was 1 NOTE
+
+There were 3 WARNINGs
+
+GROMACS reminds you: "There is no place like ~" (Anonymous)
+
+Analysing residue names:
+There are:   115    Protein residues
+There are:     1      Other residues
+There are:  7548      Water residues
+There are:    47        Ion residues
+Analysing Protein...
+Analysing residues not classified as Protein/DNA/RNA/Water and splitting into groups...
+
+The largest distance between excluded atoms is 0.419 nm between atom 522 and 527
+
+Determining Verlet buffer for a tolerance of 0.005 kJ/mol/ps at 300 K
+
+Calculated rlist for 1x1 atom pair-list as 1.034 nm, buffer size 0.034 nm
+
+Set rlist, assuming 4x4 atom pair-list, to 1.000 nm, buffer size 0.000 nm
+
+Note that mdrun will redetermine rlist based on the actual pair-list setup
+
+Reading Coordinates, Velocities and Box size from old trajectory
+
+Will read whole trajectory
+
+Using frame at t = 100 ps
+
+Starting time for run is 0 ps
+Calculating fourier grid dimensions for X Y Z
+Using a fourier grid of 48x48x48, spacing 0.148 0.148 0.148
+
+Estimate for the relative computational load of the PME mesh part: 0.20
+
+This run will generate roughly 8 Mb of data
+                      :-) GROMACS - gmx mdrun, 2023.2 (-:
+
+Executable:   /usr/local/gromacs/bin/gmx
+Data prefix:  /usr/local/gromacs
+Working dir:  /root/PDIA6_MD/outputs/pose1/production
+Command line:
+  gmx mdrun -deffnm npt -nb gpu -ntmpi 1 -ntomp 16
+
+Compiled SIMD is AVX_256, but AVX_512 might be faster (see log).
+Reading file npt.tpr, VERSION 2023.2 (single precision)
+Changing nstlist from 10 to 100, rlist from 1 to 1.155
+
+Update groups can not be used for this system because atoms that are (in)directly constrained together are interdispersed with other atoms
+
+1 GPU selected for this run.
+Mapping of GPU IDs to the 2 GPU tasks in the 1 rank on this node:
+  PP:0,PME:0
+PP tasks will do (non-perturbed) short-ranged interactions on the GPU
+PP task will update and constrain coordinates on the GPU
+PME tasks will do all aspects on the GPU
+Using 1 MPI thread
+Using 16 OpenMP threads 
+
+
+NOTE: OS CPU limit is lower than logical cpu count, thread pinning disabled.
+starting mdrun 'PDIA6-ProIle complex pose1 in water'
+50000 steps,    100.0 ps.
+
+Writing final coordinates.
+
+NOTE: 10 % of the run time was spent in pair search,
+      you might want to increase nstlist (this has no effect on accuracy)
+
+               Core t (s)   Wall t (s)        (%)
+       Time:      143.252        8.958     1599.2
+                 (ns/day)    (hour/ns)
+Performance:      964.544        0.025
+
+GROMACS reminds you: "I didn't know what MD was. I think I've managed to catch up." (Berk Hess)
+
+[Step 7/7] 生产MD (100ns)...
+                      :-) GROMACS - gmx grompp, 2023.2 (-:
+
+Executable:   /usr/local/gromacs/bin/gmx
+Data prefix:  /usr/local/gromacs
+Working dir:  /root/PDIA6_MD/outputs/pose1/production
+Command line:
+  gmx grompp -f md.mdp -c npt.gro -t npt.cpt -p topol.top -o md.tpr -maxwarn 10
+
+Ignoring obsolete mdp entry 'ns_type'
+
+WARNING 1 [file gaff_bonded.itp, line 35]:
+  Bondtype Angle was defined previously (e.g. in the forcefield files), and
+  has now been defined again. This could happen e.g. if you would use a
+  self-contained molecule .itp file that duplicates or replaces the
+  contents of the standard force-field files. You should check the contents
+  of your files and remove such repetition. If you know you should override
+  the previous definition, then you could choose to suppress this warning
+  with -maxwarn.
+
+  old:                                          120.4 669.44 120.4 669.44 
+  new: c3   c    o     1   123.10   669.44
+
+
+WARNING 2 [file gaff_bonded.itp, line 41]:
+  Bondtype Angle was defined previously (e.g. in the forcefield files), and
+  has now been defined again. This could happen e.g. if you would use a
+  self-contained molecule .itp file that duplicates or replaces the
+  contents of the standard force-field files. You should check the contents
+  of your files and remove such repetition. If you know you should override
+  the previous definition, then you could choose to suppress this warning
+  with -maxwarn.
+
+  old:                                          109.5 418.4 109.5 418.4 
+  new: n    c3   c3    1   111.10   527.18
+
+Generating 1-4 interactions: fudge = 0.5
+
+NOTE 1 [file topol.top, line 129]:
+  System has non-zero total charge: -0.000500
+  Total charge should normally be an integer. See
+  http://www.gromacs.org/Documentation/Floating_Point_Arithmetic
+  for discussion on how close it should be to an integer.
+
+
+
+
+WARNING 3 [file topol.top, line 129]:
+  You are using Ewald electrostatics in a system with net charge. This can
+  lead to severe artifacts, such as ions moving into regions with low
+  dielectric, due to the uniform background charge. We suggest to
+  neutralize your system with counter ions, possibly in combination with a
+  physiological salt concentration.
+
+Setting the LD random seed to -335609865
+
+Generated 378 of the 378 non-bonded parameter combinations
+
+Generated 378 of the 378 1-4 parameter combinations
+
+Excluding 3 bonded neighbours molecule type 'system1'
+
+turning H bonds into constraints...
+
+Excluding 3 bonded neighbours molecule type 'PIL'
+
+turning H bonds into constraints...
+
+Excluding 2 bonded neighbours molecule type 'SOL'
+
+turning H bonds into constraints...
+
+Excluding 1 bonded neighbours molecule type 'NA'
+
+turning H bonds into constraints...
+
+Excluding 1 bonded neighbours molecule type 'CL'
+
+turning H bonds into constraints...
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+J. S. Hub, B. L. de Groot, H. Grubmueller, G. Groenhof
+Quantifying Artifacts in Ewald Simulations of Inhomogeneous Systems with a Net
+Charge
+J. Chem. Theory Comput. 10 (2014) pp. 381-393
+-------- -------- --- Thank You --- -------- --------
+
+Number of degrees of freedom in T-Coupling group Protein is 4472.73
+Number of degrees of freedom in T-Coupling group non-Protein is 45514.27
+Last frame         -1 time  100.000   
+
+There was 1 NOTE
+
+There were 3 WARNINGs
+
+GROMACS reminds you: "I didn't know what MD was. I think I've managed to catch up." (Berk Hess)
+
+Analysing residue names:
+There are:   115    Protein residues
+There are:     1      Other residues
+There are:  7548      Water residues
+There are:    47        Ion residues
+Analysing Protein...
+Analysing residues not classified as Protein/DNA/RNA/Water and splitting into groups...
+
+The largest distance between excluded atoms is 0.417 nm between atom 5 and 15
+
+Determining Verlet buffer for a tolerance of 0.005 kJ/mol/ps at 300 K
+
+Calculated rlist for 1x1 atom pair-list as 1.034 nm, buffer size 0.034 nm
+
+Set rlist, assuming 4x4 atom pair-list, to 1.000 nm, buffer size 0.000 nm
+
+Note that mdrun will redetermine rlist based on the actual pair-list setup
+
+Reading Coordinates, Velocities and Box size from old trajectory
+
+Will read whole trajectory
+
+Using frame at t = 100 ps
+
+Starting time for run is 0 ps
+Calculating fourier grid dimensions for X Y Z
+Using a fourier grid of 44x44x44, spacing 0.160 0.160 0.160
+
+Estimate for the relative computational load of the PME mesh part: 0.19
+
+This run will generate roughly 1211 Mb of data
+                      :-) GROMACS - gmx mdrun, 2023.2 (-:
+
+Executable:   /usr/local/gromacs/bin/gmx
+Data prefix:  /usr/local/gromacs
+Working dir:  /root/PDIA6_MD/outputs/pose1/production
+Command line:
+  gmx mdrun -deffnm md -nb gpu -ntmpi 1 -ntomp 16
+
+Compiled SIMD is AVX_256, but AVX_512 might be faster (see log).
+Reading file md.tpr, VERSION 2023.2 (single precision)
+Changing nstlist from 10 to 100, rlist from 1 to 1.156
+
+Update groups can not be used for this system because atoms that are (in)directly constrained together are interdispersed with other atoms
+
+1 GPU selected for this run.
+Mapping of GPU IDs to the 2 GPU tasks in the 1 rank on this node:
+  PP:0,PME:0
+PP tasks will do (non-perturbed) short-ranged interactions on the GPU
+PP task will update and constrain coordinates on the GPU
+PME tasks will do all aspects on the GPU
+Using 1 MPI thread
+Using 16 OpenMP threads 
+
+
+NOTE: OS CPU limit is lower than logical cpu count, thread pinning disabled.
+starting mdrun 'PDIA6-ProIle complex pose1 in water'
+50000000 steps, 100000.0 ps.

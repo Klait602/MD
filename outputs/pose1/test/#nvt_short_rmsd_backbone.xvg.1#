@@ -1,0 +1,24 @@
+# This file was created Wed Mar  4 00:05:56 2026
+# Created by:
+#                       :-) GROMACS - gmx rms, 2023.2 (-:
+# 
+# Executable:   /usr/local/gromacs/bin/gmx
+# Data prefix:  /usr/local/gromacs
+# Working dir:  /root/PDIA6_MD/outputs/pose1/test
+# Command line:
+#   gmx rms -s nvt_short.tpr -f nvt_short.trr -o nvt_short_rmsd_backbone.xvg -tu ps
+# gmx rms is part of G R O M A C S:
+#
+# Gromacs Runs On Most of All Computer Systems
+#
+@    title "RMSD"
+@    xaxis  label "Time (ps)"
+@    yaxis  label "RMSD (nm)"
+@TYPE xy
+@ subtitle "Backbone after lsq fit to Backbone"
+   0.0000000    0.0000316
+   0.2000000    0.0334243
+   0.4000000    0.0559370
+   0.6000000    0.0725306
+   0.8000000    0.0792893
+   1.0000000    0.0830054

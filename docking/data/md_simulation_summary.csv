@@ -1,0 +1,16 @@
+Parameter,Value
+Total simulation time,68 ps
+Timestep,2 fs
+Temperature,300 K
+Pressure,1 bar
+Force field (protein),Amber14SB
+Force field (water),TIP3P
+Box type,"Cubic, 10 Å padding"
+Water molecules,5649
+Na+ ions,15
+Cl- ions,16
+Total atoms,18802
+Protein RMSD (mean),0.59 Å
+Protein RMSD (std),0.12 Å
+Ligand RMSD (mean),0.58 Å
+Ligand RMSD (std),0.16 Å

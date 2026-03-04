@@ -1,0 +1,4391 @@
+                      :-) GROMACS - gmx mdrun, 2023.2 (-:
+
+Copyright 1991-2023 The GROMACS Authors.
+GROMACS is free software; you can redistribute it and/or modify it
+under the terms of the GNU Lesser General Public License
+as published by the Free Software Foundation; either version 2.1
+of the License, or (at your option) any later version.
+
+                         Current GROMACS contributors:
+       Mark Abraham           Andrey Alekseenko           Cathrine Bergh      
+      Christian Blau            Eliane Briand             Mahesh Doijade      
+    Stefan Fleischmann           Vytas Gapsys              Gaurav Garg        
+      Sergey Gorelov         Gilles Gouaillardet            Alan Gray         
+     M. Eric Irrgang         Farzaneh Jalalypour            Joe Jordan        
+    Christoph Junghans        Prashanth Kanduri          Sebastian Keller     
+     Carsten Kutzner           Justin A. Lemkul          Magnus Lundborg      
+       Pascal Merz              Vedran Miletic            Dmitry Morozov      
+       Szilard Pall             Roland Schulz             Michael Shirts      
+     Alexey Shvetsov            Balint Soproni         David van der Spoel    
+      Philip Turner             Carsten Uphoff           Alessandra Villa     
+ Sebastian Wingbermuehle        Artem Zhmurov       
+
+                         Previous GROMACS contributors:
+        Emile Apol             Rossen Apostolov           James Barnett       
+  Herman J.C. Berendsen          Par Bjelkmar           Viacheslav Bolnykh    
+        Kevin Boyd            Aldert van Buuren          Carlo Camilloni      
+     Rudi van Drunen            Anton Feenstra           Oliver Fleetwood     
+     Gerrit Groenhof            Bert de Groot             Anca Hamuraru       
+    Vincent Hindriksen          Victor Holanda           Aleksei Iupinov      
+   Dimitrios Karkoulis           Peter Kasson             Sebastian Kehl      
+        Jiri Kraus               Per Larsson              Viveca Lindahl      
+      Erik Marklund           Pieter Meulenhoff           Teemu Murtola       
+       Sander Pronk             Alfons Sijbers            Peter Tieleman      
+       Jon Vincent             Teemu Virolainen         Christian Wennberg    
+       Maarten Wolf       
+
+                  Coordinated by the GROMACS project leaders:
+                    Paul Bauer, Berk Hess, and Erik Lindahl
+
+GROMACS:      gmx mdrun, version 2023.2
+Executable:   /usr/local/gromacs/bin/gmx
+Data prefix:  /usr/local/gromacs
+Working dir:  /root/PDIA6_MD/outputs/pose1/production
+Process ID:   3275
+Command line:
+  gmx mdrun -v -deffnm em -ntmpi 1 -ntomp 16
+
+GROMACS version:    2023.2
+Precision:          mixed
+Memory model:       64 bit
+MPI library:        thread_mpi
+OpenMP support:     enabled (GMX_OPENMP_MAX_THREADS = 128)
+GPU support:        CUDA
+NB cluster size:    8
+SIMD instructions:  AVX_256
+CPU FFT library:    fftw-3.3.8-sse2-avx-avx2-avx2_128
+GPU FFT library:    cuFFT
+Multi-GPU FFT:      none
+RDTSCP usage:       enabled
+TNG support:        enabled
+Hwloc support:      disabled
+Tracing support:    disabled
+C compiler:         /usr/bin/cc GNU 11.3.0
+C compiler flags:   -fexcess-precision=fast -funroll-all-loops -mavx -Wno-missing-field-initializers -O3 -DNDEBUG
+C++ compiler:       /usr/bin/c++ GNU 11.3.0
+C++ compiler flags: -fexcess-precision=fast -funroll-all-loops -mavx -Wno-missing-field-initializers -Wno-cast-function-type-strict SHELL:-fopenmp -O3 -DNDEBUG
+BLAS library:       
+LAPACK library:     
+CUDA compiler:      /usr/local/cuda/bin/nvcc nvcc: NVIDIA (R) Cuda compiler driver;Copyright (c) 2005-2022 NVIDIA Corporation;Built on Wed_Sep_21_10:33:58_PDT_2022;Cuda compilation tools, release 11.8, V11.8.89;Build cuda_11.8.r11.8/compiler.31833905_0
+CUDA compiler flags:-std=c++17;--generate-code=arch=compute_35,code=sm_35;--generate-code=arch=compute_37,code=sm_37;--generate-code=arch=compute_50,code=sm_50;--generate-code=arch=compute_52,code=sm_52;--generate-code=arch=compute_60,code=sm_60;--generate-code=arch=compute_61,code=sm_61;--generate-code=arch=compute_70,code=sm_70;--generate-code=arch=compute_75,code=sm_75;--generate-code=arch=compute_80,code=sm_80;--generate-code=arch=compute_86,code=sm_86;--generate-code=arch=compute_89,code=sm_89;--generate-code=arch=compute_90,code=sm_90;-Wno-deprecated-gpu-targets;--generate-code=arch=compute_53,code=sm_53;--generate-code=arch=compute_80,code=sm_80;-use_fast_math;-Xptxas;-warn-double-usage;-Xptxas;-Werror;-D_FORCE_INLINES;-fexcess-precision=fast -funroll-all-loops -mavx -Wno-missing-field-initializers -Wno-cast-function-type-strict SHELL:-fopenmp -O3 -DNDEBUG
+CUDA driver:        13.0
+CUDA runtime:       11.80
+
+
+Running on 1 node with total 96 cores, 192 processing units, 1 compatible GPU
+Hardware detected on host autodl-container-45c84fb2e9-fa5bc4ed:
+  CPU info:
+    Vendor: Intel
+    Brand:  Intel(R) Xeon(R) Platinum 8474C
+    Family: 6   Model: 143   Stepping: 8
+    Features: aes apic avx avx2 avx512f avx512cd avx512bw avx512vl avx512bf16 avx512secondFMA clfsh cmov cx8 cx16 f16c fma htt intel lahf mmx msr nonstop_tsc pcid pclmuldq pdcm pdpe1gb popcnt pse rdrnd rdtscp sha sse2 sse3 sse4.1 sse4.2 ssse3 tdt x2apic
+    Number of AVX-512 FMA units: 2
+  Hardware topology: Basic
+    Packages, cores, and logical processors:
+    [indices refer to OS logical processors]
+      Package  0: [   0  96] [   1  97] [   2  98] [   3  99] [   4 100] [   5 101] [   6 102] [   7 103] [   8 104] [   9 105] [  10 106] [  11 107] [  12 108] [  13 109] [  14 110] [  15 111] [  16 112] [  17 113] [  18 114] [  19 115] [  20 116] [  21 117] [  22 118] [  23 119] [  24 120] [  25 121] [  26 122] [  27 123] [  28 124] [  29 125] [  30 126] [  31 127] [  32 128] [  33 129] [  34 130] [  35 131] [  36 132] [  37 133] [  38 134] [  39 135] [  40 136] [  41 137] [  42 138] [  43 139] [  44 140] [  45 141] [  46 142] [  47 143]
+      Package  1: [  48 144] [  49 145] [  50 146] [  51 147] [  52 148] [  53 149] [  54 150] [  55 151] [  56 152] [  57 153] [  58 154] [  59 155] [  60 156] [  61 157] [  62 158] [  63 159] [  64 160] [  65 161] [  66 162] [  67 163] [  68 164] [  69 165] [  70 166] [  71 167] [  72 168] [  73 169] [  74 170] [  75 171] [  76 172] [  77 173] [  78 174] [  79 175] [  80 176] [  81 177] [  82 178] [  83 179] [  84 180] [  85 181] [  86 182] [  87 183] [  88 184] [  89 185] [  90 186] [  91 187] [  92 188] [  93 189] [  94 190] [  95 191]
+    CPU limit set by OS: 16   Recommended max number of threads: 16
+  GPU info:
+    Number of GPUs detected: 1
+    #0: NVIDIA NVIDIA GeForce RTX 4090 D, compute cap.: 8.9, ECC:  no, stat: compatible
+
+Likely fastest SIMD instructions supported by all nodes: AVX_512
+SIMD instructions selected at compile time:              AVX_256
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+M. J. Abraham, T. Murtola, R. Schulz, S. Páll, J. C. Smith, B. Hess, E.
+Lindahl
+GROMACS: High performance molecular simulations through multi-level
+parallelism from laptops to supercomputers
+SoftwareX 1 (2015) pp. 19-25
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+S. Páll, M. J. Abraham, C. Kutzner, B. Hess, E. Lindahl
+Tackling Exascale Software Challenges in Molecular Dynamics Simulations with
+GROMACS
+In S. Markidis & E. Laure (Eds.), Solving Software Challenges for Exascale 8759 (2015) pp. 3-27
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+S. Pronk, S. Páll, R. Schulz, P. Larsson, P. Bjelkmar, R. Apostolov, M. R.
+Shirts, J. C. Smith, P. M. Kasson, D. van der Spoel, B. Hess, and E. Lindahl
+GROMACS 4.5: a high-throughput and highly parallel open source molecular
+simulation toolkit
+Bioinformatics 29 (2013) pp. 845-54
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+B. Hess and C. Kutzner and D. van der Spoel and E. Lindahl
+GROMACS 4: Algorithms for highly efficient, load-balanced, and scalable
+molecular simulation
+J. Chem. Theory Comput. 4 (2008) pp. 435-447
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+D. van der Spoel, E. Lindahl, B. Hess, G. Groenhof, A. E. Mark and H. J. C.
+Berendsen
+GROMACS: Fast, Flexible and Free
+J. Comp. Chem. 26 (2005) pp. 1701-1719
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+E. Lindahl and B. Hess and D. van der Spoel
+GROMACS 3.0: A package for molecular simulation and trajectory analysis
+J. Mol. Mod. 7 (2001) pp. 306-317
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+H. J. C. Berendsen, D. van der Spoel and R. van Drunen
+GROMACS: A message-passing parallel molecular dynamics implementation
+Comp. Phys. Comm. 91 (1995) pp. 43-56
+-------- -------- --- Thank You --- -------- --------
+
+
+++++ PLEASE CITE THE DOI FOR THIS VERSION OF GROMACS ++++
+https://doi.org/10.5281/zenodo.8134397
+-------- -------- --- Thank You --- -------- --------
+
+
+The number of OpenMP threads was set by environment variable OMP_NUM_THREADS to 16 (and the command-line setting agreed with that)
+
+Input Parameters:
+   integrator                     = steep
+   tinit                          = 0
+   dt                             = 0.001
+   nsteps                         = 50000
+   init-step                      = 0
+   simulation-part                = 1
+   mts                            = false
+   comm-mode                      = Linear
+   nstcomm                        = 100
+   bd-fric                        = 0
+   ld-seed                        = -492611
+   emtol                          = 1000
+   emstep                         = 0.01
+   niter                          = 20
+   fcstep                         = 0
+   nstcgsteep                     = 1000
+   nbfgscorr                      = 10
+   rtpi                           = 0.05
+   nstxout                        = 0
+   nstvout                        = 0
+   nstfout                        = 0
+   nstlog                         = 1000
+   nstcalcenergy                  = 100
+   nstenergy                      = 1000
+   nstxout-compressed             = 0
+   compressed-x-precision         = 1000
+   cutoff-scheme                  = Verlet
+   nstlist                        = 1
+   pbc                            = xyz
+   periodic-molecules             = false
+   verlet-buffer-tolerance        = 0.005
+   rlist                          = 1
+   coulombtype                    = PME
+   coulomb-modifier               = Potential-shift
+   rcoulomb-switch                = 0
+   rcoulomb                       = 1
+   epsilon-r                      = 1
+   epsilon-rf                     = inf
+   vdw-type                       = Cut-off
+   vdw-modifier                   = Potential-shift
+   rvdw-switch                    = 0
+   rvdw                           = 1
+   DispCorr                       = No
+   table-extension                = 1
+   fourierspacing                 = 0.12
+   fourier-nx                     = 60
+   fourier-ny                     = 60
+   fourier-nz                     = 60
+   pme-order                      = 4
+   ewald-rtol                     = 1e-05
+   ewald-rtol-lj                  = 0.001
+   lj-pme-comb-rule               = Geometric
+   ewald-geometry                 = 3d
+   epsilon-surface                = 0
+   ensemble-temperature-setting   = not available
+   ensemble-temperature           = -1
+   tcoupl                         = No
+   nsttcouple                     = -1
+   nh-chain-length                = 0
+   print-nose-hoover-chain-variables = false
+   pcoupl                         = No
+   pcoupltype                     = Isotropic
+   nstpcouple                     = -1
+   tau-p                          = 1
+   compressibility (3x3):
+      compressibility[    0]={ 0.00000e+00,  0.00000e+00,  0.00000e+00}
+      compressibility[    1]={ 0.00000e+00,  0.00000e+00,  0.00000e+00}
+      compressibility[    2]={ 0.00000e+00,  0.00000e+00,  0.00000e+00}
+   ref-p (3x3):
+      ref-p[    0]={ 0.00000e+00,  0.00000e+00,  0.00000e+00}
+      ref-p[    1]={ 0.00000e+00,  0.00000e+00,  0.00000e+00}
+      ref-p[    2]={ 0.00000e+00,  0.00000e+00,  0.00000e+00}
+   refcoord-scaling               = No
+   posres-com (3):
+      posres-com[0]= 0.00000e+00
+      posres-com[1]= 0.00000e+00
+      posres-com[2]= 0.00000e+00
+   posres-comB (3):
+      posres-comB[0]= 0.00000e+00
+      posres-comB[1]= 0.00000e+00
+      posres-comB[2]= 0.00000e+00
+   QMMM                           = false
+qm-opts:
+   ngQM                           = 0
+   constraint-algorithm           = Lincs
+   continuation                   = false
+   Shake-SOR                      = false
+   shake-tol                      = 0.0001
+   lincs-order                    = 4
+   lincs-iter                     = 1
+   lincs-warnangle                = 30
+   nwall                          = 0
+   wall-type                      = 9-3
+   wall-r-linpot                  = -1
+   wall-atomtype[0]               = -1
+   wall-atomtype[1]               = -1
+   wall-density[0]                = 0
+   wall-density[1]                = 0
+   wall-ewald-zfac                = 3
+   pull                           = false
+   awh                            = false
+   rotation                       = false
+   interactiveMD                  = false
+   disre                          = No
+   disre-weighting                = Conservative
+   disre-mixed                    = false
+   dr-fc                          = 1000
+   dr-tau                         = 0
+   nstdisreout                    = 100
+   orire-fc                       = 0
+   orire-tau                      = 0
+   nstorireout                    = 100
+   free-energy                    = no
+   cos-acceleration               = 0
+   deform (3x3):
+      deform[    0]={ 0.00000e+00,  0.00000e+00,  0.00000e+00}
+      deform[    1]={ 0.00000e+00,  0.00000e+00,  0.00000e+00}
+      deform[    2]={ 0.00000e+00,  0.00000e+00,  0.00000e+00}
+   simulated-tempering            = false
+   swapcoords                     = no
+   userint1                       = 0
+   userint2                       = 0
+   userint3                       = 0
+   userint4                       = 0
+   userreal1                      = 0
+   userreal2                      = 0
+   userreal3                      = 0
+   userreal4                      = 0
+   applied-forces:
+     electric-field:
+       x:
+         E0                       = 0
+         omega                    = 0
+         t0                       = 0
+         sigma                    = 0
+       y:
+         E0                       = 0
+         omega                    = 0
+         t0                       = 0
+         sigma                    = 0
+       z:
+         E0                       = 0
+         omega                    = 0
+         t0                       = 0
+         sigma                    = 0
+     density-guided-simulation:
+       active                     = false
+       group                      = protein
+       similarity-measure         = inner-product
+       atom-spreading-weight      = unity
+       force-constant             = 1e+09
+       gaussian-transform-spreading-width = 0.2
+       gaussian-transform-spreading-range-in-multiples-of-width = 4
+       reference-density-filename = reference.mrc
+       nst                        = 1
+       normalize-densities        = true
+       adaptive-force-scaling     = false
+       adaptive-force-scaling-time-constant = 4
+       shift-vector               = 
+       transformation-matrix      = 
+     qmmm-cp2k:
+       active                     = false
+       qmgroup                    = System
+       qmmethod                   = PBE
+       qmfilenames                = 
+       qmcharge                   = 0
+       qmmultiplicity             = 1
+grpopts:
+   nrdf:       50898
+   ref-t:           0
+   tau-t:           0
+annealing:          No
+annealing-npoints:           0
+   acc:	           0           0           0
+   nfreeze:           N           N           N
+   energygrp-flags[  0]: 0
+
+When checking whether update groups are usable:
+  Domain decomposition is not active, so there is no need for update groups
+
+Update task can not run on the GPU, because the following condition(s) were not satisfied:
+
+Only the md integrator is supported.
+
+1 GPU selected for this run.
+Mapping of GPU IDs to the 1 GPU task in the 1 rank on this node:
+  PP:0
+PP tasks will do (non-perturbed) short-ranged interactions on the GPU
+PP task will update and constrain coordinates on the CPU
+Using 1 MPI thread
+Using 16 OpenMP threads 
+
+System total charge: -0.000
+Will do PME sum in reciprocal space for electrostatic interactions.
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+U. Essmann, L. Perera, M. L. Berkowitz, T. Darden, H. Lee and L. G. Pedersen 
+A smooth particle mesh Ewald method
+J. Chem. Phys. 103 (1995) pp. 8577-8592
+-------- -------- --- Thank You --- -------- --------
+
+Using a Gaussian width (1/beta) of 0.320163 nm for Ewald
+Potential shift: LJ r^-12: -1.000e+00 r^-6: -1.000e+00, Ewald -1.000e-05
+Initialized non-bonded Coulomb Ewald tables, spacing: 9.33e-04 size: 1073
+
+Generated table with 1000 data points for 1-4 COUL.
+Tabscale = 500 points/nm
+Generated table with 1000 data points for 1-4 LJ6.
+Tabscale = 500 points/nm
+Generated table with 1000 data points for 1-4 LJ12.
+Tabscale = 500 points/nm
+
+
+Using GPU 8x8 nonbonded short-range kernels
+
+Using a 8x8 pair-list setup:
+  updated every 1 steps, buffer 0.000 nm, rlist 1.000 nm
+
+Using Lorentz-Berthelot Lennard-Jones combination rule
+Removing pbc first time
+
+NOTE: OS CPU limit is lower than logical cpu count, thread pinning disabled.
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+S. Miyamoto and P. A. Kollman
+SETTLE: An Analytical Version of the SHAKE and RATTLE Algorithms for Rigid
+Water Models
+J. Comp. Chem. 13 (1992) pp. 952-962
+-------- -------- --- Thank You --- -------- --------
+
+
+Note that activating steepest-descent energy minimization via the integrator .mdp option and the command gmx mdrun may be available in a different form in a future version of GROMACS, e.g. gmx minimize and an .mdp option.
+Initiating Steepest Descents
+Started Steepest Descents on rank 0 Wed Mar  4 10:54:36 2026
+
+
+Steepest Descents:
+   Tolerance (Fmax)   =  1.00000e+03
+   Number of steps    =        50000
+           Step           Time
+              0        0.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.36191e+04    1.05474e+04    9.36273e+03    3.57791e+02    2.17533e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    2.12534e+04    1.44111e+05   -3.87404e+05    1.80708e+04   -1.57906e+05
+ Pressure (bar)
+    2.04613e+04
+
+           Step           Time
+              1        1.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.27424e+04    1.04540e+04    9.35591e+03    3.55902e+02    2.15348e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    2.12441e+04    1.32722e+05   -3.87551e+05    1.80449e+04   -1.70479e+05
+ Pressure (bar)
+    1.73171e+04
+
+           Step           Time
+              2        2.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    1.94067e+04    1.00210e+04    9.32561e+03    3.49984e+02    2.07873e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    2.12124e+04    1.14403e+05   -3.88048e+05    1.79417e+04   -1.93309e+05
+ Pressure (bar)
+    1.24456e+04
+
+           Step           Time
+              3        3.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    1.08977e+04    8.73754e+03    9.21857e+03    3.41141e+02    1.94858e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    2.11278e+04    9.18418e+04   -3.89276e+05    1.76004e+04   -2.27563e+05
+ Pressure (bar)
+    7.22979e+03
+
+           Step           Time
+              4        4.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.61629e+03    6.86955e+03    8.94351e+03    3.36374e+02    1.86912e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    2.09818e+04    7.47888e+04   -3.91603e+05    1.67845e+04   -2.57413e+05
+ Pressure (bar)
+    4.60785e+03
+
+           Step           Time
+              5        5.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.06853e+03    5.81791e+03    8.43823e+03    2.81328e+02    1.82886e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    2.07331e+04    6.41217e+04   -3.95912e+05    1.51858e+04   -2.77436e+05
+ Pressure (bar)
+    3.54666e+03
+
+           Step           Time
+              6        6.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    5.35584e+03    4.87410e+03    8.28985e+03    2.79405e+02    1.87147e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    2.04368e+04    6.13457e+04   -3.97711e+05    1.42097e+04   -2.81048e+05
+ Pressure (bar)
+    3.48066e+03
+
+           Step           Time
+              7        7.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    1.46379e+03    4.64139e+03    8.14083e+03    2.41730e+02    1.79889e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    2.05665e+04    6.03534e+04   -3.99153e+05    1.38488e+04   -2.88098e+05
+ Pressure (bar)
+    2.79994e+03
+
+           Step           Time
+              8        8.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.59215e+03    4.17823e+03    8.05276e+03    2.38148e+02    1.85888e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    2.03088e+04    5.89285e+04   -4.00318e+05    1.31741e+04   -2.89987e+05
+ Pressure (bar)
+    2.76827e+03
+
+           Step           Time
+              9        9.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    1.65132e+03    4.07662e+03    7.93835e+03    2.14373e+02    1.77377e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    2.04483e+04    5.82212e+04   -4.01598e+05    1.28659e+04   -2.94408e+05
+ Pressure (bar)
+    2.15954e+03
+
+           Step           Time
+             10       10.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.57325e+03    3.79725e+03    7.87408e+03    2.14698e+02    1.83899e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    2.02239e+04    5.72716e+04   -4.02438e+05    1.23583e+04   -2.95286e+05
+ Pressure (bar)
+    2.16396e+03
+
+           Step           Time
+             11       11.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.32939e+03    3.78856e+03    7.77660e+03    1.93222e+02    1.75388e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    2.03633e+04    5.66947e+04   -4.03643e+05    1.20799e+04   -2.98664e+05
+ Pressure (bar)
+    1.57554e+03
+
+           Step           Time
+             12       12.00000
+
+           Step           Time
+             13       13.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    5.30317e+02    3.22809e+03    7.74936e+03    1.93988e+02    1.78560e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    2.02565e+04    5.63301e+04   -4.03957e+05    1.18664e+04   -3.02017e+05
+ Pressure (bar)
+    1.75050e+03
+
+           Step           Time
+             14       14.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.79076e+03    3.29772e+03    7.58831e+03    1.70335e+02    1.74222e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    2.02425e+04    5.50349e+04   -4.06057e+05    1.11533e+04   -3.04037e+05
+ Pressure (bar)
+    9.56323e+02
+
+           Step           Time
+             15       15.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    8.87682e+02    2.88768e+03    7.56077e+03    1.71714e+02    1.77116e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    2.01535e+04    5.47279e+04   -4.06390e+05    1.09601e+04   -3.07270e+05
+ Pressure (bar)
+    1.08978e+03
+
+           Step           Time
+             16       16.00000
+
+           Step           Time
+             17       17.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    7.35503e+02    2.81043e+03    7.51143e+03    1.63694e+02    1.75096e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    2.01659e+04    5.43630e+04   -4.07059e+05    1.07582e+04   -3.08800e+05
+ Pressure (bar)
+    8.74817e+02
+
+           Step           Time
+             18       18.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    1.36649e+03    2.75446e+03    7.45458e+03    1.60318e+02    1.76329e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    2.01045e+04    5.38798e+04   -4.07816e+05    1.04699e+04   -3.09863e+05
+ Pressure (bar)
+    7.00783e+02
+
+           Step           Time
+             19       19.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    1.26702e+03    2.70395e+03    7.40882e+03    1.52736e+02    1.74112e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    2.01228e+04    5.35469e+04   -4.08459e+05    1.02869e+04   -3.11229e+05
+ Pressure (bar)
+    4.85901e+02
+
+           Step           Time
+             20       20.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.41362e+03    2.75202e+03    7.36196e+03    1.52396e+02    1.75782e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    2.00648e+04    5.31543e+04   -4.09108e+05    1.00490e+04   -3.11402e+05
+ Pressure (bar)
+    3.27879e+02
+
+           Step           Time
+             21       21.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.58187e+03    2.77021e+03    7.31892e+03    1.44206e+02    1.73215e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    2.00891e+04    5.28432e+04   -4.09730e+05    9.88377e+03   -3.12366e+05
+ Pressure (bar)
+    1.00269e+02
+
+           Step           Time
+             22       22.00000
+
+           Step           Time
+             23       23.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.55335e+02    2.43916e+03    7.29852e+03    1.44814e+02    1.74166e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    2.00596e+04    5.26677e+04   -4.10018e+05    9.76986e+03   -3.15442e+05
+ Pressure (bar)
+    1.76195e+02
+
+           Step           Time
+             24       24.00000
+
+           Step           Time
+             25       25.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    1.17060e+03    2.40014e+03    7.23607e+03    1.37401e+02    1.73188e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    2.00398e+04    5.21875e+04   -4.10903e+05    9.49826e+03   -3.16501e+05
+ Pressure (bar)
+   -8.34579e+01
+
+           Step           Time
+             26       26.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    7.95657e+02    2.34061e+03    7.20935e+03    1.36828e+02    1.73723e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    2.00242e+04    5.19743e+04   -4.11322e+05    9.36667e+03   -3.17737e+05
+ Pressure (bar)
+   -1.63525e+02
+
+           Step           Time
+             27       27.00000
+
+           Step           Time
+             28       28.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.23941e+02    2.26200e+03    7.18649e+03    1.33811e+02    1.73081e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    2.00191e+04    5.17958e+04   -4.11649e+05    9.27043e+03   -3.18827e+05
+ Pressure (bar)
+   -2.27108e+02
+
+           Step           Time
+             29       29.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    1.23061e+03    2.27542e+03    7.12852e+03    1.30452e+02    1.73316e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.99958e+04    5.13432e+04   -4.12545e+05    9.00612e+03   -3.19702e+05
+ Pressure (bar)
+   -4.73070e+02
+
+           Step           Time
+             30       30.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.89846e+02    2.18862e+03    7.10572e+03    1.27414e+02    1.72444e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.99915e+04    5.11624e+04   -4.12878e+05    8.91359e+03   -3.20975e+05
+ Pressure (bar)
+   -5.35333e+02
+
+           Step           Time
+             31       31.00000
+
+           Step           Time
+             32       32.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.44295e+02    2.14264e+03    7.08558e+03    1.26710e+02    1.72681e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.99839e+04    5.10019e+04   -4.13209e+05    8.81902e+03   -3.21879e+05
+ Pressure (bar)
+   -5.92493e+02
+
+           Step           Time
+             33       33.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    1.04691e+03    2.14974e+03    7.04264e+03    1.22859e+02    1.71984e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.99712e+04    5.06621e+04   -4.13871e+05    8.63818e+03   -3.22517e+05
+ Pressure (bar)
+   -7.82079e+02
+
+           Step           Time
+             34       34.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.91572e+02    2.10096e+03    7.02314e+03    1.22697e+02    1.72366e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.99655e+04    5.05053e+04   -4.14212e+05    8.54475e+03   -3.23535e+05
+ Pressure (bar)
+   -8.37353e+02
+
+           Step           Time
+             35       35.00000
+
+           Step           Time
+             36       36.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.00668e+02    2.04681e+03    7.00585e+03    1.20898e+02    1.71887e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.99604e+04    5.03656e+04   -4.14477e+05    8.47374e+03   -3.24384e+05
+ Pressure (bar)
+   -8.85335e+02
+
+           Step           Time
+             37       37.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    9.24200e+02    2.06318e+03    6.96667e+03    1.19304e+02    1.72066e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.99502e+04    5.00512e+04   -4.15145e+05    8.29848e+03   -3.25051e+05
+ Pressure (bar)
+   -1.05929e+03
+
+           Step           Time
+             38       38.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    5.71270e+02    2.00484e+03    6.94897e+03    1.17410e+02    1.71425e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.99449e+04    4.99068e+04   -4.15413e+05    8.22856e+03   -3.25976e+05
+ Pressure (bar)
+   -1.10944e+03
+
+           Step           Time
+             39       39.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    1.36239e+03    2.06287e+03    6.91985e+03    1.16943e+02    1.71856e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.99391e+04    4.96706e+04   -4.15940e+05    8.09680e+03   -3.26053e+05
+ Pressure (bar)
+   -1.25859e+03
+
+           Step           Time
+             40       40.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    9.71817e+02    2.00136e+03    6.90179e+03    1.14816e+02    1.70993e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.99331e+04    4.95225e+04   -4.16210e+05    8.02922e+03   -3.27025e+05
+ Pressure (bar)
+   -1.30892e+03
+
+           Step           Time
+             41       41.00000
+
+           Step           Time
+             42       42.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.84319e+02    1.93279e+03    6.88987e+03    1.14804e+02    1.71262e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.99316e+04    4.94231e+04   -4.16439e+05    7.97082e+03   -3.28079e+05
+ Pressure (bar)
+   -1.32431e+03
+
+           Step           Time
+             43       43.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    1.36085e+03    1.98353e+03    6.84762e+03    1.11842e+02    1.70579e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.99199e+04    4.90787e+04   -4.17144e+05    7.79881e+03   -3.28337e+05
+ Pressure (bar)
+   -1.53320e+03
+
+           Step           Time
+             44       44.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    5.87697e+02    1.90406e+03    6.83564e+03    1.12124e+02    1.70960e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.99204e+04    4.89777e+04   -4.17395e+05    7.73871e+03   -3.29609e+05
+ Pressure (bar)
+   -1.54893e+03
+
+           Step           Time
+             45       45.00000
+
+           Step           Time
+             46       46.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.57392e+02    1.87220e+03    6.82078e+03    1.10835e+02    1.70506e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.99156e+04    4.88546e+04   -4.17634e+05    7.68066e+03   -3.30217e+05
+ Pressure (bar)
+   -1.59544e+03
+
+           Step           Time
+             47       47.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    8.08113e+02    1.89230e+03    6.79918e+03    1.10442e+02    1.70771e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.99137e+04    4.86755e+04   -4.18051e+05    7.58470e+03   -3.30560e+05
+ Pressure (bar)
+   -1.70176e+03
+
+           Step           Time
+             48       48.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.80084e+02    1.86233e+03    6.78401e+03    1.09021e+02    1.70149e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.99083e+04    4.85501e+04   -4.18292e+05    7.52862e+03   -3.31168e+05
+ Pressure (bar)
+   -1.75254e+03
+
+           Step           Time
+             49       49.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    1.23587e+03    1.90804e+03    6.76576e+03    1.09168e+02    1.70636e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.99087e+04    4.83976e+04   -4.18666e+05    7.44569e+03   -3.31189e+05
+ Pressure (bar)
+   -1.85450e+03
+
+           Step           Time
+             50       50.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    1.16685e+03    1.88567e+03    6.75030e+03    1.07517e+02    1.69783e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.99021e+04    4.82710e+04   -4.18899e+05    7.39280e+03   -3.31725e+05
+ Pressure (bar)
+   -1.90952e+03
+
+           Step           Time
+             51       51.00000
+
+           Step           Time
+             52       52.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.35435e+02    1.79559e+03    6.74229e+03    1.07664e+02    1.70069e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.99032e+04    4.82014e+04   -4.19074e+05    7.35151e+03   -3.32936e+05
+ Pressure (bar)
+   -1.90040e+03
+
+           Step           Time
+             53       53.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    1.62647e+03    1.87557e+03    6.69530e+03    1.04872e+02    1.69342e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98922e+04    4.78163e+04   -4.19904e+05    7.16640e+03   -3.33033e+05
+ Pressure (bar)
+   -2.14487e+03
+
+           Step           Time
+             54       54.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    5.08521e+02    1.76717e+03    6.68717e+03    1.05212e+02    1.69726e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98958e+04    4.77457e+04   -4.20101e+05    7.12389e+03   -3.34570e+05
+ Pressure (bar)
+   -2.13442e+03
+
+           Step           Time
+             55       55.00000
+
+           Step           Time
+             56       56.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    5.37573e+02    1.75533e+03    6.67338e+03    1.04163e+02    1.69273e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98912e+04    4.76324e+04   -4.20330e+05    7.07358e+03   -3.34970e+05
+ Pressure (bar)
+   -2.18354e+03
+
+           Step           Time
+             57       57.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    7.15099e+02    1.76578e+03    6.65983e+03    1.04123e+02    1.69590e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98929e+04    4.75192e+04   -4.20619e+05    7.01422e+03   -3.35252e+05
+ Pressure (bar)
+   -2.25182e+03
+
+           Step           Time
+             58       58.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    8.15747e+02    1.76301e+03    6.64604e+03    1.02959e+02    1.68972e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98874e+04    4.74081e+04   -4.20840e+05    6.96749e+03   -3.35560e+05
+ Pressure (bar)
+   -2.30682e+03
+
+           Step           Time
+             59       59.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    1.13323e+03    1.78968e+03    6.63370e+03    1.03281e+02    1.69504e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98909e+04    4.73045e+04   -4.21122e+05    6.91137e+03   -3.35660e+05
+ Pressure (bar)
+   -2.37600e+03
+
+           Step           Time
+             60       60.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    1.39507e+03    1.80624e+03    6.61978e+03    1.01916e+02    1.68654e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98838e+04    4.71949e+04   -4.21328e+05    6.86897e+03   -3.35771e+05
+ Pressure (bar)
+   -2.43888e+03
+
+           Step           Time
+             61       61.00000
+
+           Step           Time
+             62       62.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.01406e+02    1.69041e+03    6.61409e+03    1.02088e+02    1.68955e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98865e+04    4.71445e+04   -4.21467e+05    6.83798e+03   -3.37201e+05
+ Pressure (bar)
+   -2.40875e+03
+
+           Step           Time
+             63       63.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    1.90277e+03    1.78877e+03    6.55186e+03    9.87573e+01    1.68140e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98755e+04    4.66513e+04   -4.22597e+05    6.60316e+03   -3.37443e+05
+ Pressure (bar)
+   -2.72249e+03
+
+           Step           Time
+             64       64.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.48588e+02    1.65455e+03    6.54610e+03    9.90097e+01    1.68495e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98812e+04    4.66022e+04   -4.22758e+05    6.57281e+03   -3.39269e+05
+ Pressure (bar)
+   -2.69409e+03
+
+           Step           Time
+             65       65.00000
+
+           Step           Time
+             66       66.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.20856e+02    1.66145e+03    6.53297e+03    9.81180e+01    1.68050e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98767e+04    4.65009e+04   -4.22977e+05    6.52989e+03   -3.39476e+05
+ Pressure (bar)
+   -2.74424e+03
+
+           Step           Time
+             67       67.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.40008e+02    1.65993e+03    6.52370e+03    9.81478e+01    1.68400e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98804e+04    4.64266e+04   -4.23192e+05    6.49077e+03   -3.39788e+05
+ Pressure (bar)
+   -2.78593e+03
+
+           Step           Time
+             68       68.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    9.44256e+02    1.68224e+03    6.51091e+03    9.71755e+01    1.67791e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98745e+04    4.63319e+04   -4.23390e+05    6.45261e+03   -3.39819e+05
+ Pressure (bar)
+   -2.84368e+03
+
+           Step           Time
+             69       69.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    1.04531e+03    1.68975e+03    6.50209e+03    9.74877e+01    1.68353e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98803e+04    4.62610e+04   -4.23614e+05    6.41336e+03   -3.40041e+05
+ Pressure (bar)
+   -2.88774e+03
+
+           Step           Time
+             70       70.00000
+
+           Step           Time
+             71       71.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.96221e+02    1.60941e+03    6.49565e+03    9.67730e+01    1.67846e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98760e+04    4.62137e+04   -4.23700e+05    6.39364e+03   -3.41040e+05
+ Pressure (bar)
+   -2.87080e+03
+
+           Step           Time
+             72       72.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    1.41356e+03    1.68589e+03    6.45644e+03    9.55202e+01    1.68088e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98783e+04    4.59225e+04   -4.24477e+05    6.24892e+03   -3.41095e+05
+ Pressure (bar)
+   -3.07193e+03
+
+           Step           Time
+             73       73.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.21297e+02    1.59520e+03    6.44908e+03    9.46865e+01    1.67376e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98727e+04    4.58719e+04   -4.24571e+05    6.23003e+03   -3.42362e+05
+ Pressure (bar)
+   -3.05655e+03
+
+           Step           Time
+             74       74.00000
+
+           Step           Time
+             75       75.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    5.01453e+02    1.59499e+03    6.43982e+03    9.44888e+01    1.67633e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98756e+04    4.58033e+04   -4.24774e+05    6.19405e+03   -3.42594e+05
+ Pressure (bar)
+   -3.09245e+03
+
+           Step           Time
+             76       76.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    5.81151e+02    1.60098e+03    6.42928e+03    9.36779e+01    1.67159e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98712e+04    4.57319e+04   -4.24938e+05    6.16392e+03   -3.42795e+05
+ Pressure (bar)
+   -3.13449e+03
+
+           Step           Time
+             77       77.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    7.29635e+02    1.60824e+03    6.42064e+03    9.36812e+01    1.67560e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98759e+04    4.56683e+04   -4.25142e+05    6.12941e+03   -3.42941e+05
+ Pressure (bar)
+   -3.17486e+03
+
+           Step           Time
+             78       78.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    9.10404e+02    1.62611e+03    6.40987e+03    9.27743e+01    1.66921e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98697e+04    4.55984e+04   -4.25297e+05    6.10145e+03   -3.43019e+05
+ Pressure (bar)
+   -3.21939e+03
+
+           Step           Time
+             79       79.00000
+
+           Step           Time
+             80       80.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.78735e+02    1.55781e+03    6.40585e+03    9.27911e+01    1.67164e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98730e+04    4.55673e+04   -4.25399e+05    6.08232e+03   -3.43870e+05
+ Pressure (bar)
+   -3.20403e+03
+
+           Step           Time
+             81       81.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    1.18879e+03    1.61493e+03    6.34980e+03    8.97704e+01    1.66444e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98670e+04    4.51976e+04   -4.26409e+05    5.90034e+03   -3.44536e+05
+ Pressure (bar)
+   -3.44052e+03
+
+           Step           Time
+             82       82.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.52216e+02    1.53351e+03    6.34567e+03    8.98260e+01    1.66737e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98726e+04    4.51677e+04   -4.26530e+05    5.88183e+03   -3.45620e+05
+ Pressure (bar)
+   -3.42847e+03
+
+           Step           Time
+             83       83.00000
+
+           Step           Time
+             84       84.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.69331e+02    1.54150e+03    6.33491e+03    8.91480e+01    1.66392e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98689e+04    4.51014e+04   -4.26709e+05    5.85164e+03   -3.45789e+05
+ Pressure (bar)
+   -3.46511e+03
+
+           Step           Time
+             85       85.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.53765e+02    1.53508e+03    6.32817e+03    8.90445e+01    1.66654e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98727e+04    4.50566e+04   -4.26864e+05    5.82689e+03   -3.46036e+05
+ Pressure (bar)
+   -3.49023e+03
+
+           Step           Time
+             86       86.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.52749e+02    1.55311e+03    6.31781e+03    8.83359e+01    1.66193e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98678e+04    4.49960e+04   -4.27024e+05    5.79997e+03   -3.46086e+05
+ Pressure (bar)
+   -3.53069e+03
+
+           Step           Time
+             87       87.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.71626e+02    1.54893e+03    6.31135e+03    8.83722e+01    1.66604e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98735e+04    4.49526e+04   -4.27190e+05    5.77473e+03   -3.46303e+05
+ Pressure (bar)
+   -3.55755e+03
+
+           Step           Time
+             88       88.00000
+
+           Step           Time
+             89       89.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.79974e+02    1.50954e+03    6.30619e+03    8.79148e+01    1.66243e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98697e+04    4.49226e+04   -4.27260e+05    5.76114e+03   -3.46861e+05
+ Pressure (bar)
+   -3.55254e+03
+
+           Step           Time
+             90       90.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    8.71001e+02    1.54804e+03    6.28006e+03    8.69282e+01    1.66416e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98735e+04    4.47646e+04   -4.27782e+05    5.67671e+03   -3.47017e+05
+ Pressure (bar)
+   -3.67013e+03
+
+           Step           Time
+             91       91.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.52971e+02    1.50170e+03    6.27412e+03    8.63732e+01    1.65907e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98684e+04    4.47323e+04   -4.27856e+05    5.66292e+03   -3.47718e+05
+ Pressure (bar)
+   -3.66580e+03
+
+           Step           Time
+             92       92.00000
+
+           Step           Time
+             93       93.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.82123e+02    1.49747e+03    6.26733e+03    8.61672e+01    1.66093e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98713e+04    4.46904e+04   -4.28011e+05    5.63922e+03   -3.47916e+05
+ Pressure (bar)
+   -3.68947e+03
+
+           Step           Time
+             94       94.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.44231e+02    1.50312e+03    6.25875e+03    8.55712e+01    1.65736e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98675e+04    4.46436e+04   -4.28146e+05    5.61678e+03   -3.48069e+05
+ Pressure (bar)
+   -3.72007e+03
+
+           Step           Time
+             95       95.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    5.05779e+02    1.50123e+03    6.25237e+03    8.54767e+01    1.66026e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98719e+04    4.46040e+04   -4.28303e+05    5.59354e+03   -3.48229e+05
+ Pressure (bar)
+   -3.74625e+03
+
+           Step           Time
+             96       96.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.30613e+02    1.51469e+03    6.24375e+03    8.48339e+01    1.65549e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98664e+04    4.45589e+04   -4.28429e+05    5.57267e+03   -3.48302e+05
+ Pressure (bar)
+   -3.77795e+03
+
+           Step           Time
+             97       97.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    7.62118e+02    1.51848e+03    6.23793e+03    8.49030e+01    1.65997e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98729e+04    4.45215e+04   -4.28593e+05    5.54977e+03   -3.48385e+05
+ Pressure (bar)
+   -3.80741e+03
+
+           Step           Time
+             98       98.00000
+
+           Step           Time
+             99       99.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.69261e+02    1.47010e+03    6.23348e+03    8.44687e+01    1.65618e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98687e+04    4.44980e+04   -4.28648e+05    5.53847e+03   -3.49029e+05
+ Pressure (bar)
+   -3.79490e+03
+
+           Step           Time
+            100      100.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    9.86077e+02    1.50640e+03    6.20045e+03    8.31332e+01    1.65750e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98728e+04    4.43127e+04   -4.29334e+05    5.43244e+03   -3.49283e+05
+ Pressure (bar)
+   -3.94016e+03
+
+           Step           Time
+            101      101.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.36225e+02    1.45064e+03    6.19540e+03    8.26533e+01    1.65218e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98672e+04    4.42881e+04   -4.29393e+05    5.42162e+03   -3.50099e+05
+ Pressure (bar)
+   -3.92865e+03
+
+           Step           Time
+            102      102.00000
+
+           Step           Time
+            103      103.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.16283e+02    1.44777e+03    6.18914e+03    8.24790e+01    1.65418e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98703e+04    4.42510e+04   -4.29549e+05    5.39945e+03   -3.50238e+05
+ Pressure (bar)
+   -3.95240e+03
+
+           Step           Time
+            104      104.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.26501e+02    1.44812e+03    6.18241e+03    8.20034e+01    1.65059e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98661e+04    4.42176e+04   -4.29657e+05    5.38250e+03   -3.50401e+05
+ Pressure (bar)
+   -3.97376e+03
+
+           Step           Time
+            105      105.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    5.62388e+02    1.44885e+03    6.17688e+03    8.19656e+01    1.65374e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98709e+04    4.41840e+04   -4.29811e+05    5.36147e+03   -3.50470e+05
+ Pressure (bar)
+   -4.00085e+03
+
+           Step           Time
+            106      106.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.17088e+02    1.45475e+03    6.16986e+03    8.14312e+01    1.64886e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98648e+04    4.41508e+04   -4.29912e+05    5.34517e+03   -3.50579e+05
+ Pressure (bar)
+   -4.02367e+03
+
+           Step           Time
+            107      107.00000
+
+           Step           Time
+            108      108.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.68076e+02    1.41156e+03    6.16746e+03    8.14385e+01    1.65088e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98681e+04    4.41341e+04   -4.29990e+05    5.33366e+03   -3.51074e+05
+ Pressure (bar)
+   -4.01617e+03
+
+           Step           Time
+            109      109.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    7.93960e+02    1.42512e+03    6.14052e+03    8.00392e+01    1.64611e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98631e+04    4.39951e+04   -4.30536e+05    5.25149e+03   -3.51341e+05
+ Pressure (bar)
+   -4.12883e+03
+
+           Step           Time
+            110      110.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.20923e+02    1.36845e+03    6.13819e+03    8.01129e+01    1.64882e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98682e+04    4.39785e+04   -4.30629e+05    5.23962e+03   -3.51986e+05
+ Pressure (bar)
+   -4.12181e+03
+
+           Step           Time
+            111      111.00000
+
+           Step           Time
+            112      112.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.72107e+02    1.36356e+03    6.13171e+03    7.97321e+01    1.64620e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98648e+04    4.39467e+04   -4.30750e+05    5.22136e+03   -3.52124e+05
+ Pressure (bar)
+   -4.14224e+03
+
+           Step           Time
+            113      113.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.89891e+02    1.35010e+03    6.12757e+03    7.96938e+01    1.64834e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98683e+04    4.39224e+04   -4.30874e+05    5.20510e+03   -3.52282e+05
+ Pressure (bar)
+   -4.16075e+03
+
+           Step           Time
+            114      114.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.83897e+02    1.35070e+03    6.12118e+03    7.92814e+01    1.64478e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98636e+04    4.38929e+04   -4.30984e+05    5.18835e+03   -3.52359e+05
+ Pressure (bar)
+   -4.18371e+03
+
+           Step           Time
+            115      115.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    5.34783e+02    1.33776e+03    6.11746e+03    7.93360e+01    1.64811e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98688e+04    4.38695e+04   -4.31114e+05    5.17197e+03   -3.52487e+05
+ Pressure (bar)
+   -4.20328e+03
+
+           Step           Time
+            116      116.00000
+
+           Step           Time
+            117      117.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.64699e+02    1.30766e+03    6.11419e+03    7.90681e+01    1.64536e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98654e+04    4.38547e+04   -4.31164e+05    5.16325e+03   -3.52870e+05
+ Pressure (bar)
+   -4.19874e+03
+
+           Step           Time
+            118      118.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    6.66829e+02    1.29058e+03    6.09567e+03    7.84408e+01    1.64664e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98684e+04    4.37584e+04   -4.31635e+05    5.09791e+03   -3.53132e+05
+ Pressure (bar)
+   -4.28682e+03
+
+           Step           Time
+            119      119.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.06745e+02    1.25763e+03    6.09196e+03    7.81185e+01    1.64270e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98635e+04    4.37428e+04   -4.31689e+05    5.08909e+03   -3.53617e+05
+ Pressure (bar)
+   -4.28273e+03
+
+           Step           Time
+            120      120.00000
+
+           Step           Time
+            121      121.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.43427e+02    1.24848e+03    6.08798e+03    7.80239e+01    1.64415e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98661e+04    4.37199e+04   -4.31813e+05    5.07290e+03   -3.53752e+05
+ Pressure (bar)
+   -4.29949e+03
+
+           Step           Time
+            122      122.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.61325e+02    1.24752e+03    6.08304e+03    7.76936e+01    1.64136e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98624e+04    4.36978e+04   -4.31910e+05    5.05893e+03   -3.53880e+05
+ Pressure (bar)
+   -4.31688e+03
+
+           Step           Time
+            123      123.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.26948e+02    1.24181e+03    6.07953e+03    7.76767e+01    1.64365e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98663e+04    4.36763e+04   -4.32034e+05    5.04335e+03   -3.53979e+05
+ Pressure (bar)
+   -4.33558e+03
+
+           Step           Time
+            124      124.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.76310e+02    1.24769e+03    6.07441e+03    7.73021e+01    1.63987e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98612e+04    4.36546e+04   -4.32126e+05    5.02998e+03   -3.54065e+05
+ Pressure (bar)
+   -4.35382e+03
+
+           Step           Time
+            125      125.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    5.98492e+02    1.24727e+03    6.07145e+03    7.73900e+01    1.64340e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98669e+04    4.36345e+04   -4.32254e+05    5.01479e+03   -3.54100e+05
+ Pressure (bar)
+   -4.37515e+03
+
+           Step           Time
+            126      126.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    7.16290e+02    1.26497e+03    6.06602e+03    7.69430e+01    1.63818e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98596e+04    4.36133e+04   -4.32338e+05    5.00232e+03   -3.54100e+05
+ Pressure (bar)
+   -4.39623e+03
+
+           Step           Time
+            127      127.00000
+
+           Step           Time
+            128      128.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.62455e+02    1.21136e+03    6.06485e+03    7.70031e+01    1.64038e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98636e+04    4.36022e+04   -4.32404e+05    4.99320e+03   -3.54688e+05
+ Pressure (bar)
+   -4.38108e+03
+
+           Step           Time
+            129      129.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    9.37771e+02    1.26115e+03    6.04208e+03    7.57571e+01    1.63508e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98570e+04    4.34932e+04   -4.32977e+05    4.91397e+03   -3.54761e+05
+ Pressure (bar)
+   -4.49556e+03
+
+           Step           Time
+            130      130.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.22291e+02    1.19604e+03    6.04109e+03    7.58764e+01    1.63786e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98631e+04    4.34822e+04   -4.33060e+05    4.90516e+03   -3.55536e+05
+ Pressure (bar)
+   -4.48172e+03
+
+           Step           Time
+            131      131.00000
+
+           Step           Time
+            132      132.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.03892e+02    1.20653e+03    6.03627e+03    7.55625e+01    1.63502e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98590e+04    4.34611e+04   -4.33164e+05    4.89083e+03   -3.55596e+05
+ Pressure (bar)
+   -4.49883e+03
+
+           Step           Time
+            133      133.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.03758e+02    1.20001e+03    6.03403e+03    7.55936e+01    1.63738e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98632e+04    4.34457e+04   -4.33269e+05    4.87894e+03   -3.55730e+05
+ Pressure (bar)
+   -4.51179e+03
+
+           Step           Time
+            134      134.00000
+
+           Step           Time
+            135      135.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.60147e+02    1.18827e+03    6.03159e+03    7.54013e+01    1.63527e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98603e+04    4.34356e+04   -4.33315e+05    4.87186e+03   -3.55957e+05
+ Pressure (bar)
+   -4.51155e+03
+
+           Step           Time
+            136      136.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.80736e+02    1.20038e+03    6.02212e+03    7.50783e+01    1.63605e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98626e+04    4.33868e+04   -4.33616e+05    4.83408e+03   -3.56118e+05
+ Pressure (bar)
+   -4.56127e+03
+
+           Step           Time
+            137      137.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.89262e+02    1.18682e+03    6.01922e+03    7.48376e+01    1.63306e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98585e+04    4.33762e+04   -4.33668e+05    4.82654e+03   -3.56404e+05
+ Pressure (bar)
+   -4.56187e+03
+
+           Step           Time
+            138      138.00000
+
+           Step           Time
+            139      139.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.97122e+02    1.18282e+03    6.01669e+03    7.47793e+01    1.63409e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98605e+04    4.33618e+04   -4.33762e+05    4.81500e+03   -3.56519e+05
+ Pressure (bar)
+   -4.57345e+03
+
+           Step           Time
+            140      140.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.25726e+02    1.18833e+03    6.01265e+03    7.45175e+01    1.63180e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98574e+04    4.33456e+04   -4.33859e+05    4.80255e+03   -3.56621e+05
+ Pressure (bar)
+   -4.58920e+03
+
+           Step           Time
+            141      141.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.44544e+02    1.18413e+03    6.01033e+03    7.45063e+01    1.63345e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98605e+04    4.33317e+04   -4.33957e+05    4.79104e+03   -3.56727e+05
+ Pressure (bar)
+   -4.60186e+03
+
+           Step           Time
+            142      142.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.00337e+02    1.19426e+03    6.00619e+03    7.42151e+01    1.63044e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98562e+04    4.33166e+04   -4.34045e+05    4.77935e+03   -3.56787e+05
+ Pressure (bar)
+   -4.61791e+03
+
+           Step           Time
+            143      143.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.43914e+02    1.19055e+03    6.00418e+03    7.42722e+01    1.63302e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98608e+04    4.33031e+04   -4.34149e+05    4.76786e+03   -3.56872e+05
+ Pressure (bar)
+   -4.63192e+03
+
+           Step           Time
+            144      144.00000
+
+           Step           Time
+            145      145.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.56039e+02    1.17544e+03    6.00198e+03    7.40822e+01    1.63078e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98576e+04    4.32952e+04   -4.34187e+05    4.76169e+03   -3.57134e+05
+ Pressure (bar)
+   -4.62885e+03
+
+           Step           Time
+            146      146.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    5.34355e+02    1.19105e+03    5.98998e+03    7.36642e+01    1.63120e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98598e+04    4.32403e+04   -4.34584e+05    4.71371e+03   -3.57350e+05
+ Pressure (bar)
+   -4.69226e+03
+
+           Step           Time
+            147      147.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.83987e+02    1.17343e+03    5.98732e+03    7.34344e+01    1.62803e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98554e+04    4.32323e+04   -4.34626e+05    4.70734e+03   -3.57684e+05
+ Pressure (bar)
+   -4.68942e+03
+
+           Step           Time
+            148      148.00000
+
+           Step           Time
+            149      149.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.12472e+02    1.17098e+03    5.98481e+03    7.33906e+01    1.62912e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98575e+04    4.32193e+04   -4.34726e+05    4.69578e+03   -3.57783e+05
+ Pressure (bar)
+   -4.70160e+03
+
+           Step           Time
+            150      150.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.21683e+02    1.17570e+03    5.98138e+03    7.31663e+01    1.62679e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98542e+04    4.32082e+04   -4.34805e+05    4.68577e+03   -3.57878e+05
+ Pressure (bar)
+   -4.71359e+03
+
+           Step           Time
+            151      151.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.70853e+02    1.17382e+03    5.97919e+03    7.31836e+01    1.62858e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98575e+04    4.31961e+04   -4.34907e+05    4.67467e+03   -3.57953e+05
+ Pressure (bar)
+   -4.72709e+03
+
+           Step           Time
+            152      152.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.01242e+02    1.18276e+03    5.97550e+03    7.29243e+01    1.62545e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98528e+04    4.31854e+04   -4.34981e+05    4.66494e+03   -3.58020e+05
+ Pressure (bar)
+   -4.73964e+03
+
+           Step           Time
+            153      153.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.90431e+02    1.18262e+03    5.97372e+03    7.30220e+01    1.62825e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98578e+04    4.31738e+04   -4.35086e+05    4.65415e+03   -3.58052e+05
+ Pressure (bar)
+   -4.75497e+03
+
+           Step           Time
+            154      154.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    5.67918e+02    1.19969e+03    5.96967e+03    7.27080e+01    1.62395e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98511e+04    4.31639e+04   -4.35155e+05    4.64498e+03   -3.58061e+05
+ Pressure (bar)
+   -4.76948e+03
+
+           Step           Time
+            155      155.00000
+
+           Step           Time
+            156      156.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.56303e+02    1.16191e+03    5.96904e+03    7.27793e+01    1.62577e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98546e+04    4.31572e+04   -4.35208e+05    4.63854e+03   -3.58472e+05
+ Pressure (bar)
+   -4.75935e+03
+
+           Step           Time
+            157      157.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    7.28511e+02    1.20614e+03    5.95262e+03    7.20637e+01    1.62101e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98480e+04    4.31019e+04   -4.35689e+05    4.58038e+03   -3.58578e+05
+ Pressure (bar)
+   -4.84070e+03
+
+           Step           Time
+            158      158.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.98184e+02    1.15764e+03    5.95214e+03    7.21992e+01    1.62340e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98533e+04    4.30952e+04   -4.35756e+05    4.57406e+03   -3.59130e+05
+ Pressure (bar)
+   -4.83130e+03
+
+           Step           Time
+            159      159.00000
+
+           Step           Time
+            160      160.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.57375e+02    1.16714e+03    5.94847e+03    7.20097e+01    1.62102e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98495e+04    4.30853e+04   -4.35844e+05    4.56326e+03   -3.59180e+05
+ Pressure (bar)
+   -4.84372e+03
+
+           Step           Time
+            161      161.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.55142e+02    1.16051e+03    5.94703e+03    7.20872e+01    1.62294e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98532e+04    4.30772e+04   -4.35932e+05    4.55471e+03   -3.59289e+05
+ Pressure (bar)
+   -4.85287e+03
+
+           Step           Time
+            162      162.00000
+
+           Step           Time
+            163      163.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.55584e+02    1.15371e+03    5.94515e+03    7.19657e+01    1.62120e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98505e+04    4.30726e+04   -4.35969e+05    4.54935e+03   -3.59449e+05
+ Pressure (bar)
+   -4.85288e+03
+
+           Step           Time
+            164      164.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.09162e+02    1.16134e+03    5.93882e+03    7.19038e+01    1.62182e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98522e+04    4.30503e+04   -4.36207e+05    4.52313e+03   -3.59578e+05
+ Pressure (bar)
+   -4.88665e+03
+
+           Step           Time
+            165      165.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.77294e+02    1.15373e+03    5.93656e+03    7.17524e+01    1.61936e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98485e+04    4.30455e+04   -4.36252e+05    4.51738e+03   -3.59782e+05
+ Pressure (bar)
+   -4.88725e+03
+
+           Step           Time
+            166      166.00000
+
+           Step           Time
+            167      167.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.80556e+02    1.14980e+03    5.93487e+03    7.17713e+01    1.62020e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98502e+04    4.30387e+04   -4.36329e+05    4.50905e+03   -3.59874e+05
+ Pressure (bar)
+   -4.89517e+03
+
+           Step           Time
+            168      168.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.04243e+02    1.15526e+03    5.93176e+03    7.16316e+01    1.61828e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98472e+04    4.30314e+04   -4.36413e+05    4.49934e+03   -3.59954e+05
+ Pressure (bar)
+   -4.90689e+03
+
+           Step           Time
+            169      169.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.13675e+02    1.15059e+03    5.93026e+03    7.16896e+01    1.61963e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98498e+04    4.30245e+04   -4.36494e+05    4.49102e+03   -3.60043e+05
+ Pressure (bar)
+   -4.91560e+03
+
+           Step           Time
+            170      170.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.59089e+02    1.16005e+03    5.92707e+03    7.15251e+01    1.61711e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98458e+04    4.30182e+04   -4.36571e+05    4.48191e+03   -3.60090e+05
+ Pressure (bar)
+   -4.92754e+03
+
+           Step           Time
+            171      171.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.83629e+02    1.15485e+03    5.92586e+03    7.16375e+01    1.61922e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98497e+04    4.30113e+04   -4.36658e+05    4.47351e+03   -3.60169e+05
+ Pressure (bar)
+   -4.93717e+03
+
+           Step           Time
+            172      172.00000
+
+           Step           Time
+            173      173.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.53342e+02    1.14565e+03    5.92416e+03    7.15213e+01    1.61738e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98468e+04    4.30080e+04   -4.36692e+05    4.46875e+03   -3.60356e+05
+ Pressure (bar)
+   -4.93524e+03
+
+           Step           Time
+            174      174.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.47997e+02    1.15580e+03    5.91684e+03    7.14843e+01    1.61782e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98482e+04    4.29863e+04   -4.36990e+05    4.43691e+03   -3.60508e+05
+ Pressure (bar)
+   -4.97645e+03
+
+           Step           Time
+            175      175.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.75097e+02    1.14525e+03    5.91479e+03    7.13345e+01    1.61521e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98442e+04    4.29833e+04   -4.37028e+05    4.43184e+03   -3.60747e+05
+ Pressure (bar)
+   -4.97460e+03
+
+           Step           Time
+            176      176.00000
+
+           Step           Time
+            177      177.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.91334e+02    1.14216e+03    5.91324e+03    7.13686e+01    1.61612e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98460e+04    4.29775e+04   -4.37110e+05    4.42345e+03   -3.60829e+05
+ Pressure (bar)
+   -4.98289e+03
+
+           Step           Time
+            178      178.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.03716e+02    1.14726e+03    5.91065e+03    7.12426e+01    1.61415e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98428e+04    4.29731e+04   -4.37180e+05    4.41541e+03   -3.60901e+05
+ Pressure (bar)
+   -4.99220e+03
+
+           Step           Time
+            179      179.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.32467e+02    1.14391e+03    5.90938e+03    7.13177e+01    1.61563e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98456e+04    4.29678e+04   -4.37264e+05    4.40725e+03   -3.60971e+05
+ Pressure (bar)
+   -5.00142e+03
+
+           Step           Time
+            180      180.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.63499e+02    1.15289e+03    5.90660e+03    7.11576e+01    1.61300e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98412e+04    4.29641e+04   -4.37333e+05    4.39944e+03   -3.61021e+05
+ Pressure (bar)
+   -5.01113e+03
+
+           Step           Time
+            181      181.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.17469e+02    1.14982e+03    5.90568e+03    7.12905e+01    1.61531e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98454e+04    4.29586e+04   -4.37419e+05    4.39145e+03   -3.61064e+05
+ Pressure (bar)
+   -5.02166e+03
+
+           Step           Time
+            182      182.00000
+
+           Step           Time
+            183      183.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.51787e+02    1.13767e+03    5.90414e+03    7.11703e+01    1.61335e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98423e+04    4.29564e+04   -4.37450e+05    4.38713e+03   -3.61286e+05
+ Pressure (bar)
+   -5.01734e+03
+
+           Step           Time
+            184      184.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.93869e+02    1.15054e+03    5.89563e+03    7.11125e+01    1.61352e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98432e+04    4.29365e+04   -4.37833e+05    4.34730e+03   -3.61482e+05
+ Pressure (bar)
+   -5.06737e+03
+
+           Step           Time
+            185      185.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.73908e+02    1.13676e+03    5.89374e+03    7.09585e+01    1.61072e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98388e+04    4.29354e+04   -4.37867e+05    4.34287e+03   -3.61764e+05
+ Pressure (bar)
+   -5.06336e+03
+
+           Step           Time
+            186      186.00000
+
+           Step           Time
+            187      187.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.04296e+02    1.13463e+03    5.89240e+03    7.09953e+01    1.61172e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98407e+04    4.29310e+04   -4.37954e+05    4.33461e+03   -3.61834e+05
+ Pressure (bar)
+   -5.07180e+03
+
+           Step           Time
+            188      188.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.04717e+02    1.13931e+03    5.89020e+03    7.08665e+01    1.60968e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98373e+04    4.29291e+04   -4.38013e+05    4.32780e+03   -3.61904e+05
+ Pressure (bar)
+   -5.07899e+03
+
+           Step           Time
+            189      189.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.54712e+02    1.13748e+03    5.88919e+03    7.09478e+01    1.61130e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98403e+04    4.29251e+04   -4.38100e+05    4.31998e+03   -3.61951e+05
+ Pressure (bar)
+   -5.08870e+03
+
+           Step           Time
+            190      190.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.70680e+02    1.14594e+03    5.88673e+03    7.07811e+01    1.60854e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98356e+04    4.29237e+04   -4.38157e+05    4.31323e+03   -3.62002e+05
+ Pressure (bar)
+   -5.09639e+03
+
+           Step           Time
+            191      191.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.57366e+02    1.14529e+03    5.88612e+03    7.09268e+01    1.61107e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98403e+04    4.29197e+04   -4.38248e+05    4.30575e+03   -3.62011e+05
+ Pressure (bar)
+   -5.10783e+03
+
+           Step           Time
+            192      192.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    5.10173e+02    1.16095e+03    5.88329e+03    7.07021e+01    1.60726e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98336e+04    4.29193e+04   -4.38300e+05    4.29927e+03   -3.62015e+05
+ Pressure (bar)
+   -5.11714e+03
+
+           Step           Time
+            193      193.00000
+
+           Step           Time
+            194      194.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.54769e+02    1.12858e+03    5.88324e+03    7.07935e+01    1.60892e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98370e+04    4.29161e+04   -4.38348e+05    4.29469e+03   -3.62354e+05
+ Pressure (bar)
+   -5.10798e+03
+
+           Step           Time
+            195      195.00000
+
+           Step           Time
+            196      196.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.29027e+02    1.13687e+03    5.87869e+03    7.06043e+01    1.60682e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98333e+04    4.29115e+04   -4.38528e+05    4.27539e+03   -3.62486e+05
+ Pressure (bar)
+   -5.12856e+03
+
+           Step           Time
+            197      197.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.68926e+02    1.12660e+03    5.87822e+03    7.06638e+01    1.60793e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98358e+04    4.29097e+04   -4.38583e+05    4.27079e+03   -3.62615e+05
+ Pressure (bar)
+   -5.13245e+03
+
+           Step           Time
+            198      198.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.84995e+02    1.14226e+03    5.87491e+03    7.04915e+01    1.60561e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98317e+04    4.29079e+04   -4.38700e+05    4.25872e+03   -3.62623e+05
+ Pressure (bar)
+   -5.14901e+03
+
+           Step           Time
+            199      199.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.05212e+02    1.12771e+03    5.87462e+03    7.05881e+01    1.60737e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98352e+04    4.29054e+04   -4.38762e+05    4.25343e+03   -3.62782e+05
+ Pressure (bar)
+   -5.15065e+03
+
+           Step           Time
+            200      200.00000
+
+           Step           Time
+            201      201.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.66404e+02    1.12726e+03    5.87309e+03    7.04820e+01    1.60580e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98324e+04    4.29050e+04   -4.38805e+05    4.24839e+03   -3.62876e+05
+ Pressure (bar)
+   -5.15297e+03
+
+           Step           Time
+            202      202.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.43168e+02    1.12917e+03    5.87159e+03    7.05186e+01    1.60686e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98345e+04    4.29027e+04   -4.38914e+05    4.23860e+03   -3.62916e+05
+ Pressure (bar)
+   -5.16631e+03
+
+           Step           Time
+            203      203.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.97204e+02    1.13004e+03    5.86977e+03    7.03821e+01    1.60468e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98308e+04    4.29027e+04   -4.38959e+05    4.23333e+03   -3.63020e+05
+ Pressure (bar)
+   -5.16915e+03
+
+           Step           Time
+            204      204.00000
+
+           Step           Time
+            205      205.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.59189e+02    1.12237e+03    5.86929e+03    7.04179e+01    1.60553e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98325e+04    4.29012e+04   -4.39008e+05    4.22888e+03   -3.63119e+05
+ Pressure (bar)
+   -5.17116e+03
+
+           Step           Time
+            206      206.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.30063e+02    1.13227e+03    5.86603e+03    7.02630e+01    1.60354e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98291e+04    4.29007e+04   -4.39137e+05    4.21581e+03   -3.63190e+05
+ Pressure (bar)
+   -5.18702e+03
+
+           Step           Time
+            207      207.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.78163e+02    1.12188e+03    5.86567e+03    7.03266e+01    1.60482e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98316e+04    4.28992e+04   -4.39194e+05    4.21098e+03   -3.63311e+05
+ Pressure (bar)
+   -5.18921e+03
+
+           Step           Time
+            208      208.00000
+
+           Step           Time
+            209      209.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.60981e+02    1.12268e+03    5.86426e+03    7.02381e+01    1.60357e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98295e+04    4.28992e+04   -4.39242e+05    4.20589e+03   -3.63386e+05
+ Pressure (bar)
+   -5.19284e+03
+
+           Step           Time
+            210      210.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.98263e+02    1.12200e+03    5.86294e+03    7.02536e+01    1.60428e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98310e+04    4.28981e+04   -4.39335e+05    4.19743e+03   -3.63451e+05
+ Pressure (bar)
+   -5.20279e+03
+
+           Step           Time
+            211      211.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.79566e+02    1.12409e+03    5.86130e+03    7.01416e+01    1.60258e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98280e+04    4.28987e+04   -4.39385e+05    4.19211e+03   -3.63528e+05
+ Pressure (bar)
+   -5.20686e+03
+
+           Step           Time
+            212      212.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.37253e+02    1.12391e+03    5.86038e+03    7.01938e+01    1.60385e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98305e+04    4.28976e+04   -4.39472e+05    4.18458e+03   -3.63564e+05
+ Pressure (bar)
+   -5.21671e+03
+
+           Step           Time
+            213      213.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.21630e+02    1.12833e+03    5.85847e+03    7.00470e+01    1.60153e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98264e+04    4.28987e+04   -4.39523e+05    4.17910e+03   -3.63639e+05
+ Pressure (bar)
+   -5.22115e+03
+
+           Step           Time
+            214      214.00000
+
+           Step           Time
+            215      215.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.54989e+02    1.11759e+03    5.85820e+03    7.00898e+01    1.60247e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98283e+04    4.28977e+04   -4.39566e+05    4.17530e+03   -3.63761e+05
+ Pressure (bar)
+   -5.22102e+03
+
+           Step           Time
+            216      216.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.65251e+02    1.13103e+03    5.85373e+03    6.98838e+01    1.60008e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98242e+04    4.28998e+04   -4.39762e+05    4.15617e+03   -3.63862e+05
+ Pressure (bar)
+   -5.24388e+03
+
+           Step           Time
+            217      217.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.71587e+02    1.11632e+03    5.85358e+03    6.99552e+01    1.60144e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98271e+04    4.28987e+04   -4.39812e+05    4.15208e+03   -3.64021e+05
+ Pressure (bar)
+   -5.24373e+03
+
+           Step           Time
+            218      218.00000
+
+           Step           Time
+            219      219.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.71780e+02    1.11900e+03    5.85199e+03    6.98560e+01    1.60010e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98247e+04    4.28999e+04   -4.39872e+05    4.14618e+03   -3.64089e+05
+ Pressure (bar)
+   -5.24863e+03
+
+           Step           Time
+            220      220.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.91145e+02    1.11653e+03    5.85120e+03    6.98872e+01    1.60098e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98265e+04    4.28998e+04   -4.39944e+05    4.13998e+03   -3.64148e+05
+ Pressure (bar)
+   -5.25557e+03
+
+           Step           Time
+            221      221.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.98219e+02    1.12147e+03    5.84943e+03    6.97638e+01    1.59917e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98233e+04    4.29016e+04   -4.40001e+05    4.13415e+03   -3.64204e+05
+ Pressure (bar)
+   -5.26106e+03
+
+           Step           Time
+            222      222.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.30915e+02    1.11859e+03    5.84889e+03    6.98305e+01    1.60061e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98262e+04    4.29014e+04   -4.40075e+05    4.12813e+03   -3.64250e+05
+ Pressure (bar)
+   -5.26832e+03
+
+           Step           Time
+            223      223.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.53978e+02    1.12732e+03    5.84687e+03    6.96722e+01    1.59816e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98218e+04    4.29037e+04   -4.40130e+05    4.12245e+03   -3.64286e+05
+ Pressure (bar)
+   -5.27462e+03
+
+           Step           Time
+            224      224.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.12631e+02    1.12462e+03    5.84665e+03    6.97913e+01    1.60040e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98261e+04    4.29033e+04   -4.40206e+05    4.11662e+03   -3.64306e+05
+ Pressure (bar)
+   -5.28295e+03
+
+           Step           Time
+            225      225.00000
+
+           Step           Time
+            226      226.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.51475e+02    1.11324e+03    5.84546e+03    6.96734e+01    1.59856e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98229e+04    4.29041e+04   -4.40231e+05    4.11332e+03   -3.64512e+05
+ Pressure (bar)
+   -5.27749e+03
+
+           Step           Time
+            227      227.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.85808e+02    1.12594e+03    5.83966e+03    6.95563e+01    1.59877e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98238e+04    4.29115e+04   -4.40592e+05    4.08086e+03   -3.64656e+05
+ Pressure (bar)
+   -5.31674e+03
+
+           Step           Time
+            228      228.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.72195e+02    1.11329e+03    5.83812e+03    6.94053e+01    1.59613e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98194e+04    4.29136e+04   -4.40619e+05    4.07758e+03   -3.64919e+05
+ Pressure (bar)
+   -5.31177e+03
+
+           Step           Time
+            229      229.00000
+
+           Step           Time
+            230      230.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.03722e+02    1.11136e+03    5.83739e+03    6.94324e+01    1.59713e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98215e+04    4.29146e+04   -4.40697e+05    4.07143e+03   -3.64970e+05
+ Pressure (bar)
+   -5.31779e+03
+
+           Step           Time
+            231      231.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.01333e+02    1.11619e+03    5.83570e+03    6.93041e+01    1.59522e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98180e+04    4.29175e+04   -4.40746e+05    4.06639e+03   -3.65027e+05
+ Pressure (bar)
+   -5.32246e+03
+
+           Step           Time
+            232      232.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.52405e+02    1.11447e+03    5.83525e+03    6.93765e+01    1.59682e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98212e+04    4.29183e+04   -4.40821e+05    4.06063e+03   -3.65053e+05
+ Pressure (bar)
+   -5.32982e+03
+
+           Step           Time
+            233      233.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.64093e+02    1.12299e+03    5.83328e+03    6.92112e+01    1.59421e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98165e+04    4.29218e+04   -4.40870e+05    4.05562e+03   -3.65092e+05
+ Pressure (bar)
+   -5.33500e+03
+
+           Step           Time
+            234      234.00000
+
+           Step           Time
+            235      235.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.53740e+02    1.10720e+03    5.83323e+03    6.92651e+01    1.59532e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98188e+04    4.29214e+04   -4.40907e+05    4.05241e+03   -3.65255e+05
+ Pressure (bar)
+   -5.33198e+03
+
+           Step           Time
+            236      236.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.29267e+02    1.12688e+03    5.82742e+03    6.89779e+01    1.59239e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98137e+04    4.29340e+04   -4.41185e+05    4.02734e+03   -3.65365e+05
+ Pressure (bar)
+   -5.36149e+03
+
+           Step           Time
+            237      237.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.71643e+02    1.10543e+03    5.82751e+03    6.90655e+01    1.59396e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98172e+04    4.29338e+04   -4.41231e+05    4.02402e+03   -3.65589e+05
+ Pressure (bar)
+   -5.35846e+03
+
+           Step           Time
+            238      238.00000
+
+           Step           Time
+            239      239.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.89825e+02    1.11047e+03    5.82579e+03    6.89486e+01    1.59245e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98144e+04    4.29375e+04   -4.41294e+05    4.01809e+03   -3.65636e+05
+ Pressure (bar)
+   -5.36368e+03
+
+           Step           Time
+            240      240.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.94988e+02    1.10613e+03    5.82536e+03    6.89971e+01    1.59357e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98168e+04    4.29390e+04   -4.41356e+05    4.01345e+03   -3.65697e+05
+ Pressure (bar)
+   -5.36844e+03
+
+           Step           Time
+            241      241.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.30144e+02    1.11470e+03    5.82348e+03    6.88556e+01    1.59155e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98131e+04    4.29432e+04   -4.41415e+05    4.00787e+03   -3.65722e+05
+ Pressure (bar)
+   -5.37464e+03
+
+           Step           Time
+            242      242.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.44525e+02    1.10922e+03    5.82327e+03    6.89439e+01    1.59330e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98166e+04    4.29444e+04   -4.41478e+05    4.00318e+03   -3.65775e+05
+ Pressure (bar)
+   -5.37974e+03
+
+           Step           Time
+            243      243.00000
+
+           Step           Time
+            244      244.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.53206e+02    1.10392e+03    5.82219e+03    6.88453e+01    1.59183e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98140e+04    4.29465e+04   -4.41506e+05    4.00019e+03   -3.65905e+05
+ Pressure (bar)
+   -5.37737e+03
+
+           Step           Time
+            245      245.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.90418e+02    1.11064e+03    5.81910e+03    6.87966e+01    1.59239e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98155e+04    4.29561e+04   -4.41712e+05    3.98315e+03   -3.65976e+05
+ Pressure (bar)
+   -5.39843e+03
+
+           Step           Time
+            246      246.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.70078e+02    1.10488e+03    5.81770e+03    6.86655e+01    1.59030e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98118e+04    4.29589e+04   -4.41742e+05    3.97992e+03   -3.66140e+05
+ Pressure (bar)
+   -5.39612e+03
+
+           Step           Time
+            247      247.00000
+
+           Step           Time
+            248      248.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.79176e+02    1.10171e+03    5.81710e+03    6.86858e+01    1.59109e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98135e+04    4.29611e+04   -4.41803e+05    3.97517e+03   -3.66196e+05
+ Pressure (bar)
+   -5.40010e+03
+
+           Step           Time
+            249      249.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.91855e+02    1.10690e+03    5.81544e+03    6.85687e+01    1.58949e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98106e+04    4.29656e+04   -4.41859e+05    3.97007e+03   -3.66240e+05
+ Pressure (bar)
+   -5.40533e+03
+
+           Step           Time
+            250      250.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.08259e+02    1.10305e+03    5.81501e+03    6.86204e+01    1.59074e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98132e+04    4.29677e+04   -4.41921e+05    3.96541e+03   -3.66289e+05
+ Pressure (bar)
+   -5.41002e+03
+
+           Step           Time
+            251      251.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.36922e+02    1.11168e+03    5.81314e+03    6.84732e+01    1.58861e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98092e+04    4.29724e+04   -4.41976e+05    3.96048e+03   -3.66315e+05
+ Pressure (bar)
+   -5.41567e+03
+
+           Step           Time
+            252      252.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.68861e+02    1.10728e+03    5.81297e+03    6.85694e+01    1.59054e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98132e+04    4.29743e+04   -4.42043e+05    3.95591e+03   -3.66351e+05
+ Pressure (bar)
+   -5.42126e+03
+
+           Step           Time
+            253      253.00000
+
+           Step           Time
+            254      254.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.52781e+02    1.09990e+03    5.81187e+03    6.84641e+01    1.58896e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98103e+04    4.29764e+04   -4.42065e+05    3.95311e+03   -3.66503e+05
+ Pressure (bar)
+   -5.41749e+03
+
+           Step           Time
+            255      255.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.24136e+02    1.10898e+03    5.80790e+03    6.83770e+01    1.58946e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98118e+04    4.29916e+04   -4.42317e+05    3.93287e+03   -3.66582e+05
+ Pressure (bar)
+   -5.44236e+03
+
+           Step           Time
+            256      256.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.70608e+02    1.10076e+03    5.80645e+03    6.82368e+01    1.58720e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98078e+04    4.29948e+04   -4.42343e+05    3.92993e+03   -3.66777e+05
+ Pressure (bar)
+   -5.43859e+03
+
+           Step           Time
+            257      257.00000
+
+           Step           Time
+            258      258.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.88530e+02    1.09814e+03    5.80580e+03    6.82558e+01    1.58807e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98097e+04    4.29978e+04   -4.42407e+05    3.92516e+03   -3.66826e+05
+ Pressure (bar)
+   -5.44278e+03
+
+           Step           Time
+            259      259.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.94633e+02    1.10315e+03    5.80416e+03    6.81333e+01    1.58640e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98066e+04    4.30025e+04   -4.42456e+05    3.92069e+03   -3.66870e+05
+ Pressure (bar)
+   -5.44709e+03
+
+           Step           Time
+            260      260.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.24522e+02    1.10019e+03    5.80373e+03    6.81887e+01    1.58778e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98095e+04    4.30056e+04   -4.42523e+05    3.91612e+03   -3.66907e+05
+ Pressure (bar)
+   -5.45224e+03
+
+           Step           Time
+            261      261.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.45357e+02    1.10869e+03    5.80182e+03    6.80328e+01    1.58551e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98052e+04    4.30109e+04   -4.42566e+05    3.91169e+03   -3.66929e+05
+ Pressure (bar)
+   -5.45696e+03
+
+           Step           Time
+            262      262.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.98491e+02    1.10578e+03    5.80168e+03    6.81380e+01    1.58764e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98096e+04    4.30135e+04   -4.42636e+05    3.90735e+03   -3.66944e+05
+ Pressure (bar)
+   -5.46333e+03
+
+           Step           Time
+            263      263.00000
+
+           Step           Time
+            264      264.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.52520e+02    1.09583e+03    5.80054e+03    6.80238e+01    1.58594e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98065e+04    4.30157e+04   -4.42657e+05    3.90468e+03   -3.67127e+05
+ Pressure (bar)
+   -5.45787e+03
+
+           Step           Time
+            265      265.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.64890e+02    1.10756e+03    5.79515e+03    6.78765e+01    1.58631e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98079e+04    4.30388e+04   -4.42971e+05    3.88000e+03   -3.67222e+05
+ Pressure (bar)
+   -5.48744e+03
+
+           Step           Time
+            266      266.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.71667e+02    1.09649e+03    5.79363e+03    6.77258e+01    1.58386e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98036e+04    4.30422e+04   -4.42996e+05    3.87735e+03   -3.67459e+05
+ Pressure (bar)
+   -5.48230e+03
+
+           Step           Time
+            267      267.00000
+
+           Step           Time
+            268      268.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.99857e+02    1.09455e+03    5.79292e+03    6.77407e+01    1.58483e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98057e+04    4.30463e+04   -4.43061e+05    3.87265e+03   -3.67496e+05
+ Pressure (bar)
+   -5.48661e+03
+
+           Step           Time
+            269      269.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.98508e+02    1.09934e+03    5.79125e+03    6.76109e+01    1.58306e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98024e+04    4.30514e+04   -4.43105e+05    3.86870e+03   -3.67543e+05
+ Pressure (bar)
+   -5.49002e+03
+
+           Step           Time
+            270      270.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.44131e+02    1.09748e+03    5.79078e+03    6.76689e+01    1.58459e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98056e+04    4.30549e+04   -4.43172e+05    3.86431e+03   -3.67562e+05
+ Pressure (bar)
+   -5.49563e+03
+
+           Step           Time
+            271      271.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.56238e+02    1.10580e+03    5.78881e+03    6.75014e+01    1.58217e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98010e+04    4.30609e+04   -4.43215e+05    3.86031e+03   -3.67592e+05
+ Pressure (bar)
+   -5.49950e+03
+
+           Step           Time
+            272      272.00000
+
+           Step           Time
+            273      273.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.54572e+02    1.09113e+03    5.78874e+03    6.75479e+01    1.58323e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98034e+04    4.30617e+04   -4.43248e+05    3.85783e+03   -3.67740e+05
+ Pressure (bar)
+   -5.49618e+03
+
+           Step           Time
+            274      274.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.17073e+02    1.10976e+03    5.78260e+03    6.72202e+01    1.58055e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97986e+04    4.30861e+04   -4.43500e+05    3.83756e+03   -3.67821e+05
+ Pressure (bar)
+   -5.51932e+03
+
+           Step           Time
+            275      275.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.70683e+02    1.08976e+03    5.78265e+03    6.72947e+01    1.58206e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98022e+04    4.30875e+04   -4.43543e+05    3.83506e+03   -3.68026e+05
+ Pressure (bar)
+   -5.51595e+03
+
+           Step           Time
+            276      276.00000
+
+           Step           Time
+            277      277.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.88670e+02    1.09473e+03    5.78084e+03    6.71665e+01    1.58066e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97995e+04    4.30938e+04   -4.43596e+05    3.83027e+03   -3.68061e+05
+ Pressure (bar)
+   -5.51978e+03
+
+           Step           Time
+            278      278.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.91881e+02    1.09049e+03    5.78034e+03    6.72002e+01    1.58175e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98020e+04    4.30973e+04   -4.43653e+05    3.82672e+03   -3.68115e+05
+ Pressure (bar)
+   -5.52319e+03
+
+           Step           Time
+            279      279.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.26230e+02    1.09886e+03    5.77836e+03    6.70488e+01    1.57986e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97984e+04    4.31039e+04   -4.43704e+05    3.82226e+03   -3.68129e+05
+ Pressure (bar)
+   -5.52803e+03
+
+           Step           Time
+            280      280.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.37044e+02    1.09341e+03    5.77807e+03    6.71197e+01    1.58155e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98020e+04    4.31074e+04   -4.43764e+05    3.81870e+03   -3.68178e+05
+ Pressure (bar)
+   -5.53175e+03
+
+           Step           Time
+            281      281.00000
+
+           Step           Time
+            282      282.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.54524e+02    1.08885e+03    5.77694e+03    6.70176e+01    1.58017e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97994e+04    4.31103e+04   -4.43785e+05    3.81626e+03   -3.68291e+05
+ Pressure (bar)
+   -5.52916e+03
+
+           Step           Time
+            283      283.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.79123e+02    1.09504e+03    5.77365e+03    6.69250e+01    1.58083e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.98012e+04    4.31264e+04   -4.43963e+05    3.80347e+03   -3.68336e+05
+ Pressure (bar)
+   -5.54507e+03
+
+           Step           Time
+            284      284.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.70544e+02    1.09015e+03    5.77218e+03    6.67907e+01    1.57887e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97976e+04    4.31304e+04   -4.43988e+05    3.80083e+03   -3.68480e+05
+ Pressure (bar)
+   -5.54246e+03
+
+           Step           Time
+            285      285.00000
+
+           Step           Time
+            286      286.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.77534e+02    1.08705e+03    5.77147e+03    6.67944e+01    1.57964e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97994e+04    4.31345e+04   -4.44042e+05    3.79716e+03   -3.68528e+05
+ Pressure (bar)
+   -5.54521e+03
+
+           Step           Time
+            287      287.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.91066e+02    1.09221e+03    5.76967e+03    6.66628e+01    1.57816e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97966e+04    4.31411e+04   -4.44092e+05    3.79304e+03   -3.68563e+05
+ Pressure (bar)
+   -5.54930e+03
+
+           Step           Time
+            288      288.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.04073e+02    1.08837e+03    5.76912e+03    6.66951e+01    1.57937e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97993e+04    4.31450e+04   -4.44148e+05    3.78947e+03   -3.68606e+05
+ Pressure (bar)
+   -5.55270e+03
+
+           Step           Time
+            289      289.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.33349e+02    1.09686e+03    5.76709e+03    6.65350e+01    1.57737e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97954e+04    4.31519e+04   -4.44194e+05    3.78544e+03   -3.68620e+05
+ Pressure (bar)
+   -5.55717e+03
+
+           Step           Time
+            290      290.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.59628e+02    1.09234e+03    5.76678e+03    6.66077e+01    1.57923e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97994e+04    4.31557e+04   -4.44255e+05    3.78196e+03   -3.68653e+05
+ Pressure (bar)
+   -5.56137e+03
+
+           Step           Time
+            291      291.00000
+
+           Step           Time
+            292      292.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.54195e+02    1.08587e+03    5.76560e+03    6.64959e+01    1.57775e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97966e+04    4.31589e+04   -4.44274e+05    3.77964e+03   -3.68789e+05
+ Pressure (bar)
+   -5.55753e+03
+
+           Step           Time
+            293      293.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.10696e+02    1.09437e+03    5.76124e+03    6.63467e+01    1.57838e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97985e+04    4.31803e+04   -4.44487e+05    3.76457e+03   -3.68832e+05
+ Pressure (bar)
+   -5.57635e+03
+
+           Step           Time
+            294      294.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.71113e+02    1.08714e+03    5.75970e+03    6.61990e+01    1.57626e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97946e+04    4.31844e+04   -4.44509e+05    3.76213e+03   -3.69008e+05
+ Pressure (bar)
+   -5.57245e+03
+
+           Step           Time
+            295      295.00000
+
+           Step           Time
+            296      296.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.86393e+02    1.08456e+03    5.75888e+03    6.61957e+01    1.57712e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97966e+04    4.31893e+04   -4.44566e+05    3.75839e+03   -3.69049e+05
+ Pressure (bar)
+   -5.57543e+03
+
+           Step           Time
+            297      297.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.92038e+02    1.08933e+03    5.75708e+03    6.60582e+01    1.57557e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97936e+04    4.31957e+04   -4.44611e+05    3.75476e+03   -3.69087e+05
+ Pressure (bar)
+   -5.57867e+03
+
+           Step           Time
+            298      298.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.21876e+02    1.08673e+03    5.75644e+03    6.60859e+01    1.57691e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97966e+04    4.32003e+04   -4.44668e+05    3.75116e+03   -3.69112e+05
+ Pressure (bar)
+   -5.58278e+03
+
+           Step           Time
+            299      299.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.34943e+02    1.09414e+03    5.75440e+03    6.59169e+01    1.57479e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97925e+04    4.32071e+04   -4.44709e+05    3.74763e+03   -3.69137e+05
+ Pressure (bar)
+   -5.58607e+03
+
+           Step           Time
+            300      300.00000
+
+           Step           Time
+            301      301.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.54821e+02    1.08224e+03    5.75421e+03    6.59463e+01    1.57573e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97946e+04    4.32088e+04   -4.44740e+05    3.74557e+03   -3.69258e+05
+ Pressure (bar)
+   -5.58351e+03
+
+           Step           Time
+            302      302.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.70090e+02    1.09590e+03    5.74740e+03    6.55505e+01    1.57337e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97906e+04    4.32376e+04   -4.44976e+05    3.72803e+03   -3.69367e+05
+ Pressure (bar)
+   -5.60145e+03
+
+           Step           Time
+            303      303.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.70922e+02    1.08124e+03    5.74725e+03    6.55985e+01    1.57471e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97938e+04    4.32400e+04   -4.45014e+05    3.72590e+03   -3.69515e+05
+ Pressure (bar)
+   -5.59969e+03
+
+           Step           Time
+            304      304.00000
+
+           Step           Time
+            305      305.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.75181e+02    1.08446e+03    5.74551e+03    6.54683e+01    1.57351e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97915e+04    4.32464e+04   -4.45061e+05    3.72225e+03   -3.69556e+05
+ Pressure (bar)
+   -5.60188e+03
+
+           Step           Time
+            306      306.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.90756e+02    1.08202e+03    5.74468e+03    6.54682e+01    1.57444e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97937e+04    4.32515e+04   -4.45116e+05    3.71890e+03   -3.69594e+05
+ Pressure (bar)
+   -5.60547e+03
+
+           Step           Time
+            307      307.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.98428e+02    1.08708e+03    5.74279e+03    6.53183e+01    1.57283e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97905e+04    4.32582e+04   -4.45157e+05    3.71540e+03   -3.69627e+05
+ Pressure (bar)
+   -5.60807e+03
+
+           Step           Time
+            308      308.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.31060e+02    1.08465e+03    5.74214e+03    6.53487e+01    1.57428e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97938e+04    4.32632e+04   -4.45217e+05    3.71208e+03   -3.69651e+05
+ Pressure (bar)
+   -5.61241e+03
+
+           Step           Time
+            309      309.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.47203e+02    1.09267e+03    5.74000e+03    6.51669e+01    1.57205e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97894e+04    4.32703e+04   -4.45254e+05    3.70871e+03   -3.69669e+05
+ Pressure (bar)
+   -5.61546e+03
+
+           Step           Time
+            310      310.00000
+
+           Step           Time
+            311      311.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.55325e+02    1.07943e+03    5.73981e+03    6.51970e+01    1.57306e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97917e+04    4.32722e+04   -4.45285e+05    3.70673e+03   -3.69802e+05
+ Pressure (bar)
+   -5.61225e+03
+
+           Step           Time
+            312      312.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.87764e+02    1.09505e+03    5.73263e+03    6.47586e+01    1.57065e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97875e+04    4.33031e+04   -4.45516e+05    3.68990e+03   -3.69884e+05
+ Pressure (bar)
+   -5.63015e+03
+
+           Step           Time
+            313      313.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.73195e+02    1.07868e+03    5.73251e+03    6.48087e+01    1.57208e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97910e+04    4.33055e+04   -4.45556e+05    3.68789e+03   -3.70050e+05
+ Pressure (bar)
+   -5.62765e+03
+
+           Step           Time
+            314      314.00000
+
+           Step           Time
+            315      315.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.79192e+02    1.08226e+03    5.73068e+03    6.46677e+01    1.57083e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97885e+04    4.33121e+04   -4.45599e+05    3.68439e+03   -3.70086e+05
+ Pressure (bar)
+   -5.62967e+03
+
+           Step           Time
+            316      316.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.95370e+02    1.07973e+03    5.72986e+03    6.46662e+01    1.57185e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97909e+04    4.33175e+04   -4.45652e+05    3.68127e+03   -3.70121e+05
+ Pressure (bar)
+   -5.63310e+03
+
+           Step           Time
+            317      317.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.06018e+02    1.08537e+03    5.72788e+03    6.45057e+01    1.57015e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97876e+04    4.33245e+04   -4.45695e+05    3.67794e+03   -3.70151e+05
+ Pressure (bar)
+   -5.63566e+03
+
+           Step           Time
+            318      318.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.40617e+02    1.08289e+03    5.72725e+03    6.45372e+01    1.57172e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97911e+04    4.33296e+04   -4.45751e+05    3.67487e+03   -3.70168e+05
+ Pressure (bar)
+   -5.63988e+03
+
+           Step           Time
+            319      319.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.62143e+02    1.09186e+03    5.72501e+03    6.43427e+01    1.56938e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97864e+04    4.33371e+04   -4.45786e+05    3.67167e+03   -3.70178e+05
+ Pressure (bar)
+   -5.64296e+03
+
+           Step           Time
+            320      320.00000
+
+           Step           Time
+            321      321.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.55704e+02    1.07696e+03    5.72484e+03    6.43745e+01    1.57046e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97889e+04    4.33391e+04   -4.45818e+05    3.66976e+03   -3.70328e+05
+ Pressure (bar)
+   -5.63892e+03
+
+           Step           Time
+            322      322.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.09018e+02    1.09478e+03    5.71715e+03    6.38916e+01    1.56797e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97845e+04    4.33728e+04   -4.46053e+05    3.65292e+03   -3.70390e+05
+ Pressure (bar)
+   -5.65735e+03
+
+           Step           Time
+            323      323.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.75376e+02    1.07641e+03    5.71707e+03    6.39462e+01    1.56949e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97882e+04    4.33752e+04   -4.46093e+05    3.65105e+03   -3.70576e+05
+ Pressure (bar)
+   -5.65411e+03
+
+           Step           Time
+            324      324.00000
+
+           Step           Time
+            325      325.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.84199e+02    1.08047e+03    5.71518e+03    6.37984e+01    1.56819e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97857e+04    4.33823e+04   -4.46137e+05    3.64769e+03   -3.70609e+05
+ Pressure (bar)
+   -5.65600e+03
+
+           Step           Time
+            326      326.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.00053e+02    1.07776e+03    5.71441e+03    6.38007e+01    1.56930e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97882e+04    4.33876e+04   -4.46189e+05    3.64478e+03   -3.70643e+05
+ Pressure (bar)
+   -5.65923e+03
+
+           Step           Time
+            327      327.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.15332e+02    1.08415e+03    5.71236e+03    6.36344e+01    1.56752e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97847e+04    4.33950e+04   -4.46229e+05    3.64161e+03   -3.70665e+05
+ Pressure (bar)
+   -5.66180e+03
+
+           Step           Time
+            328      328.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.50716e+02    1.08149e+03    5.71180e+03    6.36736e+01    1.56921e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97885e+04    4.34004e+04   -4.46284e+05    3.63875e+03   -3.70679e+05
+ Pressure (bar)
+   -5.66590e+03
+
+           Step           Time
+            329      329.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.80219e+02    1.09168e+03    5.70949e+03    6.34722e+01    1.56674e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97834e+04    4.34081e+04   -4.46319e+05    3.63568e+03   -3.70681e+05
+ Pressure (bar)
+   -5.66916e+03
+
+           Step           Time
+            330      330.00000
+
+           Step           Time
+            331      331.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.55966e+02    1.07478e+03    5.70938e+03    6.35091e+01    1.56789e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97862e+04    4.34100e+04   -4.46350e+05    3.63386e+03   -3.70848e+05
+ Pressure (bar)
+   -5.66417e+03
+
+           Step           Time
+            332      332.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.34319e+02    1.09508e+03    5.70117e+03    6.29946e+01    1.56530e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97814e+04    4.34478e+04   -4.46599e+05    3.61646e+03   -3.70894e+05
+ Pressure (bar)
+   -5.68356e+03
+
+           Step           Time
+            333      333.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.77526e+02    1.07436e+03    5.70116e+03    6.30600e+01    1.56691e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97855e+04    4.34502e+04   -4.46636e+05    3.61478e+03   -3.71103e+05
+ Pressure (bar)
+   -5.67953e+03
+
+           Step           Time
+            334      334.00000
+
+           Step           Time
+            335      335.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.90308e+02    1.07904e+03    5.69926e+03    6.29126e+01    1.56555e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97827e+04    4.34578e+04   -4.46680e+05    3.61150e+03   -3.71131e+05
+ Pressure (bar)
+   -5.68134e+03
+
+           Step           Time
+            336      336.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.04913e+02    1.07602e+03    5.69859e+03    6.29279e+01    1.56675e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97855e+04    4.34631e+04   -4.46731e+05    3.60885e+03   -3.71164e+05
+ Pressure (bar)
+   -5.68436e+03
+
+           Step           Time
+            337      337.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.26566e+02    1.08335e+03    5.69654e+03    6.27625e+01    1.56488e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97817e+04    4.34710e+04   -4.46770e+05    3.60578e+03   -3.71178e+05
+ Pressure (bar)
+   -5.68700e+03
+
+           Step           Time
+            338      338.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.61565e+02    1.08038e+03    5.69611e+03    6.28188e+01    1.56671e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97858e+04    4.34763e+04   -4.46825e+05    3.60315e+03   -3.71192e+05
+ Pressure (bar)
+   -5.69091e+03
+
+           Step           Time
+            339      339.00000
+
+           Step           Time
+            340      340.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.54924e+02    1.07352e+03    5.69494e+03    6.27104e+01    1.56531e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97830e+04    4.34798e+04   -4.46841e+05    3.60129e+03   -3.71325e+05
+ Pressure (bar)
+   -5.68644e+03
+
+           Step           Time
+            341      341.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    4.20617e+02    1.08312e+03    5.68858e+03    6.24324e+01    1.56581e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97848e+04    4.35157e+04   -4.47094e+05    3.58535e+03   -3.71387e+05
+ Pressure (bar)
+   -5.70439e+03
+
+           Step           Time
+            342      342.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.65075e+02    1.07415e+03    5.68714e+03    6.22989e+01    1.56381e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97810e+04    4.35204e+04   -4.47111e+05    3.58355e+03   -3.71573e+05
+ Pressure (bar)
+   -5.69952e+03
+
+           Step           Time
+            343      343.00000
+
+           Step           Time
+            344      344.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.96306e+02    1.07354e+03    5.68604e+03    6.22814e+01    1.56462e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97829e+04    4.35281e+04   -4.47172e+05    3.58006e+03   -3.71599e+05
+ Pressure (bar)
+   -5.70284e+03
+
+           Step           Time
+            345      345.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.80354e+02    1.07600e+03    5.68450e+03    6.21648e+01    1.56319e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97800e+04    4.35343e+04   -4.47205e+05    3.57763e+03   -3.71646e+05
+ Pressure (bar)
+   -5.70377e+03
+
+           Step           Time
+            346      346.00000
+
+           Step           Time
+            347      347.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.58013e+02    1.07123e+03    5.68409e+03    6.21728e+01    1.56380e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97814e+04    4.35377e+04   -4.47234e+05    3.57590e+03   -3.71700e+05
+ Pressure (bar)
+   -5.70368e+03
+
+           Step           Time
+            348      348.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.94583e+02    1.07723e+03    5.68101e+03    6.19982e+01    1.56250e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97789e+04    4.35536e+04   -4.47331e+05    3.56947e+03   -3.71752e+05
+ Pressure (bar)
+   -5.70948e+03
+
+           Step           Time
+            349      349.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.68242e+02    1.07116e+03    5.68065e+03    6.20234e+01    1.56340e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97811e+04    4.35576e+04   -4.47367e+05    3.56754e+03   -3.71815e+05
+ Pressure (bar)
+   -5.70979e+03
+
+           Step           Time
+            350      350.00000
+
+           Step           Time
+            351      351.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.59575e+02    1.07218e+03    5.67947e+03    6.19464e+01    1.56260e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97795e+04    4.35633e+04   -4.47397e+05    3.56528e+03   -3.71853e+05
+ Pressure (bar)
+   -5.71059e+03
+
+           Step           Time
+            352      352.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.79614e+02    1.07146e+03    5.67829e+03    6.19258e+01    1.56312e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97808e+04    4.35717e+04   -4.47459e+05    3.56171e+03   -3.71891e+05
+ Pressure (bar)
+   -5.71412e+03
+
+           Step           Time
+            353      353.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.67368e+02    1.07309e+03    5.67697e+03    6.18346e+01    1.56204e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97786e+04    4.35778e+04   -4.47491e+05    3.55936e+03   -3.71934e+05
+ Pressure (bar)
+   -5.71493e+03
+
+           Step           Time
+            354      354.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.01182e+02    1.07267e+03    5.67606e+03    6.18415e+01    1.56292e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97807e+04    4.35856e+04   -4.47551e+05    3.55607e+03   -3.71954e+05
+ Pressure (bar)
+   -5.71883e+03
+
+           Step           Time
+            355      355.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.85228e+02    1.07526e+03    5.67456e+03    6.17293e+01    1.56142e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97776e+04    4.35921e+04   -4.47582e+05    3.55368e+03   -3.72001e+05
+ Pressure (bar)
+   -5.71951e+03
+
+           Step           Time
+            356      356.00000
+
+           Step           Time
+            357      357.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.58353e+02    1.06991e+03    5.67425e+03    6.17481e+01    1.56208e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97792e+04    4.35954e+04   -4.47612e+05    3.55202e+03   -3.72059e+05
+ Pressure (bar)
+   -5.71922e+03
+
+           Step           Time
+            358      358.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.01852e+02    1.07670e+03    5.67128e+03    6.15952e+01    1.56071e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97765e+04    4.36125e+04   -4.47712e+05    3.54550e+03   -3.72105e+05
+ Pressure (bar)
+   -5.72540e+03
+
+           Step           Time
+            359      359.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.69608e+02    1.06987e+03    5.67104e+03    6.16333e+01    1.56168e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97788e+04    4.36164e+04   -4.47747e+05    3.54367e+03   -3.72174e+05
+ Pressure (bar)
+   -5.72536e+03
+
+           Step           Time
+            360      360.00000
+
+           Step           Time
+            361      361.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.61030e+02    1.07101e+03    5.66992e+03    6.15617e+01    1.56085e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97771e+04    4.36223e+04   -4.47778e+05    3.54144e+03   -3.72213e+05
+ Pressure (bar)
+   -5.72610e+03
+
+           Step           Time
+            362      362.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.82215e+02    1.07027e+03    5.66895e+03    6.15615e+01    1.56143e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97785e+04    4.36307e+04   -4.47837e+05    3.53808e+03   -3.72245e+05
+ Pressure (bar)
+   -5.72949e+03
+
+           Step           Time
+            363      363.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.70300e+02    1.07210e+03    5.66769e+03    6.14761e+01    1.56029e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97761e+04    4.36367e+04   -4.47868e+05    3.53578e+03   -3.72288e+05
+ Pressure (bar)
+   -5.73024e+03
+
+           Step           Time
+            364      364.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.06289e+02    1.07169e+03    5.66698e+03    6.15031e+01    1.56126e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97784e+04    4.36446e+04   -4.47927e+05    3.53271e+03   -3.72304e+05
+ Pressure (bar)
+   -5.73408e+03
+
+           Step           Time
+            365      365.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.91300e+02    1.07464e+03    5.66553e+03    6.13948e+01    1.55967e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97751e+04    4.36514e+04   -4.47957e+05    3.53034e+03   -3.72347e+05
+ Pressure (bar)
+   -5.73475e+03
+
+           Step           Time
+            366      366.00000
+
+           Step           Time
+            367      367.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.58599e+02    1.06855e+03    5.66533e+03    6.14234e+01    1.56038e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97767e+04    4.36548e+04   -4.47985e+05    3.52873e+03   -3.72410e+05
+ Pressure (bar)
+   -5.73409e+03
+
+           Step           Time
+            368      368.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.10722e+02    1.07632e+03    5.66247e+03    6.12870e+01    1.55895e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97738e+04    4.36731e+04   -4.48089e+05    3.52205e+03   -3.72450e+05
+ Pressure (bar)
+   -5.74066e+03
+
+           Step           Time
+            369      369.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.70880e+02    1.06855e+03    5.66235e+03    6.13362e+01    1.55999e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97763e+04    4.36771e+04   -4.48123e+05    3.52032e+03   -3.72526e+05
+ Pressure (bar)
+   -5.74025e+03
+
+           Step           Time
+            370      370.00000
+
+           Step           Time
+            371      371.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.62901e+02    1.06986e+03    5.66128e+03    6.12700e+01    1.55911e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97745e+04    4.36831e+04   -4.48155e+05    3.51806e+03   -3.72565e+05
+ Pressure (bar)
+   -5.74092e+03
+
+           Step           Time
+            372      372.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.84775e+02    1.06906e+03    5.66054e+03    6.12858e+01    1.55977e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97761e+04    4.36912e+04   -4.48213e+05    3.51496e+03   -3.72595e+05
+ Pressure (bar)
+   -5.74418e+03
+
+           Step           Time
+            373      373.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.73985e+02    1.07118e+03    5.65933e+03    6.12038e+01    1.55856e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97735e+04    4.36978e+04   -4.48244e+05    3.51268e+03   -3.72635e+05
+ Pressure (bar)
+   -5.74487e+03
+
+           Step           Time
+            374      374.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.11565e+02    1.07071e+03    5.65882e+03    6.12482e+01    1.55963e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97760e+04    4.37054e+04   -4.48300e+05    3.50984e+03   -3.72647e+05
+ Pressure (bar)
+   -5.74865e+03
+
+           Step           Time
+            375      375.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.98793e+02    1.07416e+03    5.65741e+03    6.11422e+01    1.55795e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97724e+04    4.37125e+04   -4.48329e+05    3.50750e+03   -3.72687e+05
+ Pressure (bar)
+   -5.74934e+03
+
+           Step           Time
+            376      376.00000
+
+           Step           Time
+            377      377.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.58728e+02    1.06717e+03    5.65731e+03    6.11788e+01    1.55872e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97742e+04    4.37156e+04   -4.48358e+05    3.50594e+03   -3.72759e+05
+ Pressure (bar)
+   -5.74824e+03
+
+           Step           Time
+            378      378.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.21606e+02    1.07610e+03    5.65452e+03    6.10542e+01    1.55720e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97710e+04    4.37360e+04   -4.48468e+05    3.49894e+03   -3.72792e+05
+ Pressure (bar)
+   -5.75536e+03
+
+           Step           Time
+            379      379.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.72048e+02    1.06718e+03    5.65453e+03    6.11129e+01    1.55832e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97737e+04    4.37398e+04   -4.48504e+05    3.49728e+03   -3.72880e+05
+ Pressure (bar)
+   -5.75447e+03
+
+           Step           Time
+            380      380.00000
+
+           Step           Time
+            381      381.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.65312e+02    1.06875e+03    5.65350e+03    6.10492e+01    1.55739e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97717e+04    4.37463e+04   -4.48536e+05    3.49502e+03   -3.72917e+05
+ Pressure (bar)
+   -5.75514e+03
+
+           Step           Time
+            382      382.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.87331e+02    1.06780e+03    5.65295e+03    6.10791e+01    1.55813e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97735e+04    4.37542e+04   -4.48589e+05    3.49218e+03   -3.72942e+05
+ Pressure (bar)
+   -5.75820e+03
+
+           Step           Time
+            383      383.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.78648e+02    1.07034e+03    5.65178e+03    6.09981e+01    1.55685e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97707e+04    4.37610e+04   -4.48621e+05    3.48992e+03   -3.72981e+05
+ Pressure (bar)
+   -5.75891e+03
+
+           Step           Time
+            384      384.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.17096e+02    1.06973e+03    5.65147e+03    6.10541e+01    1.55801e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97734e+04    4.37685e+04   -4.48675e+05    3.48725e+03   -3.72988e+05
+ Pressure (bar)
+   -5.76258e+03
+
+           Step           Time
+            385      385.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.08050e+02    1.07385e+03    5.65009e+03    6.09469e+01    1.55623e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97695e+04    4.37757e+04   -4.48704e+05    3.48496e+03   -3.73025e+05
+ Pressure (bar)
+   -5.76337e+03
+
+           Step           Time
+            386      386.00000
+
+           Step           Time
+            387      387.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.58758e+02    1.06577e+03    5.65008e+03    6.09901e+01    1.55706e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97715e+04    4.37789e+04   -4.48734e+05    3.48348e+03   -3.73107e+05
+ Pressure (bar)
+   -5.76175e+03
+
+           Step           Time
+            388      388.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.34887e+02    1.07608e+03    5.64732e+03    6.08702e+01    1.55545e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97680e+04    4.38016e+04   -4.48854e+05    3.47598e+03   -3.73133e+05
+ Pressure (bar)
+   -5.76957e+03
+
+           Step           Time
+            389      389.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.73115e+02    1.06578e+03    5.64743e+03    6.09380e+01    1.55665e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97709e+04    4.38054e+04   -4.48887e+05    3.47440e+03   -3.73232e+05
+ Pressure (bar)
+   -5.76819e+03
+
+           Step           Time
+            390      390.00000
+
+           Step           Time
+            391      391.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.68396e+02    1.06767e+03    5.64644e+03    6.08753e+01    1.55567e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97688e+04    4.38122e+04   -4.48920e+05    3.47214e+03   -3.73267e+05
+ Pressure (bar)
+   -5.76884e+03
+
+           Step           Time
+            392      392.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.89893e+02    1.06652e+03    5.64606e+03    6.09140e+01    1.55648e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97707e+04    4.38198e+04   -4.48971e+05    3.46951e+03   -3.73291e+05
+ Pressure (bar)
+   -5.77171e+03
+
+           Step           Time
+            393      393.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.84481e+02    1.06959e+03    5.64492e+03    6.08324e+01    1.55513e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97677e+04    4.38270e+04   -4.49001e+05    3.46728e+03   -3.73324e+05
+ Pressure (bar)
+   -5.77253e+03
+
+           Step           Time
+            394      394.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.22946e+02    1.06876e+03    5.64477e+03    6.08996e+01    1.55640e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97707e+04    4.38345e+04   -4.49054e+05    3.46480e+03   -3.73330e+05
+ Pressure (bar)
+   -5.77603e+03
+
+           Step           Time
+            395      395.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.19417e+02    1.07374e+03    5.64341e+03    6.07918e+01    1.55451e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97665e+04    4.38420e+04   -4.49083e+05    3.46255e+03   -3.73360e+05
+ Pressure (bar)
+   -5.77699e+03
+
+           Step           Time
+            396      396.00000
+
+           Step           Time
+            397      397.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.58693e+02    1.06433e+03    5.64348e+03    6.08394e+01    1.55540e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97687e+04    4.38451e+04   -4.49111e+05    3.46111e+03   -3.73453e+05
+ Pressure (bar)
+   -5.77476e+03
+
+           Step           Time
+            398      398.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.51044e+02    1.07628e+03    5.64069e+03    6.07197e+01    1.55367e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97648e+04    4.38712e+04   -4.49243e+05    3.45293e+03   -3.73472e+05
+ Pressure (bar)
+   -5.78347e+03
+
+           Step           Time
+            399      399.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.74132e+02    1.06432e+03    5.64089e+03    6.07928e+01    1.55496e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97680e+04    4.38750e+04   -4.49278e+05    3.45143e+03   -3.73588e+05
+ Pressure (bar)
+   -5.78147e+03
+
+           Step           Time
+            400      400.00000
+
+           Step           Time
+            401      401.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.72296e+02    1.06664e+03    5.63992e+03    6.07277e+01    1.55392e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97657e+04    4.38821e+04   -4.49310e+05    3.44914e+03   -3.73619e+05
+ Pressure (bar)
+   -5.78212e+03
+
+           Step           Time
+            402      402.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.92531e+02    1.06521e+03    5.63969e+03    6.07743e+01    1.55482e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97678e+04    4.38896e+04   -4.49361e+05    3.44675e+03   -3.73644e+05
+ Pressure (bar)
+   -5.78481e+03
+
+           Step           Time
+            403      403.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.91707e+02    1.06896e+03    5.63857e+03    6.06905e+01    1.55338e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97646e+04    4.38971e+04   -4.49392e+05    3.44451e+03   -3.73673e+05
+ Pressure (bar)
+   -5.78574e+03
+
+           Step           Time
+            404      404.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.29274e+02    1.06778e+03    5.63856e+03    6.07666e+01    1.55476e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97679e+04    4.39042e+04   -4.49443e+05    3.44222e+03   -3.73677e+05
+ Pressure (bar)
+   -5.78909e+03
+
+           Step           Time
+            405      405.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.33282e+02    1.07387e+03    5.63721e+03    6.06545e+01    1.55276e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97633e+04    4.39122e+04   -4.49471e+05    3.44002e+03   -3.73698e+05
+ Pressure (bar)
+   -5.79031e+03
+
+           Step           Time
+            406      406.00000
+
+           Step           Time
+            407      407.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.58573e+02    1.06286e+03    5.63735e+03    6.07065e+01    1.55371e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97657e+04    4.39153e+04   -4.49497e+05    3.43861e+03   -3.73804e+05
+ Pressure (bar)
+   -5.78732e+03
+
+           Step           Time
+            408      408.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.70542e+02    1.07673e+03    5.63445e+03    6.05812e+01    1.55185e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97615e+04    4.39457e+04   -4.49649e+05    3.42951e+03   -3.73818e+05
+ Pressure (bar)
+   -5.79714e+03
+
+           Step           Time
+            409      409.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.75130e+02    1.06279e+03    5.63474e+03    6.06616e+01    1.55323e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97650e+04    4.39493e+04   -4.49684e+05    3.42806e+03   -3.73955e+05
+ Pressure (bar)
+   -5.79441e+03
+
+           Step           Time
+            410      410.00000
+
+           Step           Time
+            411      411.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.77154e+02    1.06565e+03    5.63378e+03    6.05930e+01    1.55213e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97624e+04    4.39571e+04   -4.49717e+05    3.42577e+03   -3.73983e+05
+ Pressure (bar)
+   -5.79512e+03
+
+           Step           Time
+            412      412.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.95326e+02    1.06386e+03    5.63368e+03    6.06446e+01    1.55311e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97648e+04    4.39644e+04   -4.49764e+05    3.42357e+03   -3.74004e+05
+ Pressure (bar)
+   -5.79757e+03
+
+           Step           Time
+            413      413.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.00563e+02    1.06845e+03    5.63256e+03    6.05576e+01    1.55159e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97613e+04    4.39722e+04   -4.49794e+05    3.42137e+03   -3.74026e+05
+ Pressure (bar)
+   -5.79866e+03
+
+           Step           Time
+            414      414.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.36217e+02    1.06683e+03    5.63268e+03    6.06411e+01    1.55309e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97649e+04    4.39792e+04   -4.49845e+05    3.41923e+03   -3.74032e+05
+ Pressure (bar)
+   -5.80184e+03
+
+           Step           Time
+            415      415.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.50088e+02    1.07426e+03    5.63132e+03    6.05234e+01    1.55096e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97600e+04    4.39875e+04   -4.49873e+05    3.41708e+03   -3.74041e+05
+ Pressure (bar)
+   -5.80339e+03
+
+           Step           Time
+            416      416.00000
+
+           Step           Time
+            417      417.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.58424e+02    1.06134e+03    5.63153e+03    6.05802e+01    1.55199e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97626e+04    4.39904e+04   -4.49900e+05    3.41571e+03   -3.74167e+05
+ Pressure (bar)
+   -5.79954e+03
+
+           Step           Time
+            418      418.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.93913e+02    1.07739e+03    5.62845e+03    6.04437e+01    1.54998e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97579e+04    4.40269e+04   -4.50074e+05    3.40532e+03   -3.74174e+05
+ Pressure (bar)
+   -5.81063e+03
+
+           Step           Time
+            419      419.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.76195e+02    1.06118e+03    5.62882e+03    6.05308e+01    1.55143e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97617e+04    4.40305e+04   -4.50110e+05    3.40397e+03   -3.74335e+05
+ Pressure (bar)
+   -5.80719e+03
+
+           Step           Time
+            420      420.00000
+
+           Step           Time
+            421      421.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.83124e+02    1.06469e+03    5.62786e+03    6.04583e+01    1.55027e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97590e+04    4.40386e+04   -4.50144e+05    3.40167e+03   -3.74358e+05
+ Pressure (bar)
+   -5.80795e+03
+
+           Step           Time
+            422      422.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.98419e+02    1.06245e+03    5.62787e+03    6.05155e+01    1.55134e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97616e+04    4.40457e+04   -4.50189e+05    3.39965e+03   -3.74381e+05
+ Pressure (bar)
+   -5.81013e+03
+
+           Step           Time
+            423      423.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.11302e+02    1.06806e+03    5.62675e+03    6.04231e+01    1.54972e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97579e+04    4.40539e+04   -4.50220e+05    3.39747e+03   -3.74394e+05
+ Pressure (bar)
+   -5.81147e+03
+
+           Step           Time
+            424      424.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    3.44057e+02    1.06589e+03    5.62698e+03    6.05140e+01    1.55135e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97618e+04    4.40608e+04   -4.50269e+05    3.39546e+03   -3.74402e+05
+ Pressure (bar)
+   -5.81438e+03
+
+           Step           Time
+            425      425.00000
+
+           Step           Time
+            426      426.00000
+
+   Energies (kJ/mol)
+           Bond          Angle    Proper Dih. Per. Imp. Dih.          LJ-14
+    2.56729e+02    1.06033e+03    5.62628e+03    6.04457e+01    1.55014e+03
+     Coulomb-14        LJ (SR)   Coulomb (SR)   Coul. recip.      Potential
+    1.97591e+04    4.40648e+04   -4.50282e+05    3.39415e+03   -3.74510e+05
+ Pressure (bar)
+   -5.81044e+03
+
+
+Steepest Descents converged to Fmax < 1000 in 427 steps
+Potential Energy  = -3.7451022e+05
+Maximum force     =  8.7749603e+02 on atom 287
+Norm of force     =  3.3055719e+01
+Finished mdrun on rank 0 Wed Mar  4 10:54:37 2026
+

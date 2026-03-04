@@ -1,0 +1,117 @@
+                      :-) GROMACS - gmx grompp, 2023.2 (-:
+
+Executable:   /usr/local/gromacs/bin/gmx
+Data prefix:  /usr/local/gromacs
+Working dir:  /root/PDIA6_MD/outputs/pose1/test
+Command line:
+  gmx grompp -f nvt_short.mdp -c em.gro -r em.gro -p topol.top -o nvt_short.tpr -maxwarn 10
+
+Ignoring obsolete mdp entry 'ns_type'
+
+WARNING 1 [file gaff_bonded.itp, line 35]:
+  Bondtype Angle was defined previously (e.g. in the forcefield files), and
+  has now been defined again. This could happen e.g. if you would use a
+  self-contained molecule .itp file that duplicates or replaces the
+  contents of the standard force-field files. You should check the contents
+  of your files and remove such repetition. If you know you should override
+  the previous definition, then you could choose to suppress this warning
+  with -maxwarn.
+
+  old:                                          120.4 669.44 120.4 669.44 
+  new: c3   c    o     1   123.10   669.44
+
+
+WARNING 2 [file gaff_bonded.itp, line 41]:
+  Bondtype Angle was defined previously (e.g. in the forcefield files), and
+  has now been defined again. This could happen e.g. if you would use a
+  self-contained molecule .itp file that duplicates or replaces the
+  contents of the standard force-field files. You should check the contents
+  of your files and remove such repetition. If you know you should override
+  the previous definition, then you could choose to suppress this warning
+  with -maxwarn.
+
+  old:                                          109.5 418.4 109.5 418.4 
+  new: n    c3   c3    1   111.10   527.18
+
+Generating 1-4 interactions: fudge = 0.5
+
+NOTE 1 [file topol.top, line 128]:
+  System has non-zero total charge: -0.000500
+  Total charge should normally be an integer. See
+  http://www.gromacs.org/Documentation/Floating_Point_Arithmetic
+  for discussion on how close it should be to an integer.
+
+
+
+
+WARNING 3 [file topol.top, line 128]:
+  You are using Ewald electrostatics in a system with net charge. This can
+  lead to severe artifacts, such as ions moving into regions with low
+  dielectric, due to the uniform background charge. We suggest to
+  neutralize your system with counter ions, possibly in combination with a
+  physiological salt concentration.
+
+Setting the LD random seed to -1075843633
+
+Generated 378 of the 378 non-bonded parameter combinations
+
+Generated 378 of the 378 1-4 parameter combinations
+
+Excluding 3 bonded neighbours molecule type 'system1'
+
+turning H bonds into constraints...
+
+Excluding 3 bonded neighbours molecule type 'PIL'
+
+turning H bonds into constraints...
+
+Excluding 2 bonded neighbours molecule type 'SOL'
+
+turning H bonds into constraints...
+
+Excluding 1 bonded neighbours molecule type 'CL'
+
+turning H bonds into constraints...
+
+++++ PLEASE READ AND CITE THE FOLLOWING REFERENCE ++++
+J. S. Hub, B. L. de Groot, H. Grubmueller, G. Groenhof
+Quantifying Artifacts in Ewald Simulations of Inhomogeneous Systems with a Net
+Charge
+J. Chem. Theory Comput. 10 (2014) pp. 381-393
+-------- -------- --- Thank You --- -------- --------
+
+Number of degrees of freedom in T-Coupling group System is 60121.00
+
+There was 1 NOTE
+
+There were 3 WARNINGs
+
+GROMACS reminds you: "The best part of winter in Stockholm is going to Australia" (Mark Abraham)
+
+
+Setting gen_seed to -1149763653
+
+Velocities were taken from a Maxwell distribution at 300 K
+Analysing residue names:
+There are:   115    Protein residues
+There are:     1      Other residues
+There are:  9260      Water residues
+There are:     1        Ion residues
+Analysing Protein...
+Analysing residues not classified as Protein/DNA/RNA/Water and splitting into groups...
+
+The largest distance between excluded atoms is 0.413 nm between atom 5 and 15
+
+Determining Verlet buffer for a tolerance of 0.005 kJ/mol/ps at 300 K
+
+Calculated rlist for 1x1 atom pair-list as 1.035 nm, buffer size 0.035 nm
+
+Set rlist, assuming 4x4 atom pair-list, to 1.000 nm, buffer size 0.000 nm
+
+Note that mdrun will redetermine rlist based on the actual pair-list setup
+Calculating fourier grid dimensions for X Y Z
+Using a fourier grid of 56x56x56, spacing 0.119 0.119 0.119
+
+Estimate for the relative computational load of the PME mesh part: 0.22
+
+This run will generate roughly 6 Mb of data

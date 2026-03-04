@@ -1,0 +1,22 @@
+; GAFF atom types for Pro-Ile
+; These should be included in the topology
+
+[ atomtypes ]
+; name    at.num    mass      charge   ptype   sigma        epsilon
+c3           6    12.0100    0.0000    A    0.33977095    0.45773036  ; sp3 carbon
+c            6    12.0100    0.0000    A    0.33152123    0.35982400  ; sp2 carbonyl carbon
+n            7    14.0100    0.0000    A    0.32499985    0.71128000  ; sp2 nitrogen in amide
+o            8    16.0000    0.0000    A    0.30481209    0.61203200  ; sp2 oxygen in carbonyl
+oh           8    16.0000    0.0000    A    0.32428205    0.38911520  ; hydroxyl oxygen
+hc           1     1.0080    0.0000    A    0.26495328    0.06568880  ; H on aliphatic carbon
+hn           1     1.0080    0.0000    A    0.10690785    0.06568880  ; H on nitrogen
+ho           1     1.0080    0.0000    A    0.05380582    0.01966240  ; H on hydroxyl oxygen
+h1           1     1.0080    0.0000    A    0.24764792    0.06568880  ; H on carbon next to 1 electroneg
+
+; Water atom types (TIP3P)
+OW          8    16.00000    0.0000    A    0.315061    0.636386
+HW          1     1.00800    0.0000    A    0.000000    0.000000
+
+; Ion atom types
+NA         11    22.98977    0.0000    A    0.243928    0.365846
+CL         17    35.45300    0.0000    A    0.447766    0.148913

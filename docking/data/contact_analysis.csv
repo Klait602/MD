@@ -1,0 +1,11 @@
+Residue_Renumbered,Residue_Original,Occupancy_Percent,Avg_Contacts_Per_Frame,Is_Catalytic
+GLU24,GLU49,100.0,64.8,False
+THR37,THR62,100.0,97.4,False
+TYR26,TYR51,100.0,71.2,False
+VAL2,VAL27,100.0,69.2,False
+LYS41,LYS66,100.0,54.6,False
+ALA55,ALA80,100.0,41.7,False
+TRP40,TRP65,100.0,39.9,False
+CYS33,CYS58,100.0,29.4,True
+GLU4,GLU29,100.0,23.2,False
+LEU36,LEU61,100.0,9.8,False

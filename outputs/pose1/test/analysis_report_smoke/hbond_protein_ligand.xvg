@@ -1,0 +1,31 @@
+# This file was created Wed Mar  4 00:10:13 2026
+# Created by:
+#                      :-) GROMACS - gmx hbond, 2023.2 (-:
+# 
+# Executable:   /usr/local/gromacs/bin/gmx
+# Data prefix:  /usr/local/gromacs
+# Working dir:  /root/PDIA6_MD/outputs/pose1/test
+# Command line:
+#   gmx hbond -s nvt_short.tpr -f nvt_short.trr -num nvt_short_hbond_protein_pil.xvg -n index.ndx
+# gmx hbond is part of G R O M A C S:
+#
+# Good ROcking Metal Altar for Chronical Sinners
+#
+@    title "Hydrogen Bonds"
+@    xaxis  label "Time (ps)"
+@    yaxis  label "Number"
+@TYPE xy
+@ view 0.15, 0.15, 0.75, 0.85
+@ legend on
+@ legend box on
+@ legend loctype view
+@ legend 0.78, 0.8
+@ legend length 2
+@ s0 legend "Hydrogen bonds"
+@ s1 legend "Pairs within 0.35 nm"
+         0           1           0
+       0.2           0           3
+       0.4           1           0
+       0.6           1           1
+       0.8           1           0
+         1           1           0

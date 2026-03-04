@@ -1,0 +1,40 @@
+                      :-) GROMACS - gmx mdrun, 2023.2 (-:
+
+Executable:   /usr/local/gromacs/bin/gmx
+Data prefix:  /usr/local/gromacs
+Working dir:  /root/PDIA6_MD/outputs/pose1/test
+Command line:
+  gmx mdrun -v -deffnm nvt_short -ntmpi 1 -ntomp 4
+
+Compiled SIMD is AVX_256, but AVX_512 might be faster (see log).
+Reading file nvt_short.tpr, VERSION 2023.2 (single precision)
+Changing nstlist from 10 to 100, rlist from 1 to 1.156
+
+Update groups can not be used for this system because atoms that are (in)directly constrained together are interdispersed with other atoms
+
+1 GPU selected for this run.
+Mapping of GPU IDs to the 2 GPU tasks in the 1 rank on this node:
+  PP:0,PME:0
+PP tasks will do (non-perturbed) short-ranged interactions on the GPU
+PP task will update and constrain coordinates on the GPU
+PME tasks will do all aspects on the GPU
+Using 1 MPI thread
+Using 4 OpenMP threads 
+
+
+NOTE: OS CPU limit is lower than logical cpu count, thread pinning disabled.
+starting mdrun 'PDIA6-ProIle complex pose1 in water'
+500 steps,      1.0 ps.
+step 0step 100, remaining wall clock time:     0 s          step 200, remaining wall clock time:     0 s          step 300, remaining wall clock time:     0 s          step 400, remaining wall clock time:     0 s          
+Writing final coordinates.
+step 500, remaining wall clock time:     0 s          
+NOTE: 19 % of the run time was spent in pair search,
+      you might want to increase nstlist (this has no effect on accuracy)
+
+               Core t (s)   Wall t (s)        (%)
+       Time:        0.982        0.246      399.7
+                 (ns/day)    (hour/ns)
+Performance:      352.461        0.068
+
+GROMACS reminds you: "Consistently separating words by spaces became a general custom about the tenth century A.D., and lasted until about 1957, when FORTRAN abandoned the practice." (Sun FORTRAN Reference Manual)
+

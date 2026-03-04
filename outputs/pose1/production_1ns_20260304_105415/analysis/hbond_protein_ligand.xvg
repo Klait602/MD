@@ -1,0 +1,126 @@
+# This file was created Wed Mar  4 00:42:54 2026
+# Created by:
+#                      :-) GROMACS - gmx hbond, 2023.2 (-:
+# 
+# Executable:   /usr/local/gromacs/bin/gmx
+# Data prefix:  /usr/local/gromacs
+# Working dir:  /root/PDIA6_MD/outputs/pose1/production
+# Command line:
+#   gmx hbond -s md.tpr -f md.xtc -num /root/PDIA6_MD/outputs/pose1/production/analysis/hbond_protein_ligand.xvg
+# gmx hbond is part of G R O M A C S:
+#
+# Gravel Rubs Often Many Awfully Cauterized Sores
+#
+@    title "Hydrogen Bonds"
+@    xaxis  label "Time (ps)"
+@    yaxis  label "Number"
+@TYPE xy
+@ view 0.15, 0.15, 0.75, 0.85
+@ legend on
+@ legend box on
+@ legend loctype view
+@ legend 0.78, 0.8
+@ legend length 2
+@ s0 legend "Hydrogen bonds"
+@ s1 legend "Pairs within 0.35 nm"
+         0           0           0
+        10           0           0
+        20           0           4
+        30           0           1
+        40           0           2
+        50           0           0
+        60           0           1
+        70           0           2
+        80           0           1
+        90           0           1
+       100           0           1
+       110           0           3
+       120           1           1
+       130           0           0
+       140           0           1
+       150           1           0
+       160           0           1
+       170           0           1
+       180           0           0
+       190           0           1
+       200           0           1
+       210           0           0
+       220           0           1
+       230           0           3
+       240           0           0
+       250           0           1
+       260           0           0
+       270           0           0
+       280           0           0
+       290           0           1
+       300           0           1
+       310           0           0
+       320           0           1
+       330           0           0
+       340           0           0
+       350           0           1
+       360           0           0
+       370           0           2
+       380           0           0
+       390           0           1
+       400           0           0
+       410           0           1
+       420           0           0
+       430           0           1
+       440           0           0
+       450           0           0
+       460           0           0
+       470           0           1
+       480           0           1
+       490           0           1
+       500           0           0
+       510           0           0
+       520           0           0
+       530           0           2
+       540           0           0
+       550           0           1
+       560           0           1
+       570           0           0
+       580           0           1
+       590           0           1
+       600           0           2
+       610           0           1
+       620           0           1
+       630           0           1
+       640           0           0
+       650           0           0
+       660           0           1
+       670           0           2
+       680           0           0
+       690           0           0
+       700           0           0
+       710           0           0
+       720           0           0
+       730           0           0
+       740           0           0
+       750           0           1
+       760           0           0
+       770           0           0
+       780           0           1
+       790           0           0
+       800           0           2
+       810           0           0
+       820           0           0
+       830           0           0
+       840           0           0
+       850           0           0
+       860           0           0
+       870           0           0
+       880           0           1
+       890           0           0
+       900           0           0
+       910           0           0
+       920           0           0
+       930           0           0
+       940           0           0
+       950           0           0
+       960           0           0
+       970           0           1
+       980           0           1
+       990           0           1
+      1000           0           1

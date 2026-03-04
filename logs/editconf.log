@@ -1,0 +1,26 @@
+                     :-) GROMACS - gmx editconf, 2023.2 (-:
+
+Executable:   /usr/local/gromacs/bin/gmx
+Data prefix:  /usr/local/gromacs
+Working dir:  /root/PDIA6_MD/outputs/pose1/test
+Command line:
+  gmx editconf -f system.gro -o box.gro -c -d 1.0 -bt cubic
+
+
+GROMACS reminds you: "Clickety Clickety Click" (System Manager From Hell)
+
+Note that major changes are planned in future for editconf, to improve usability and utility.
+Read 1824 atoms
+Volume: 193.258 nm^3, corresponds to roughly 86900 electrons
+No velocities found
+    system size :  3.604  3.424  4.358 (nm)
+    diameter    :  4.685               (nm)
+    center      :  2.870  2.772  2.887 (nm)
+    box vectors :  5.604  5.424  6.358 (nm)
+    box angles  :  90.00  90.00  90.00 (degrees)
+    box volume  : 193.26               (nm^3)
+    shift       :  0.473  0.570  0.455 (nm)
+new center      :  3.342  3.342  3.342 (nm)
+new box vectors :  6.685  6.685  6.685 (nm)
+new box angles  :  90.00  90.00  90.00 (degrees)
+new box volume  : 298.71               (nm^3)
